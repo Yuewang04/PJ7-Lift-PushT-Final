@@ -1,0 +1,79 @@
+{
+  "protocol": "read-only source + termination audit; no training, no policy evaluation",
+  "success_threshold": 0.95,
+  "reward_rule": "clip(coverage / 0.95, 0, 1)",
+  "main_metric_rule": "step reward >= 0.90 for 5 consecutive steps",
+  "main_metric_coverage_band": [
+    0.855,
+    0.95
+  ],
+  "termination_rule": "coverage > 0.95 terminates the episode immediately",
+  "source_facts": {
+    "reward_line": [
+      "reward = np.clip(coverage / self.success_threshold, 0.0, 1.0)"
+    ],
+    "terminated_line": [
+      "terminated = is_success = coverage > self.success_threshold"
+    ],
+    "success_threshold_line": [
+      "self.success_threshold = 0.95  # 95% coverage"
+    ],
+    "coverage_line": [
+      "intersection_area = goal_geom.intersection(block_geom).area",
+      "return intersection_area / goal_area"
+    ]
+  },
+  "standard_path_probes": [
+    {
+      "theta": 0.7854,
+      "coverage_before": 0.6984,
+      "step_reward": 0.7352,
+      "terminated": false,
+      "truncated": false,
+      "is_success": false,
+      "info_coverage": 0.6984,
+      "tag": "at_nominal_goal_pose"
+    },
+    {
+      "theta": 1.1354,
+      "coverage_before": 0.6462,
+      "step_reward": 0.6802,
+      "terminated": false,
+      "truncated": false,
+      "is_success": false,
+      "info_coverage": 0.6462,
+      "tag": "near_goal_narrow_band"
+    },
+    {
+      "theta": 1.9854,
+      "coverage_before": 0.3142,
+      "step_reward": 0.3308,
+      "terminated": false,
+      "truncated": false,
+      "is_success": false,
+      "info_coverage": 0.3142,
+      "tag": "far_angle"
+    }
+  ],
+  "probe_caveat": "Manual _set_state probes do NOT reproduce coverage=1.0 at the nominal goal_pose (gym-pusht legacy geometry), so they are kept only as negative controls and are NOT used for any claim. All conclusions below rest on the verbatim source lines and on real closed-loop v3.6 rollouts.",
+  "v36_official_but_not_main": [
+    {
+      "file": "mpc_teacher_formal.json",
+      "seed": 10017,
+      "steps": 105,
+      "max_coverage": 1.0,
+      "max_hold": 1,
+      "reward_curve_tail": [
+        0.6486,
+        0.6479,
+        0.6527,
+        0.6285,
+        0.8677,
+        1.0
+      ],
+      "episode_ended_early": true
+    }
+  ],
+  "n_official_but_not_main": 1,
+  "conclusion": "The 5-consecutive-step metric implicitly requires holding coverage inside [0.855, 0.95); exceeding 0.95 terminates after ONE qualifying step. A stronger controller can therefore receive a LOWER primary score. This is a metric artifact, not a capability difference, and must be reported alongside env.info['is_success'], never used to relax the pre-registered primary rule after the fact."
+}

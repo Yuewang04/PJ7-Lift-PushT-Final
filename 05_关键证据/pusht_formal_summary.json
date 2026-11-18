@@ -1,0 +1,242 @@
+{
+  "protocol": {
+    "test_seeds": [
+      10000,
+      10001,
+      10002,
+      10003,
+      10004,
+      10005,
+      10006,
+      10007,
+      10008,
+      10009,
+      10010,
+      10011,
+      10012,
+      10013,
+      10014,
+      10015,
+      10016,
+      10017,
+      10018,
+      10019
+    ],
+    "max_steps": 300,
+    "success_rule": "reward>=0.90 for 5 consecutive steps",
+    "tuning": "all method choices made on TRAIN seeds 5000..5009 only"
+  },
+  "preregistration_present": true,
+  "conditions": [
+    {
+      "label": "random",
+      "n_success": 0,
+      "n": 20,
+      "success_rate": 0.0,
+      "mean_max_coverage": 0.1202,
+      "wilson95": [
+        0.0,
+        0.1611
+      ]
+    },
+    {
+      "label": "ACT_pusht_n206_r32",
+      "n_success": 0,
+      "n": 20,
+      "success_rate": 0.0,
+      "mean_max_coverage": 0.131,
+      "wilson95": [
+        0.0,
+        0.1611
+      ]
+    },
+    {
+      "label": "ACT_pusht_n206_r1",
+      "n_success": 0,
+      "n": 20,
+      "success_rate": 0.0,
+      "mean_max_coverage": 0.1166,
+      "wilson95": [
+        0.0,
+        0.1611
+      ]
+    },
+    {
+      "label": "VNN_K1",
+      "n_success": 2,
+      "n": 20,
+      "success_rate": 0.1,
+      "mean_max_coverage": 0.1882,
+      "wilson95": [
+        0.0279,
+        0.301
+      ]
+    },
+    {
+      "label": "VSE",
+      "n_success": 2,
+      "n": 20,
+      "success_rate": 0.1,
+      "mean_max_coverage": 0.318,
+      "wilson95": [
+        0.0279,
+        0.301
+      ]
+    },
+    {
+      "label": "MPC_TEACHER",
+      "n_success": 2,
+      "n": 20,
+      "success_rate": 0.1,
+      "mean_max_coverage": 0.431,
+      "wilson95": [
+        0.0279,
+        0.301
+      ]
+    },
+    {
+      "label": "MASK_ACT_r32",
+      "n_success": 0,
+      "n": 20,
+      "success_rate": 0.0,
+      "mean_max_coverage": 0.1352,
+      "wilson95": [
+        0.0,
+        0.1611
+      ]
+    },
+    {
+      "label": "MASK_ACT_r1",
+      "n_success": 0,
+      "n": 20,
+      "success_rate": 0.0,
+      "mean_max_coverage": 0.1277,
+      "wilson95": [
+        0.0,
+        0.1611
+      ]
+    }
+  ],
+  "mcnemar_vs_original_pixel_ACT_r1": {
+    "random": {
+      "n_discordant": 0,
+      "a_only": 0,
+      "b_only": 0,
+      "p_exact_two_sided": 1.0
+    },
+    "ACT_pusht_n206_r32": {
+      "n_discordant": 0,
+      "a_only": 0,
+      "b_only": 0,
+      "p_exact_two_sided": 1.0
+    },
+    "VNN_K1": {
+      "n_discordant": 2,
+      "a_only": 0,
+      "b_only": 2,
+      "p_exact_two_sided": 0.5
+    },
+    "VSE": {
+      "n_discordant": 2,
+      "a_only": 0,
+      "b_only": 2,
+      "p_exact_two_sided": 0.5
+    },
+    "MPC_TEACHER": {
+      "n_discordant": 2,
+      "a_only": 0,
+      "b_only": 2,
+      "p_exact_two_sided": 0.5
+    },
+    "MASK_ACT_r32": {
+      "n_discordant": 0,
+      "a_only": 0,
+      "b_only": 0,
+      "p_exact_two_sided": 1.0
+    },
+    "MASK_ACT_r1": {
+      "n_discordant": 0,
+      "a_only": 0,
+      "b_only": 0,
+      "p_exact_two_sided": 1.0
+    }
+  },
+  "expert_offline": {
+    "mean_max_coverage": 0.8923,
+    "strict_rule_success_rate": 0.0485,
+    "note": "offline official-demo reward, NOT an env rollout"
+  },
+  "success_frame_evidence": {
+    "seed": 10009,
+    "frames": {
+      "0": "/personal/wy/13_PJ7_Lift_ACT/06_pusht/pusht_frames/pusht_success_s10009_t000.png",
+      "8": "/personal/wy/13_PJ7_Lift_ACT/06_pusht/pusht_frames/pusht_success_s10009_t008.png",
+      "16": "/personal/wy/13_PJ7_Lift_ACT/06_pusht/pusht_frames/pusht_success_s10009_t016.png",
+      "24": "/personal/wy/13_PJ7_Lift_ACT/06_pusht/pusht_frames/pusht_success_s10009_t024.png",
+      "32": "/personal/wy/13_PJ7_Lift_ACT/06_pusht/pusht_frames/pusht_success_s10009_t032.png",
+      "40": "/personal/wy/13_PJ7_Lift_ACT/06_pusht/pusht_frames/pusht_success_s10009_t040.png",
+      "48": "/personal/wy/13_PJ7_Lift_ACT/06_pusht/pusht_frames/pusht_success_s10009_t048.png",
+      "52": "/personal/wy/13_PJ7_Lift_ACT/06_pusht/pusht_frames/pusht_success_s10009_t052.png"
+    },
+    "cov_curve": [
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.4091,
+      0.44,
+      0.4838,
+      0.5318,
+      0.5657,
+      0.6222,
+      0.6799,
+      0.7028,
+      0.7094,
+      0.736,
+      0.768,
+      0.7906,
+      0.8307,
+      0.8682,
+      0.8947,
+      0.9402,
+      0.9568,
+      0.9568,
+      0.9568,
+      0.9568
+    ],
+    "max_coverage": 0.9568,
+    "n_steps": 53,
+    "native_frame_size": "680x680",
+    "note": "env.render() native resolution; no resize / no interpolation"
+  },
+  "honesty": "All negative results (original RGB-ACT 0/20, OCAT 0/20, failed MPC variants) are retained; the planning teacher reads simulator state and is explicitly marked as NOT deployable; the student reads only RGB-derived semantic masks and agent_pos; test seeds were evaluated once."
+}

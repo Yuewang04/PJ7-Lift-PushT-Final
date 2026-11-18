@@ -1,0 +1,143 @@
+> ## ⚠️ 最终口径覆盖声明（2026-11-18 · v439 更新）
+>
+> 本文件为**历史版本 / 历史探索记录**。老师第 11 页要求「所选环境须支持 Lift 与推 T 任务」，
+> 旧 PushT 方案使用 gym-pusht + LeRobot，与 Lift 的 robosuite + MuJoCo 不是同一环境；
+> 旧文中的 **17/20、Tier 1、选做达标** 等结论**已全部撤回**，不得作为最终答辩口径。
+>
+> **最终口径**：Lift 与 PushT 已在**同一套 robosuite / MuJoCo** 中重做；
+> 脚本 oracle 17/20 只是特权上界；同一环境 PushT ACT 经 v430→v431→v439 逐级涨分，最终 **18/20（90%）**，**选做达标**（固定测试集观察值，n=20 CI 重叠，非总体显著性声明）。权威口径见 V439 单一环境涨分说明。
+> 权威说明见 [`04_合规说明/单一环境重做说明.md`](../04_合规说明/单一环境重做说明.md)，
+> 逐条对照见 [`00_提交说明_按老师要求.md`](../00_提交说明_按老师要求.md)。
+>
+> 下方原文按 append-only 原则保留，仅供追溯，不予改写。
+
+---
+
+# PJ7 · Lift ACT + 推 T（可复现实验包）
+
+目录：`/personal/wy/13_PJ7_Lift_ACT`（远端）；本地副本见 `pj7_remote/results/`。
+
+## 1. 环境版本
+
+| 项 | 版本 |
+|---|---|
+| Python | 3.11 (miniforge3 `dl` 环境的 system-site-packages venv) |
+| torch | 2.11 + cu128 |
+| robosuite | 1.5.2 |
+| MuJoCo | 3.3.7 |
+| gym-pusht | 0.1.8（独立 `.venv_pusht`，避免污染主环境） |
+| 渲染 | `MUJOCO_GL=egl`、`MUJOCO_EGL_DEVICE_ID=1`、`SDL_VIDEODRIVER=dummy` |
+| GPU | 仅 `CUDA_VISIBLE_DEVICES=1`（卡 0 被其他任务占用） |
+
+主 venv：`$D/.venv`；推 T venv：`$D/.venv_pusht`。二者均 `--system-site-packages`，只额外装了必要包，不改共享 `dl` 环境。
+
+## 2. 目录
+
+```
+01_env_check/   环境验证截图、相机标定探针、视觉分割可视化
+02_demos/       60 条 Lift 示范 HDF5（含 state / state_aug / state_vis / state_vis3d）
+03_act/         ACT checkpoints 与训练日志
+04_eval/        闭环评测 JSON/CSV、干预实验、baseline_v1 备份、seeds/ 多种子
+05_report/      RESULT.md / PJ7_FULL_REPORT.md / 全部图表 / stats.json
+06_pusht/       LeRobot 官方示范转换结果、推 T checkpoints 与评测
+scripts/        00–13 全部可运行脚本
+```
+
+> **每一个脚本的作用**见 [`CODE_INDEX.md`](CODE_INDEX.md)：覆盖最终提交包 559 个脚本，
+> 并与远端工作区 1324 个脚本逐名对齐；索引还记录了本次 AI 套话/可解释性审查的结论。
+
+## 3. 数据来源
+
+- **Lift**：自采脚本策略示范 60 条（非公开数据集、非遥操作），seed 5000–5059。
+- **推 T**：公开数据集 `lerobot/pusht` v3（HF 镜像 hf-mirror.com），206 条人类遥操作示范；parquet + mp4 逐帧对齐后转成 HDF5。
+
+## 4. 评测口径
+
+见 `RESULT.md` 第 1 节 / `scripts/common.py`。判据、保持时长、20 个测试初态均在评测前写死；测试集不参与调参。
+
+## 5. 方法
+
+基线 ACT → 失败轨迹归因 → 原创 VGE 纯视觉目标定位（V1 像素 / V2 单目 3D）→ 消融与可控干预 → 进阶选做推 T。详见 `PJ7_FULL_REPORT.md` 第 3 节。
+
+## 6. 结果速览
+
+| 方法 | 示范条数 | 重规划间隔 | 成功/总数 | 成功率 | Wilson 95% CI | 成功步数 均值/中位 | 平均最大抬升 (m) | 官方判据触发率 |
+|---|---|---|---|---|---|---|---|---|
+| 脚本策略 oracle（上界参考） | — | — | 20/20 | 100.0% | [83.9%, 100.0%] | 57.5 / 58.0 | 0.212 | 100.0% |
+| ACT + 特权相对向量（上界参考） / 50 条示范 / 每 1 步重规划 | 50 | 1 | 15/20 | 75.0% | [53.1%, 88.8%] | 82.2 / 64.0 | 0.164 | 75.0% |
+| ACT + 特权相对向量（上界参考） / 50 条示范 / 每 32 步重规划 | 50 | 32 | 14/20 | 70.0% | [48.1%, 85.5%] | 57.7 / 57.5 | 0.149 | 70.0% |
+| ACT 基线（纯 RGB + 本体状态） / 20 条示范 / 每 1 步重规划 | 20 | 1 | 0/20 | 0.0% | [0.0%, 16.1%] | — | 0.000 | 0.0% |
+| ACT 基线（纯 RGB + 本体状态） / 20 条示范 / 每 32 步重规划 | 20 | 32 | 0/20 | 0.0% | [0.0%, 16.1%] | — | 0.000 | 0.0% |
+| ACT 基线（纯 RGB + 本体状态） / 50 条示范 / 每 1 步重规划 | 50 | 1 | 1/20 | 5.0% | [0.9%, 23.6%] | 137.0 / 137.0 | 0.011 | 5.0% |
+| ACT 基线（纯 RGB + 本体状态） / 50 条示范 / 每 32 步重规划 | 50 | 32 | 0/20 | 0.0% | [0.0%, 16.1%] | — | 0.000 | 0.0% |
+| ACT + VGE-3D 纯视觉单目目标定位（原创） / 20 条示范 / 每 1 步重规划 | 20 | 1 | 0/20 | 0.0% | [0.0%, 16.1%] | — | 0.000 | 0.0% |
+| ACT + VGE-3D 纯视觉单目目标定位（原创） / 20 条示范 / 每 32 步重规划 | 20 | 32 | 0/20 | 0.0% | [0.0%, 16.1%] | — | 0.000 | 0.0% |
+| ACT + VGE-3D 纯视觉单目目标定位（原创） / 50 条示范 / 每 1 步重规划 | 50 | 1 | 5/20 | 25.0% | [11.2%, 46.9%] | 60.6 / 46.0 | 0.054 | 25.0% |
+| ACT + VGE-3D 纯视觉单目目标定位（原创） / 50 条示范 / 每 32 步重规划 | 50 | 32 | 0/20 | 0.0% | [0.0%, 16.1%] | — | 0.000 | 0.0% |
+| VGE-3D 特征打乱消融 / 50 条示范 / 每 1 步重规划 | 50 | 1 | 0/20 | 0.0% | [0.0%, 16.1%] | — | 0.000 | 0.0% |
+| VGE-3D 特征打乱消融 / 50 条示范 / 每 32 步重规划 | 50 | 32 | 0/20 | 0.0% | [0.0%, 16.1%] | — | 0.000 | 0.0% |
+| ACT + VGE-pix 像素目标误差（第一版） / 50 条示范 / 每 1 步重规划 | 50 | 1 | 0/20 | 0.0% | [0.0%, 16.1%] | — | 0.000 | 0.0% |
+| ACT + VGE-pix 像素目标误差（第一版） / 50 条示范 / 每 32 步重规划 | 50 | 32 | 0/20 | 0.0% | [0.0%, 16.1%] | — | 0.000 | 0.0% |
+
+## 7. 图表清单
+
+`fig_success_rate.png`（成功率 + Wilson CI）、`fig_lift_and_steps.png`（抬升/步数）、
+`fig_failures.png`（失败分类）、`fig_train_loss.png`（训练曲线）、
+`fig_intervention.png`（可控干预）、`fig_pusht.png`（推 T）、
+`01_env_check/vis_segmentation.png`（视觉分割可视化）。
+
+## 8. 统计口径
+
+Wilson 95% 区间 + McNemar 精确配对检验，明细见 `stats.json` 与 `RESULT.md` 第 6 节。
+
+## 9. 复现命令
+
+```bash
+D=/personal/wy/13_PJ7_Lift_ACT
+cd $D
+export CUDA_VISIBLE_DEVICES=1 MUJOCO_GL=egl MUJOCO_EGL_DEVICE_ID=1 SDL_VIDEODRIVER=dummy
+PY=$D/.venv/bin/python
+
+# ① 环境验证 / 相机标定 / 单目定位可行性
+$PY scripts/00_env_check.py
+$PY scripts/05_vis_probe.py
+
+# ② 采集示范 + 生成纯视觉派生状态
+$PY scripts/01_collect_demos.py --n 60 --max-attempts 90 --out 02_demos/lift_demos.hdf5
+$PY scripts/06_make_vis_states.py
+$PY scripts/06b_make_vis3d.py
+
+# ③ 训练（基线 / 特权上界 / VGE-pix / VGE-3D / 打乱消融）
+$PY scripts/02_train_act.py --n 20 --steps 4000 --seed 1111
+$PY scripts/02_train_act.py --n 50 --steps 4000 --seed 1111
+$PY scripts/02_train_act.py --aug --n 20 --steps 4000 --seed 1111
+$PY scripts/02_train_act.py --aug --n 50 --steps 4000 --seed 1111
+$PY scripts/02_train_act.py --vis --n 50 --steps 4000 --seed 1111
+$PY scripts/02_train_act.py --vis3d --n 20 --steps 4000 --seed 1111
+$PY scripts/02_train_act.py --vis3d --n 50 --steps 4000 --seed 1111
+$PY scripts/02_train_act.py --shuffle-vis3d --n 50 --steps 4000 --seed 1111
+
+# ④ 完整闭环评测（含 oracle 上界与 32/1 步执行长度对照）
+$PY scripts/03_eval_act.py --replan-list 32 1 --save-example-frames
+
+# ⑤ 可控干预 + 统计检验
+$PY scripts/07_intervention.py --replan 1
+$PY scripts/08_stats.py
+
+# ⑥ 进阶选做：推 T（数据转换 → 训练 → 评测）
+$PY scripts/11_pusht_build.py            # 需 .venv_pusht 的 pyarrow/cv2
+$PY scripts/12_pusht_train.py --n 20
+$PY scripts/12_pusht_train.py --n 50
+$D/.venv_pusht/bin/python scripts/13_pusht_eval.py
+
+# ⑦ 汇总报告与图表
+$PY scripts/09_make_report_v2.py
+```
+
+## 10. 已知局限
+
+见 `RESULT.md` 第 9 节。最关键：特权向量/oracle 只是上界参考；VGE 依赖颜色可分割与静态相机标定；单目平面先验在抬升阶段有系统性偏差；未使用预训练视觉骨干。
+
+## 11. AI 辅助说明与成员贡献
+
+AI 辅助：见 `RESULT.md` 第 11 节。成员贡献（5 人按角色，与 v3 报告口径一致）：① 环境与示范数据；② 模型实现与训练；③ 视觉特征与 VGE；④ 评测、统计与消融；⑤ 报告、图表与 Pre。具体人名由组内确认后填写（可编辑表格见 `CONTRIBUTION.md`）。

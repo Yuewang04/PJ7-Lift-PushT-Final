@@ -1,0 +1,2539 @@
+{
+  "method_ci": {
+    "oracle": {
+      "k": 20,
+      "n": 20,
+      "rate": 1.0,
+      "ci95": [
+        0.8389,
+        1.0
+      ],
+      "source": "eval_summary.json"
+    },
+    "ACT_n20_r32": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_summary.json"
+    },
+    "ACT_n20_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_summary.json"
+    },
+    "ACT_n50_r32": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_summary.json"
+    },
+    "ACT_n50_r1": {
+      "k": 1,
+      "n": 20,
+      "rate": 0.05,
+      "ci95": [
+        0.0089,
+        0.2361
+      ],
+      "source": "eval_summary.json"
+    },
+    "ACT_aug_n50_r32": {
+      "k": 14,
+      "n": 20,
+      "rate": 0.7,
+      "ci95": [
+        0.481,
+        0.8545
+      ],
+      "source": "eval_summary.json"
+    },
+    "ACT_aug_n50_r1": {
+      "k": 15,
+      "n": 20,
+      "rate": 0.75,
+      "ci95": [
+        0.5313,
+        0.8881
+      ],
+      "source": "eval_summary.json"
+    },
+    "ACT_vis_n50_r32": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_summary.json"
+    },
+    "ACT_vis_n50_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_summary.json"
+    },
+    "ACT_v3d_n20_r32": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_summary.json"
+    },
+    "ACT_v3d_n20_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_summary.json"
+    },
+    "ACT_v3d_n50_r32": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_summary.json"
+    },
+    "ACT_v3d_n50_r1": {
+      "k": 5,
+      "n": 20,
+      "rate": 0.25,
+      "ci95": [
+        0.1119,
+        0.4687
+      ],
+      "source": "eval_summary.json"
+    },
+    "ACT_v3dshuf_n50_r32": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_summary.json"
+    },
+    "ACT_v3dshuf_n50_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_summary.json"
+    },
+    "aar2_call": {
+      "k": 11,
+      "n": 20,
+      "rate": 0.55,
+      "ci95": [
+        0.3421,
+        0.7418
+      ],
+      "source": "eval_v3_adaptive_aar2.json",
+      "mean_n_replans": 150.2,
+      "mean_compute_ratio": 0.6008
+    },
+    "r32_call": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_adaptive_call.json",
+      "mean_n_replans": 8.0,
+      "mean_compute_ratio": 0.032
+    },
+    "r1_call": {
+      "k": 16,
+      "n": 20,
+      "rate": 0.8,
+      "ci95": [
+        0.584,
+        0.9193
+      ],
+      "source": "eval_v3_adaptive_call.json",
+      "mean_n_replans": 121.4,
+      "mean_compute_ratio": 0.4856
+    },
+    "aar_call": {
+      "k": 2,
+      "n": 20,
+      "rate": 0.1,
+      "ci95": [
+        0.0279,
+        0.301
+      ],
+      "source": "eval_v3_adaptive_call.json",
+      "mean_n_replans": 78.85,
+      "mean_compute_ratio": 0.3154
+    },
+    "te_call": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_adaptive_call.json",
+      "mean_n_replans": 250.0,
+      "mean_compute_ratio": 1.0
+    },
+    "aarte_call": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_adaptive_call.json",
+      "mean_n_replans": 33.65,
+      "mean_compute_ratio": 0.1346
+    },
+    "CAC_ACT_call_n50_s1111_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_cac_CAC.json"
+    },
+    "CAC_ACT_call_n50_s2222_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_cac_CAC.json"
+    },
+    "CAC_ACT_call_n50_s3333_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_cac_CAC.json"
+    },
+    "CACN_ACT_call_n50_s1111_r1": {
+      "k": 16,
+      "n": 20,
+      "rate": 0.8,
+      "ci95": [
+        0.584,
+        0.9193
+      ],
+      "source": "eval_v3_cac_CACN.json"
+    },
+    "CACR_ACT_call_n50_s1111_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_cac_CACR.json"
+    },
+    "CACR_ACT_call_n50_s2222_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_cac_CACR.json"
+    },
+    "CACR_ACT_call_n50_s3333_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_cac_CACR.json"
+    },
+    "CACS_ACT_call_n50_s1111_r1": {
+      "k": 20,
+      "n": 20,
+      "rate": 1.0,
+      "ci95": [
+        0.8389,
+        1.0
+      ],
+      "source": "eval_v3_cac_CACS.json"
+    },
+    "CACS_ACT_call_n50_s2222_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_cac_CACS.json"
+    },
+    "CACS_ACT_call_n50_s3333_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_cac_CACS.json"
+    },
+    "CACW_ACT_call_n50_s1111_r1": {
+      "k": 4,
+      "n": 20,
+      "rate": 0.2,
+      "ci95": [
+        0.0807,
+        0.416
+      ],
+      "source": "eval_v3_cac_CACW.json"
+    },
+    "CACW_ACT_call_n50_s2222_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_cac_CACW.json"
+    },
+    "CACW_ACT_call_n50_s3333_r1": {
+      "k": 11,
+      "n": 20,
+      "rate": 0.55,
+      "ci95": [
+        0.3421,
+        0.7418
+      ],
+      "source": "eval_v3_cac_CACW.json"
+    },
+    "ACT_cal_n50_r32": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_cal.json"
+    },
+    "ACT_cal_n50_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_cal.json"
+    },
+    "HOLDOUT_ACT_call_n50_s1111_r1": {
+      "k": 22,
+      "n": 30,
+      "rate": 0.7333,
+      "ci95": [
+        0.5555,
+        0.8582
+      ],
+      "source": "eval_v3_holdout.json"
+    },
+    "HOLDOUT_ACT_vis3d_n50_s1111_r1": {
+      "k": 14,
+      "n": 30,
+      "rate": 0.4667,
+      "ci95": [
+        0.3023,
+        0.6386
+      ],
+      "source": "eval_v3_holdout.json"
+    },
+    "IA_ACT_call_n50_s1111_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_imgaug.json"
+    },
+    "IA_ACT_call_n50_s2222_r1": {
+      "k": 4,
+      "n": 20,
+      "rate": 0.2,
+      "ci95": [
+        0.0807,
+        0.416
+      ],
+      "source": "eval_v3_imgaug.json"
+    },
+    "IA_ACT_call_n50_s3333_r1": {
+      "k": 12,
+      "n": 20,
+      "rate": 0.6,
+      "ci95": [
+        0.3866,
+        0.7812
+      ],
+      "source": "eval_v3_imgaug.json"
+    },
+    "ACT_call_n50_s1111_r1": {
+      "k": 16,
+      "n": 20,
+      "rate": 0.8,
+      "ci95": [
+        0.584,
+        0.9193
+      ],
+      "source": "eval_v3_multiseed.json"
+    },
+    "ACT_call_n50_s2222_r1": {
+      "k": 1,
+      "n": 20,
+      "rate": 0.05,
+      "ci95": [
+        0.0089,
+        0.2361
+      ],
+      "source": "eval_v3_multiseed.json"
+    },
+    "ACT_call_n50_s3333_r1": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_multiseed.json"
+    },
+    "ACT_vis3d_n50_s1111_r1": {
+      "k": 5,
+      "n": 20,
+      "rate": 0.25,
+      "ci95": [
+        0.1119,
+        0.4687
+      ],
+      "source": "eval_v3_multiseed.json"
+    },
+    "ACT_vis3d_n50_s2222_r1": {
+      "k": 19,
+      "n": 20,
+      "rate": 0.95,
+      "ci95": [
+        0.7639,
+        0.9911
+      ],
+      "source": "eval_v3_multiseed.json"
+    },
+    "ACT_vis3d_n50_s3333_r1": {
+      "k": 5,
+      "n": 20,
+      "rate": 0.25,
+      "ci95": [
+        0.1119,
+        0.4687
+      ],
+      "source": "eval_v3_multiseed.json"
+    },
+    "act_only_s1111": {
+      "k": 16,
+      "n": 20,
+      "rate": 0.8,
+      "ci95": [
+        0.584,
+        0.9193
+      ],
+      "source": "eval_v3_svsr.json"
+    },
+    "svsr_s1111": {
+      "k": 10,
+      "n": 20,
+      "rate": 0.5,
+      "ci95": [
+        0.2993,
+        0.7007
+      ],
+      "source": "eval_v3_svsr.json"
+    },
+    "svsr_constw_s1111": {
+      "k": 11,
+      "n": 20,
+      "rate": 0.55,
+      "ci95": [
+        0.3421,
+        0.7418
+      ],
+      "source": "eval_v3_svsr.json"
+    },
+    "svsr_randdir_s1111": {
+      "k": 1,
+      "n": 20,
+      "rate": 0.05,
+      "ci95": [
+        0.0089,
+        0.2361
+      ],
+      "source": "eval_v3_svsr.json"
+    },
+    "svsr_fullw_s1111": {
+      "k": 10,
+      "n": 20,
+      "rate": 0.5,
+      "ci95": [
+        0.2993,
+        0.7007
+      ],
+      "source": "eval_v3_svsr.json"
+    },
+    "act_only_s2222": {
+      "k": 1,
+      "n": 20,
+      "rate": 0.05,
+      "ci95": [
+        0.0089,
+        0.2361
+      ],
+      "source": "eval_v3_svsr.json"
+    },
+    "svsr_s2222": {
+      "k": 2,
+      "n": 20,
+      "rate": 0.1,
+      "ci95": [
+        0.0279,
+        0.301
+      ],
+      "source": "eval_v3_svsr.json"
+    },
+    "svsr_constw_s2222": {
+      "k": 1,
+      "n": 20,
+      "rate": 0.05,
+      "ci95": [
+        0.0089,
+        0.2361
+      ],
+      "source": "eval_v3_svsr.json"
+    },
+    "svsr_randdir_s2222": {
+      "k": 1,
+      "n": 20,
+      "rate": 0.05,
+      "ci95": [
+        0.0089,
+        0.2361
+      ],
+      "source": "eval_v3_svsr.json"
+    },
+    "svsr_fullw_s2222": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_svsr.json"
+    },
+    "act_only_s3333": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_svsr.json"
+    },
+    "svsr_s3333": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_svsr.json"
+    },
+    "svsr_constw_s3333": {
+      "k": 1,
+      "n": 20,
+      "rate": 0.05,
+      "ci95": [
+        0.0089,
+        0.2361
+      ],
+      "source": "eval_v3_svsr.json"
+    },
+    "svsr_randdir_s3333": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_svsr.json"
+    },
+    "svsr_fullw_s3333": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_svsr.json"
+    },
+    "ACT_cals_n50_r32": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_variants.json"
+    },
+    "ACT_cals_n50_r1": {
+      "k": 12,
+      "n": 20,
+      "rate": 0.6,
+      "ci95": [
+        0.3866,
+        0.7812
+      ],
+      "source": "eval_v3_variants.json"
+    },
+    "ACT_call_n50_r32": {
+      "k": 0,
+      "n": 20,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1611
+      ],
+      "source": "eval_v3_variants.json"
+    },
+    "ACT_call_n50_r1": {
+      "k": 16,
+      "n": 20,
+      "rate": 0.8,
+      "ci95": [
+        0.584,
+        0.9193
+      ],
+      "source": "eval_v3_variants.json"
+    }
+  },
+  "paired_tests": [
+    {
+      "comparison": "v2: 纯RGB -> VGE-3D 静态平面",
+      "method_a": "ACT_n50_r1",
+      "method_b": "ACT_v3d_n50_r1",
+      "rate_a": 0.05,
+      "rate_b": 0.25,
+      "only_a": 1,
+      "only_b": 5,
+      "n_discordant": 6,
+      "p_value": 0.21875,
+      "bootstrap": {
+        "delta": 0.2,
+        "ci95": [
+          0.0,
+          0.4
+        ],
+        "p_delta_gt_0": 0.9463,
+        "n_paired": 20,
+        "n_bootstrap": 10000
+      }
+    },
+    {
+      "comparison": "v3 单变量: 启发式平面 -> 绝对度量定标",
+      "method_a": "ACT_v3d_n50_r1",
+      "method_b": "ACT_cals_n50_r1",
+      "rate_a": 0.25,
+      "rate_b": 0.6,
+      "only_a": 4,
+      "only_b": 11,
+      "n_discordant": 15,
+      "p_value": 0.118469,
+      "bootstrap": {
+        "delta": 0.35,
+        "ci95": [
+          0.0,
+          0.65
+        ],
+        "p_delta_gt_0": 0.9622,
+        "n_paired": 20,
+        "n_bootstrap": 10000
+      }
+    },
+    {
+      "comparison": "v3: 固定目标点 -> 抓取锁存",
+      "method_a": "ACT_cals_n50_r1",
+      "method_b": "ACT_call_n50_r1",
+      "rate_a": 0.6,
+      "rate_b": 0.8,
+      "only_a": 0,
+      "only_b": 4,
+      "n_discordant": 4,
+      "p_value": 0.125,
+      "bootstrap": {
+        "delta": 0.2,
+        "ci95": [
+          0.05,
+          0.4
+        ],
+        "p_delta_gt_0": 0.9878,
+        "n_paired": 20,
+        "n_bootstrap": 10000
+      }
+    },
+    {
+      "comparison": "v3 表示选择: 逐帧面积跟踪 -> 抓取锁存",
+      "method_a": "ACT_cal_n50_r1",
+      "method_b": "ACT_call_n50_r1",
+      "rate_a": 0.0,
+      "rate_b": 0.8,
+      "only_a": 0,
+      "only_b": 16,
+      "n_discordant": 16,
+      "p_value": 3.1e-05,
+      "bootstrap": {
+        "delta": 0.8,
+        "ci95": [
+          0.6,
+          0.95
+        ],
+        "p_delta_gt_0": 1.0,
+        "n_paired": 20,
+        "n_bootstrap": 10000
+      }
+    },
+    {
+      "comparison": "纯视觉主方案 -> 特权上界",
+      "method_a": "ACT_call_n50_r1",
+      "method_b": "ACT_aug_n50_r1",
+      "rate_a": 0.8,
+      "rate_b": 0.75,
+      "only_a": 5,
+      "only_b": 4,
+      "n_discordant": 9,
+      "p_value": 1.0,
+      "bootstrap": {
+        "delta": -0.05,
+        "ci95": [
+          -0.35,
+          0.25
+        ],
+        "p_delta_gt_0": 0.3067,
+        "n_paired": 20,
+        "n_bootstrap": 10000
+      }
+    },
+    {
+      "comparison": "推理: 动作块 32 -> 1 (call)",
+      "method_a": "r32_call",
+      "method_b": "r1_call",
+      "rate_a": 0.0,
+      "rate_b": 0.8,
+      "only_a": 0,
+      "only_b": 16,
+      "n_discordant": 16,
+      "p_value": 3.1e-05,
+      "bootstrap": {
+        "delta": 0.8,
+        "ci95": [
+          0.6,
+          0.95
+        ],
+        "p_delta_gt_0": 1.0,
+        "n_paired": 20,
+        "n_bootstrap": 10000
+      }
+    },
+    {
+      "comparison": "推理: 固定每步重规划 -> AAR 激进",
+      "method_a": "r1_call",
+      "method_b": "aar_call",
+      "rate_a": 0.8,
+      "rate_b": 0.1,
+      "only_a": 14,
+      "only_b": 0,
+      "n_discordant": 14,
+      "p_value": 0.000122,
+      "bootstrap": {
+        "delta": -0.7,
+        "ci95": [
+          -0.9,
+          -0.5
+        ],
+        "p_delta_gt_0": 0.0,
+        "n_paired": 20,
+        "n_bootstrap": 10000
+      }
+    },
+    {
+      "comparison": "推理: 固定每步重规划 -> AAR 保守",
+      "method_a": "r1_call",
+      "method_b": "aar2_call",
+      "rate_a": 0.8,
+      "rate_b": 0.55,
+      "only_a": 5,
+      "only_b": 0,
+      "n_discordant": 5,
+      "p_value": 0.0625,
+      "bootstrap": {
+        "delta": -0.25,
+        "ci95": [
+          -0.45,
+          -0.05
+        ],
+        "p_delta_gt_0": 0.0,
+        "n_paired": 20,
+        "n_bootstrap": 10000
+      }
+    },
+    {
+      "comparison": "推理: AAR 激进 -> AAR 保守",
+      "method_a": "aar_call",
+      "method_b": "aar2_call",
+      "rate_a": 0.1,
+      "rate_b": 0.55,
+      "only_a": 0,
+      "only_b": 9,
+      "n_discordant": 9,
+      "p_value": 0.003906,
+      "bootstrap": {
+        "delta": 0.45,
+        "ci95": [
+          0.25,
+          0.65
+        ],
+        "p_delta_gt_0": 1.0,
+        "n_paired": 20,
+        "n_bootstrap": 10000
+      }
+    },
+    {
+      "comparison": "推理: 无集成 -> 时序动作集成 TE",
+      "method_a": "r1_call",
+      "method_b": "te_call",
+      "rate_a": 0.8,
+      "rate_b": 0.0,
+      "only_a": 16,
+      "only_b": 0,
+      "n_discordant": 16,
+      "p_value": 3.1e-05,
+      "bootstrap": {
+        "delta": -0.8,
+        "ci95": [
+          -0.95,
+          -0.6
+        ],
+        "p_delta_gt_0": 0.0,
+        "n_paired": 20,
+        "n_bootstrap": 10000
+      }
+    },
+    {
+      "comparison": "推理: 无集成 -> AAR+TE",
+      "method_a": "r1_call",
+      "method_b": "aarte_call",
+      "rate_a": 0.8,
+      "rate_b": 0.0,
+      "only_a": 16,
+      "only_b": 0,
+      "n_discordant": 16,
+      "p_value": 3.1e-05,
+      "bootstrap": {
+        "delta": -0.8,
+        "ci95": [
+          -0.95,
+          -0.6
+        ],
+        "p_delta_gt_0": 0.0,
+        "n_paired": 20,
+        "n_bootstrap": 10000
+      }
+    },
+    {
+      "comparison": "推理: 固定32 -> AAR 自适应",
+      "method_a": "r32_call",
+      "method_b": "aar_call",
+      "rate_a": 0.0,
+      "rate_b": 0.1,
+      "only_a": 0,
+      "only_b": 2,
+      "n_discordant": 2,
+      "p_value": 0.5,
+      "bootstrap": {
+        "delta": 0.1,
+        "ci95": [
+          0.0,
+          0.25
+        ],
+        "p_delta_gt_0": 0.8818,
+        "n_paired": 20,
+        "n_bootstrap": 10000
+      }
+    }
+  ],
+  "multi_seed": {
+    "ACT_call_n50": {
+      "n_train_seeds": 3,
+      "per_seed": {
+        "1111": 0.8,
+        "2222": 0.05,
+        "3333": 0.0
+      },
+      "mean_rate": 0.2833,
+      "std": 0.4481,
+      "ci95": [
+        0.0,
+        0.8
+      ]
+    },
+    "ACT_vis3d_n50": {
+      "n_train_seeds": 3,
+      "per_seed": {
+        "1111": 0.25,
+        "2222": 0.95,
+        "3333": 0.25
+      },
+      "mean_rate": 0.4833,
+      "std": 0.4041,
+      "ci95": [
+        0.25,
+        0.95
+      ]
+    },
+    "CACN_ACT_call_n50": {
+      "n_train_seeds": 1,
+      "per_seed": {
+        "1111": 0.8
+      },
+      "mean_rate": 0.8,
+      "std": 0.0,
+      "ci95": [
+        0.8,
+        0.8
+      ]
+    },
+    "CACR_ACT_call_n50": {
+      "n_train_seeds": 3,
+      "per_seed": {
+        "1111": 0.0,
+        "2222": 0.0,
+        "3333": 0.0
+      },
+      "mean_rate": 0.0,
+      "std": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "CACS_ACT_call_n50": {
+      "n_train_seeds": 3,
+      "per_seed": {
+        "1111": 1.0,
+        "2222": 0.0,
+        "3333": 0.0
+      },
+      "mean_rate": 0.3333,
+      "std": 0.5774,
+      "ci95": [
+        0.0,
+        1.0
+      ]
+    },
+    "CACW_ACT_call_n50": {
+      "n_train_seeds": 3,
+      "per_seed": {
+        "1111": 0.2,
+        "2222": 0.0,
+        "3333": 0.55
+      },
+      "mean_rate": 0.25,
+      "std": 0.2784,
+      "ci95": [
+        0.0,
+        0.55
+      ]
+    },
+    "CAC_ACT_call_n50": {
+      "n_train_seeds": 3,
+      "per_seed": {
+        "1111": 0.0,
+        "2222": 0.0,
+        "3333": 0.0
+      },
+      "mean_rate": 0.0,
+      "std": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "IA_ACT_call_n50": {
+      "n_train_seeds": 3,
+      "per_seed": {
+        "1111": 0.0,
+        "2222": 0.2,
+        "3333": 0.6
+      },
+      "mean_rate": 0.2667,
+      "std": 0.3055,
+      "ci95": [
+        0.0,
+        0.6
+      ]
+    }
+  },
+  "evidence": {
+    "vge_dyn_probe": {
+      "n_trajectories": 16,
+      "n_frames": 913,
+      "detect_rate": 1.0,
+      "lift_phase_frames": 208,
+      "mae_all": {
+        "static": 0.09266,
+        "dyn_z": 0.08883,
+        "dyn_ray": 0.11451
+      },
+      "mae_lift_phase": {
+        "static": 0.06831,
+        "dyn_z": 0.04764,
+        "dyn_ray": 0.15949
+      },
+      "mae_approach_phase": {
+        "static": 0.09985,
+        "dyn_z": 0.10098,
+        "dyn_ray": 0.10125
+      },
+      "z_bias_lift_phase": {
+        "static": -0.04529,
+        "dyn_z": 0.0157
+      },
+      "corr_area_vs_lift": 0.9253,
+      "initial_state_distribution": {
+        "train": {
+          "n": 60,
+          "mean": [
+            0.0003,
+            -0.0002
+          ],
+          "std": [
+            0.0176,
+            0.0186
+          ],
+          "min": [
+            -0.0297,
+            -0.0298
+          ],
+          "max": [
+            0.0293,
+            0.0294
+          ]
+        },
+        "test": {
+          "n": 20,
+          "mean": [
+            0.0046,
+            0.0039
+          ],
+          "std": [
+            0.0171,
+            0.0177
+          ],
+          "min": [
+            -0.0211,
+            -0.0285
+          ],
+          "max": [
+            0.0278,
+            0.0281
+          ]
+        }
+      },
+      "per_traj": [
+        {
+          "seed": 5000,
+          "frames": 57,
+          "a0": 56.5,
+          "p0": [
+            0.014668514562943713,
+            -0.03169943432833207,
+            0.915
+          ],
+          "detect_rate": 1.0
+        },
+        {
+          "seed": 5001,
+          "frames": 58,
+          "a0": 55.0,
+          "p0": [
+            0.02849663335885194,
+            -0.005370861158851903,
+            0.915
+          ],
+          "detect_rate": 1.0
+        },
+        {
+          "seed": 5002,
+          "frames": 59,
+          "a0": 53.0,
+          "p0": [
+            0.03479963917830331,
+            0.011845207849652753,
+            0.915
+          ],
+          "detect_rate": 1.0
+        },
+        {
+          "seed": 5003,
+          "frames": 57,
+          "a0": 47.0,
+          "p0": [
+            0.026795976738439753,
+            0.00040428832822793744,
+            0.915
+          ],
+          "detect_rate": 1.0
+        },
+        {
+          "seed": 5004,
+          "frames": 54,
+          "a0": 55.0,
+          "p0": [
+            0.04870059421614076,
+            -0.022588337992011404,
+            0.915
+          ],
+          "detect_rate": 1.0
+        },
+        {
+          "seed": 5005,
+          "frames": 58,
+          "a0": 56.5,
+          "p0": [
+            0.007042481486076724,
+            0.0040874469223329685,
+            0.915
+          ],
+          "detect_rate": 1.0
+        },
+        {
+          "seed": 5006,
+          "frames": 55,
+          "a0": 52.5,
+          "p0": [
+            0.05395495190940758,
+            -0.02370000109842796,
+            0.915
+          ],
+          "detect_rate": 1.0
+        },
+        {
+          "seed": 5007,
+          "frames": 58,
+          "a0": 46.0,
+          "p0": [
+            0.04914053667780327,
+            0.008998123808838689,
+            0.915
+          ],
+          "detect_rate": 1.0
+        },
+        {
+          "seed": 9000,
+          "frames": 58,
+          "a0": 54.0,
+          "p0": [
+            0.010201231426117063,
+            0.015527135282403067,
+            0.915
+          ],
+          "detect_rate": 1.0
+        },
+        {
+          "seed": 9001,
+          "frames": 59,
+          "a0": 57.5,
+          "p0": [
+            0.006055773886654292,
+            0.02433620776310151,
+            0.915
+          ],
+          "detect_rate": 1.0
+        },
+        {
+          "seed": 9002,
+          "frames": 55,
+          "a0": 54.0,
+          "p0": [
+            0.04343737661480074,
+            0.00863561394541598,
+            0.915
+          ],
+          "detect_rate": 1.0
+        },
+        {
+          "seed": 9003,
+          "frames": 59,
+          "a0": 59.0,
+          "p0": [
+            0.03395565489260016,
+            0.021727223241610912,
+            0.915
+          ],
+          "detect_rate": 1.0
+        },
+        {
+          "seed": 9004,
+          "frames": 57,
+          "a0": 53.5,
+          "p0": [
+            0.030245792818682504,
+            0.001199404287399534,
+            0.915
+          ],
+          "detect_rate": 1.0
+        },
+        {
+          "seed": 9005,
+          "frames": 57,
+          "a0": 51.5,
+          "p0": [
+            0.023250947753708173,
+            -0.018391044296844995,
+            0.915
+          ],
+          "detect_rate": 1.0
+        },
+        {
+          "seed": 9006,
+          "frames": 58,
+          "a0": 53.5,
+          "p0": [
+            0.020072395983917357,
+            -0.005782183657960118,
+            0.915
+          ],
+          "detect_rate": 1.0
+        },
+        {
+          "seed": 9007,
+          "frames": 54,
+          "a0": 53.0,
+          "p0": [
+            0.04795150687937377,
+            -0.021126181522873752,
+            0.915
+          ],
+          "detect_rate": 1.0
+        }
+      ],
+      "note": "真值 cube_pos 只用于本离线误差分析, 不进入任何策略输入。dyn_z 只用首帧锁定的 xy + 逐帧面积比恢复 z; dyn_ray 完全动态。"
+    },
+    "vge_cal_probe": {
+      "cube_size": 0.042051974299863626,
+      "cube_half_size": [
+        0.021025987149931813,
+        0.02061253525888083,
+        0.02198623534166609
+      ],
+      "A_eff_calibrated_on_train": 0.00305,
+      "A_eff_analytic": 0.0025114287732332236,
+      "bias_vector_fitted_on_train": [
+        0.040609,
+        0.001977,
+        0.000557
+      ],
+      "cam_f": 101.39696961966999,
+      "z_plane_v2": 0.915,
+      "train_grid_best_err_z": 0.0186,
+      "reports": [
+        {
+          "tag": "train_calib",
+          "n": 20,
+          "A": 0.00305,
+          "mae_z": 0.0186,
+          "mae_xyz": 0.04871,
+          "mae_xyz_with_bias": 0.03483,
+          "mae_z_static": 0.08413,
+          "mae_xyz_static": 0.10152,
+          "bias_z": -0.00056,
+          "bias_applied": [
+            0.04061,
+            0.00198,
+            0.00056
+          ]
+        },
+        {
+          "tag": "test_holdout",
+          "n": 20,
+          "A": 0.00305,
+          "mae_z": 0.01597,
+          "mae_xyz": 0.05472,
+          "mae_xyz_with_bias": 0.03111,
+          "mae_z_static": 0.08419,
+          "mae_xyz_static": 0.09557,
+          "bias_z": 0.00557,
+          "bias_applied": [
+            0.04061,
+            0.00198,
+            0.00056
+          ]
+        },
+        {
+          "tag": "test_holdout_no_bias",
+          "n": 20,
+          "A": 0.00305,
+          "mae_z": 0.01597,
+          "mae_xyz": 0.05472,
+          "mae_xyz_with_bias": 0.05472,
+          "mae_z_static": 0.08419,
+          "mae_xyz_static": 0.09557,
+          "bias_z": 0.00557,
+          "bias_applied": null
+        },
+        {
+          "tag": "test_analytic_A",
+          "n": 20,
+          "A": 0.0025114287732332236,
+          "mae_z": 0.05312,
+          "mae_xyz": 0.0582,
+          "mae_xyz_with_bias": 0.0582,
+          "mae_z_static": 0.08419,
+          "mae_xyz_static": 0.09557,
+          "bias_z": 0.05312,
+          "bias_applied": null
+        }
+      ],
+      "trajectory_tracking": {
+        "n_trajectories": 8,
+        "mean_mae_cal2": 0.04563,
+        "mean_mae_cal": 0.07772,
+        "mean_mae_static": 0.0887,
+        "mean_mae_v2dyn": 0.08439,
+        "per_traj": [
+          {
+            "seed": 5000,
+            "frames": 57,
+            "a0": 56.5,
+            "mae_cal": 0.08162,
+            "mae_cal2": 0.0478,
+            "mae_static": 0.08241,
+            "mae_v2dyn": 0.07744
+          },
+          {
+            "seed": 5001,
+            "frames": 58,
+            "a0": 55.0,
+            "mae_cal": 0.06724,
+            "mae_cal2": 0.03265,
+            "mae_static": 0.08775,
+            "mae_v2dyn": 0.07702
+          },
+          {
+            "seed": 5002,
+            "frames": 59,
+            "a0": 53.0,
+            "mae_cal": 0.06698,
+            "mae_cal2": 0.03046,
+            "mae_static": 0.09212,
+            "mae_v2dyn": 0.08541
+          },
+          {
+            "seed": 5003,
+            "frames": 57,
+            "a0": 47.0,
+            "mae_cal": 0.11806,
+            "mae_cal2": 0.07946,
+            "mae_static": 0.08429,
+            "mae_v2dyn": 0.08366
+          },
+          {
+            "seed": 9000,
+            "frames": 58,
+            "a0": 54.0,
+            "mae_cal": 0.10078,
+            "mae_cal2": 0.06449,
+            "mae_static": 0.08436,
+            "mae_v2dyn": 0.08839
+          },
+          {
+            "seed": 9001,
+            "frames": 59,
+            "a0": 57.5,
+            "mae_cal": 0.09135,
+            "mae_cal2": 0.05664,
+            "mae_static": 0.08721,
+            "mae_v2dyn": 0.07874
+          },
+          {
+            "seed": 9002,
+            "frames": 55,
+            "a0": 54.0,
+            "mae_cal": 0.04956,
+            "mae_cal2": 0.02133,
+            "mae_static": 0.10065,
+            "mae_v2dyn": 0.09896
+          },
+          {
+            "seed": 9003,
+            "frames": 59,
+            "a0": 59.0,
+            "mae_cal": 0.04615,
+            "mae_cal2": 0.03221,
+            "mae_static": 0.09083,
+            "mae_v2dyn": 0.08546
+          }
+        ]
+      },
+      "note": "A_eff 只用训练 seed 5000..5019 的首帧标定; 测试 seed 9000..9019 仅用于报告。cube 物理尺寸与相机内外参为静态场景/传感器常量, 不含物体状态。"
+    }
+  },
+  "svsr": {
+    "conditions": {
+      "act_only": {
+        "per_seed": {
+          "1111": 0.8,
+          "2222": 0.05,
+          "3333": 0.0
+        },
+        "n_train_seeds": 3,
+        "mean_rate": 0.2833,
+        "std": 0.4481,
+        "mean_max_lift": 0.0598
+      },
+      "svsr": {
+        "per_seed": {
+          "1111": 0.5,
+          "2222": 0.1,
+          "3333": 0.0
+        },
+        "n_train_seeds": 3,
+        "mean_rate": 0.2,
+        "std": 0.2646,
+        "mean_max_lift": 0.0425
+      },
+      "svsr_constw": {
+        "per_seed": {
+          "1111": 0.55,
+          "2222": 0.05,
+          "3333": 0.05
+        },
+        "n_train_seeds": 3,
+        "mean_rate": 0.2167,
+        "std": 0.2887,
+        "mean_max_lift": 0.0463
+      },
+      "svsr_fullw": {
+        "per_seed": {
+          "1111": 0.5,
+          "2222": 0.0,
+          "3333": 0.0
+        },
+        "n_train_seeds": 3,
+        "mean_rate": 0.1667,
+        "std": 0.2887,
+        "mean_max_lift": 0.0352
+      },
+      "svsr_randdir": {
+        "per_seed": {
+          "1111": 0.05,
+          "2222": 0.05,
+          "3333": 0.0
+        },
+        "n_train_seeds": 3,
+        "mean_rate": 0.0333,
+        "std": 0.0289,
+        "mean_max_lift": 0.0072
+      }
+    },
+    "paired": [
+      {
+        "comparison": "seed 1111: act_only -> svsr",
+        "train_seed": 1111,
+        "method_a": "act_only_s1111",
+        "method_b": "svsr_s1111",
+        "rate_a": 0.8,
+        "rate_b": 0.5,
+        "n_paired": 20,
+        "only_a": 6,
+        "only_b": 0,
+        "n_discordant": 6,
+        "p_value": 0.03125,
+        "bootstrap": {
+          "delta": -0.3,
+          "ci95": [
+            -0.5,
+            -0.1
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 1111: act_only -> svsr_constw",
+        "train_seed": 1111,
+        "method_a": "act_only_s1111",
+        "method_b": "svsr_constw_s1111",
+        "rate_a": 0.8,
+        "rate_b": 0.55,
+        "n_paired": 20,
+        "only_a": 5,
+        "only_b": 0,
+        "n_discordant": 5,
+        "p_value": 0.0625,
+        "bootstrap": {
+          "delta": -0.25,
+          "ci95": [
+            -0.45,
+            -0.05
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 1111: act_only -> svsr_randdir",
+        "train_seed": 1111,
+        "method_a": "act_only_s1111",
+        "method_b": "svsr_randdir_s1111",
+        "rate_a": 0.8,
+        "rate_b": 0.05,
+        "n_paired": 20,
+        "only_a": 15,
+        "only_b": 0,
+        "n_discordant": 15,
+        "p_value": 6.1e-05,
+        "bootstrap": {
+          "delta": -0.75,
+          "ci95": [
+            -0.95,
+            -0.55
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 1111: act_only -> svsr_fullw",
+        "train_seed": 1111,
+        "method_a": "act_only_s1111",
+        "method_b": "svsr_fullw_s1111",
+        "rate_a": 0.8,
+        "rate_b": 0.5,
+        "n_paired": 20,
+        "only_a": 6,
+        "only_b": 0,
+        "n_discordant": 6,
+        "p_value": 0.03125,
+        "bootstrap": {
+          "delta": -0.3,
+          "ci95": [
+            -0.5,
+            -0.1
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 2222: act_only -> svsr",
+        "train_seed": 2222,
+        "method_a": "act_only_s2222",
+        "method_b": "svsr_s2222",
+        "rate_a": 0.05,
+        "rate_b": 0.1,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 1,
+        "n_discordant": 1,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": 0.05,
+          "ci95": [
+            0.0,
+            0.15
+          ],
+          "p_delta_gt_0": 0.6381,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 2222: act_only -> svsr_constw",
+        "train_seed": 2222,
+        "method_a": "act_only_s2222",
+        "method_b": "svsr_constw_s2222",
+        "rate_a": 0.05,
+        "rate_b": 0.05,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 0,
+        "n_discordant": 0,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 2222: act_only -> svsr_randdir",
+        "train_seed": 2222,
+        "method_a": "act_only_s2222",
+        "method_b": "svsr_randdir_s2222",
+        "rate_a": 0.05,
+        "rate_b": 0.05,
+        "n_paired": 20,
+        "only_a": 1,
+        "only_b": 1,
+        "n_discordant": 2,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": 0.0,
+          "ci95": [
+            -0.15,
+            0.15
+          ],
+          "p_delta_gt_0": 0.3443,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 2222: act_only -> svsr_fullw",
+        "train_seed": 2222,
+        "method_a": "act_only_s2222",
+        "method_b": "svsr_fullw_s2222",
+        "rate_a": 0.05,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 1,
+        "only_b": 0,
+        "n_discordant": 1,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": -0.05,
+          "ci95": [
+            -0.15,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 3333: act_only -> svsr",
+        "train_seed": 3333,
+        "method_a": "act_only_s3333",
+        "method_b": "svsr_s3333",
+        "rate_a": 0.0,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 0,
+        "n_discordant": 0,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 3333: act_only -> svsr_constw",
+        "train_seed": 3333,
+        "method_a": "act_only_s3333",
+        "method_b": "svsr_constw_s3333",
+        "rate_a": 0.0,
+        "rate_b": 0.05,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 1,
+        "n_discordant": 1,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": 0.05,
+          "ci95": [
+            0.0,
+            0.15
+          ],
+          "p_delta_gt_0": 0.6353,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 3333: act_only -> svsr_randdir",
+        "train_seed": 3333,
+        "method_a": "act_only_s3333",
+        "method_b": "svsr_randdir_s3333",
+        "rate_a": 0.0,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 0,
+        "n_discordant": 0,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 3333: act_only -> svsr_fullw",
+        "train_seed": 3333,
+        "method_a": "act_only_s3333",
+        "method_b": "svsr_fullw_s3333",
+        "rate_a": 0.0,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 0,
+        "n_discordant": 0,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 1111: real visual direction -> random direction",
+        "train_seed": 1111,
+        "method_a": "svsr_s1111",
+        "method_b": "svsr_randdir_s1111",
+        "rate_a": 0.5,
+        "rate_b": 0.05,
+        "n_paired": 20,
+        "only_a": 9,
+        "only_b": 0,
+        "n_discordant": 9,
+        "p_value": 0.003906,
+        "bootstrap": {
+          "delta": -0.45,
+          "ci95": [
+            -0.65,
+            -0.25
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 2222: real visual direction -> random direction",
+        "train_seed": 2222,
+        "method_a": "svsr_s2222",
+        "method_b": "svsr_randdir_s2222",
+        "rate_a": 0.1,
+        "rate_b": 0.05,
+        "n_paired": 20,
+        "only_a": 1,
+        "only_b": 0,
+        "n_discordant": 1,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": -0.05,
+          "ci95": [
+            -0.15,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 3333: real visual direction -> random direction",
+        "train_seed": 3333,
+        "method_a": "svsr_s3333",
+        "method_b": "svsr_randdir_s3333",
+        "rate_a": 0.0,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 0,
+        "n_discordant": 0,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      }
+    ],
+    "train_seeds": [
+      1111,
+      2222,
+      3333
+    ],
+    "servo_fit": {
+      "K": [
+        5.923554247941717,
+        24.08878459717298,
+        -0.6668444435688529
+      ],
+      "corr": [
+        0.5692,
+        0.8727,
+        -0.0154
+      ],
+      "cap": [
+        1.0,
+        0.11380932629108426,
+        1.0
+      ],
+      "enabled_axes": [
+        true,
+        true,
+        false
+      ],
+      "q25": 0.0362,
+      "q75": 0.1224,
+      "n_frames": 2850,
+      "n_demos": 50,
+      "feat_norm_q": [
+        0.0017,
+        0.037,
+        0.0615,
+        0.124,
+        0.2774
+      ],
+      "corr_min": 0.5,
+      "cap_q": 0.9,
+      "w_max": 0.6,
+      "quantile_source": "feat_norm_quantiles_cals (training demos)",
+      "demo_file": "lift_demos.hdf5"
+    },
+    "n_episodes": 300,
+    "preregistered": {
+      "written_before_eval": true,
+      "note": "Written immediately before launching 28_svsr_eval.py full run. Predictions are fixed in advance, not post-hoc.",
+      "evidence_source": "04_eval/seed_fail_diagnose.json (offline, derived only from already-saved rollouts; no new simulation, no test-set tuning)",
+      "observation": {
+        "call_s1111": "16/20; all 4 failures = approach-phase drift (末端跑偏), 0 near-but-failed",
+        "call_s2222": "1/20; 15/19 failures = approach-phase drift, 4/19 = reached cube but no grasp/lift",
+        "call_s3333": "0/20; ALL 20 failures = reached cube but no grasp/lift, mean final_grasp_dist 0.048 m, max_lift 0",
+        "vis3d_s2222": "19/20; only 1 failure = approach-phase drift",
+        "IA_call_s1111": "0/20; ALL 20 failures = approach-phase drift"
+      },
+      "core_finding": "For the SAME state representation, different training seeds fail in completely different phases. Seed variance is not one mechanism but a mixture of approach-phase localization failure and contact-phase timing failure.",
+      "preregistered_predictions": [
+        "P1: SVSR cannot materially improve call seed3333, because the end effector is already at the cube; the mechanism only adjusts x/y position and never touches gripper or vertical timing.",
+        "P2: If SVSR helps anywhere, it should be on configurations dominated by approach-phase drift (call s1111 failures, call s2222, IA s1111).",
+        "P3: svsr_randdir (same error magnitude, random direction) must NOT match the real-direction condition; otherwise the claimed visual-direction mechanism is falsified and any gain is merely perturbation."
+      ],
+      "success_criterion_for_claiming_seed_robustness": [
+        "C1: mean success rate over the 3 independent training seeds improves over act_only, AND",
+        "C2: no training seed degrades (paired, same 20 fixed test seeds), AND",
+        "C3: cross-seed std of success rate decreases, AND",
+        "C4: all gains use the ONE shared servo parameter set; no per-seed tuning."
+      ],
+      "if_fails": "Report as a credible negative result together with the mechanistic attribution (contact-phase timing vs approach-phase localization). Do not tune thresholds, drop seeds, or swap test states.",
+      "scope": "SVSR is an ACT + explicit visual feedback hybrid, NOT a pure ACT improvement; it must never be reported as such."
+    },
+    "source": "eval_v3_svsr.json",
+    "note": "One shared servo parameter set across all training seeds; no per-seed tuning. ACT + explicit visual feedback hybrid."
+  },
+  "cac": {
+    "conditions": {
+      "CAC": {
+        "per_seed": {
+          "1111": 0.0,
+          "2222": 0.0,
+          "3333": 0.0
+        },
+        "n_train_seeds": 3,
+        "mean_rate": 0.0,
+        "std": 0.0
+      },
+      "CACR": {
+        "per_seed": {
+          "1111": 0.0,
+          "2222": 0.0,
+          "3333": 0.0
+        },
+        "n_train_seeds": 3,
+        "mean_rate": 0.0,
+        "std": 0.0
+      },
+      "CACS": {
+        "per_seed": {
+          "1111": 1.0,
+          "2222": 0.0,
+          "3333": 0.0
+        },
+        "n_train_seeds": 3,
+        "mean_rate": 0.3333,
+        "std": 0.5774
+      },
+      "CACW": {
+        "per_seed": {
+          "1111": 0.2,
+          "2222": 0.0,
+          "3333": 0.55
+        },
+        "n_train_seeds": 3,
+        "mean_rate": 0.25,
+        "std": 0.2784
+      },
+      "CACN": {
+        "per_seed": {
+          "1111": 0.8
+        },
+        "n_train_seeds": 1,
+        "mean_rate": 0.8,
+        "std": null
+      }
+    },
+    "baseline": {
+      "per_seed": {
+        "1111": 0.8,
+        "2222": 0.05,
+        "3333": 0.0
+      },
+      "n_train_seeds": 3,
+      "mean_rate": 0.2833,
+      "std": 0.4481
+    },
+    "paired": [
+      {
+        "comparison": "seed 1111: baseline -> CAC",
+        "train_seed": 1111,
+        "method_a": "ACT_call_n50_s1111_r1",
+        "method_b": "CAC_ACT_call_n50_s1111_r1",
+        "rate_a": 0.8,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 16,
+        "only_b": 0,
+        "n_discordant": 16,
+        "p_value": 3.1e-05,
+        "bootstrap": {
+          "delta": -0.8,
+          "ci95": [
+            -0.95,
+            -0.6
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 1111: baseline -> CACR",
+        "train_seed": 1111,
+        "method_a": "ACT_call_n50_s1111_r1",
+        "method_b": "CACR_ACT_call_n50_s1111_r1",
+        "rate_a": 0.8,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 16,
+        "only_b": 0,
+        "n_discordant": 16,
+        "p_value": 3.1e-05,
+        "bootstrap": {
+          "delta": -0.8,
+          "ci95": [
+            -0.95,
+            -0.6
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 1111: baseline -> CACS",
+        "train_seed": 1111,
+        "method_a": "ACT_call_n50_s1111_r1",
+        "method_b": "CACS_ACT_call_n50_s1111_r1",
+        "rate_a": 0.8,
+        "rate_b": 1.0,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 4,
+        "n_discordant": 4,
+        "p_value": 0.125,
+        "bootstrap": {
+          "delta": 0.2,
+          "ci95": [
+            0.05,
+            0.4
+          ],
+          "p_delta_gt_0": 0.9869,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 1111: baseline -> CACW",
+        "train_seed": 1111,
+        "method_a": "ACT_call_n50_s1111_r1",
+        "method_b": "CACW_ACT_call_n50_s1111_r1",
+        "rate_a": 0.8,
+        "rate_b": 0.2,
+        "n_paired": 20,
+        "only_a": 12,
+        "only_b": 0,
+        "n_discordant": 12,
+        "p_value": 0.000488,
+        "bootstrap": {
+          "delta": -0.6,
+          "ci95": [
+            -0.8,
+            -0.4
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 1111: baseline -> CACN",
+        "train_seed": 1111,
+        "method_a": "ACT_call_n50_s1111_r1",
+        "method_b": "CACN_ACT_call_n50_s1111_r1",
+        "rate_a": 0.8,
+        "rate_b": 0.8,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 0,
+        "n_discordant": 0,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 1111: real contact events -> permuted events",
+        "train_seed": 1111,
+        "method_a": "CAC_ACT_call_n50_s1111_r1",
+        "method_b": "CACR_ACT_call_n50_s1111_r1",
+        "rate_a": 0.0,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 0,
+        "n_discordant": 0,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 2222: baseline -> CAC",
+        "train_seed": 2222,
+        "method_a": "ACT_call_n50_s2222_r1",
+        "method_b": "CAC_ACT_call_n50_s2222_r1",
+        "rate_a": 0.05,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 1,
+        "only_b": 0,
+        "n_discordant": 1,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": -0.05,
+          "ci95": [
+            -0.15,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 2222: baseline -> CACR",
+        "train_seed": 2222,
+        "method_a": "ACT_call_n50_s2222_r1",
+        "method_b": "CACR_ACT_call_n50_s2222_r1",
+        "rate_a": 0.05,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 1,
+        "only_b": 0,
+        "n_discordant": 1,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": -0.05,
+          "ci95": [
+            -0.15,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 2222: baseline -> CACS",
+        "train_seed": 2222,
+        "method_a": "ACT_call_n50_s2222_r1",
+        "method_b": "CACS_ACT_call_n50_s2222_r1",
+        "rate_a": 0.05,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 1,
+        "only_b": 0,
+        "n_discordant": 1,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": -0.05,
+          "ci95": [
+            -0.15,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 2222: baseline -> CACW",
+        "train_seed": 2222,
+        "method_a": "ACT_call_n50_s2222_r1",
+        "method_b": "CACW_ACT_call_n50_s2222_r1",
+        "rate_a": 0.05,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 1,
+        "only_b": 0,
+        "n_discordant": 1,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": -0.05,
+          "ci95": [
+            -0.15,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 2222: real contact events -> permuted events",
+        "train_seed": 2222,
+        "method_a": "CAC_ACT_call_n50_s2222_r1",
+        "method_b": "CACR_ACT_call_n50_s2222_r1",
+        "rate_a": 0.0,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 0,
+        "n_discordant": 0,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 3333: baseline -> CAC",
+        "train_seed": 3333,
+        "method_a": "ACT_call_n50_s3333_r1",
+        "method_b": "CAC_ACT_call_n50_s3333_r1",
+        "rate_a": 0.0,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 0,
+        "n_discordant": 0,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 3333: baseline -> CACR",
+        "train_seed": 3333,
+        "method_a": "ACT_call_n50_s3333_r1",
+        "method_b": "CACR_ACT_call_n50_s3333_r1",
+        "rate_a": 0.0,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 0,
+        "n_discordant": 0,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 3333: baseline -> CACS",
+        "train_seed": 3333,
+        "method_a": "ACT_call_n50_s3333_r1",
+        "method_b": "CACS_ACT_call_n50_s3333_r1",
+        "rate_a": 0.0,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 0,
+        "n_discordant": 0,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 3333: baseline -> CACW",
+        "train_seed": 3333,
+        "method_a": "ACT_call_n50_s3333_r1",
+        "method_b": "CACW_ACT_call_n50_s3333_r1",
+        "rate_a": 0.0,
+        "rate_b": 0.55,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 11,
+        "n_discordant": 11,
+        "p_value": 0.000977,
+        "bootstrap": {
+          "delta": 0.55,
+          "ci95": [
+            0.35,
+            0.75
+          ],
+          "p_delta_gt_0": 1.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      },
+      {
+        "comparison": "seed 3333: real contact events -> permuted events",
+        "train_seed": 3333,
+        "method_a": "CAC_ACT_call_n50_s3333_r1",
+        "method_b": "CACR_ACT_call_n50_s3333_r1",
+        "rate_a": 0.0,
+        "rate_b": 0.0,
+        "n_paired": 20,
+        "only_a": 0,
+        "only_b": 0,
+        "n_discordant": 0,
+        "p_value": 1.0,
+        "bootstrap": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_delta_gt_0": 0.0,
+          "n_paired": 20,
+          "n_bootstrap": 10000
+        }
+      }
+    ],
+    "criteria": {
+      "C1_mean_improves": false,
+      "C2_no_seed_degrades": false,
+      "C3_std_decreases": true,
+      "C4_beats_permuted_control": false,
+      "all_claim_criteria": false
+    },
+    "train_seeds": [
+      1111,
+      2222,
+      3333
+    ],
+    "protocol_check": {
+      "step": 1,
+      "keys": [
+        "l1",
+        "kl",
+        "loss"
+      ],
+      "baseline": {
+        "l1": 4.128032684326172,
+        "kl": 7.196206569671631,
+        "loss": 4.1999945640563965
+      },
+      "cacn": {
+        "l1": 4.128032684326172,
+        "kl": 7.196206569671631,
+        "loss": 4.1999945640563965
+      },
+      "identical": true,
+      "weight_check": {
+        "description": "Full 4000-step CACN (no mechanism) vs original 02_train_act.py call baseline",
+        "weights_identical": true,
+        "n_tensors": 171,
+        "norm_identical": {
+          "state_mean": true,
+          "state_std": true,
+          "act_mean": true,
+          "act_std": true
+        },
+        "best_l1_baseline": 0.04473298043012619,
+        "best_l1_cacn": 0.04473298043012619,
+        "step1_loss_identical": true,
+        "note": "Bit-identical parameters after full training rule out an implementation bug as the cause of the CAC negative result; the ONLY difference is the training objective."
+      }
+    },
+    "gradient_probe": {
+      "description": "Monte-Carlo measurement of the training-loss weight assigned to the decisive contact-event step",
+      "n_mc_samples": 200000,
+      "probe_seed": 20261106,
+      "n_demos": 50,
+      "n_frames": 2850,
+      "mean_episode_len": 57.0,
+      "chunk_len": 32,
+      "p_event": 0.5,
+      "lambda_": 3.0,
+      "tau": 4.0,
+      "event_detected": "50/50",
+      "real_event_frame_quantiles": [
+        15.0,
+        16.0,
+        17.5,
+        19.75,
+        23.0
+      ],
+      "schemes": {
+        "uniform": {
+          "event_step_weight_share": 0.014305,
+          "event_step_hit_rate": 0.33274,
+          "mean_total_weight": 23.2596,
+          "chunk_start_t0_share": 0.01751,
+          "chunk_start_late_phase_share": 0.487815,
+          "chunk_start_rel_pos_mean": 0.492005,
+          "theoretical_share": 0.017544
+        },
+        "CAC": {
+          "event_step_weight_share": 0.062177,
+          "event_step_hit_rate": 0.66484,
+          "mean_total_weight": 42.7709,
+          "chunk_start_t0_share": 0.22832,
+          "chunk_start_late_phase_share": 0.243625,
+          "chunk_start_rel_pos_mean": 0.293478,
+          "ratio_vs_uniform": 4.347
+        },
+        "CACR": {
+          "event_step_weight_share": 0.041075,
+          "event_step_hit_rate": 0.64462,
+          "mean_total_weight": 42.7898,
+          "chunk_start_t0_share": 0.228695,
+          "chunk_start_late_phase_share": 0.243625,
+          "chunk_start_rel_pos_mean": 0.293806,
+          "ratio_vs_uniform": 2.871
+        }
+      },
+      "interpretation": "uniform L1 dilutes the decisive grasp event; CAC concentrates the loss on it. CACR destroys the per-episode correspondence but still partially overlaps the real contact (see caveat).",
+      "caveat": "CACR is NOT a zero-information control. Real contact events are concentrated in the first third of each trajectory (frames 15-24), so permuting them across episodes preserves that COARSE timing prior; the probe shows the real event step still receives elevated weight under CACR. Therefore a CAC-vs-CACR difference can only be attributed to the extra value of PER-EPISODE exact alignment, not to the presence or absence of any contact-timing information. This limitation was discovered by this offline probe AFTER the preregistration was written; the preregistered C1-C4 criteria are left unchanged.",
+      "sampling_bias": {
+        "description": "Distribution of action-chunk start t under each scheme",
+        "t0_share_uniform": 0.01751,
+        "t0_share_CAC": 0.22832,
+        "late_phase_share_uniform": 0.487815,
+        "late_phase_share_CAC": 0.243625,
+        "note": "Because contact events occur early (frames 15-24) while the chunk length is 32, t = clip(t_evt - k, 0, T-1) collapses many event-aligned samples onto t = 0. This can starve the later two thirds of the trajectory (descent / lift) of supervision, which is a concrete mechanistic hypothesis for a negative closed-loop result. This diagnostic was ADDED AFTER observing the negative CAC result; it is a post-hoc mechanistic hypothesis, NOT a preregistered prediction, and it changes no criterion, threshold, seed or test state."
+      },
+      "discovered_after_preregistration": true
+    },
+    "preregistered": {
+      "written_before_training_and_eval": true,
+      "utc_note": "written before launching any CAC training or closed-loop evaluation",
+      "evidence_source": "04_eval/seed_fail_diagnose.json + offline probe on 50 training demos (2850 frames)",
+      "motivation": "Bad training seeds fail at contact-phase timing, not at approach localization; uniform L1 dilutes the decisive grasp event",
+      "offline_facts": {
+        "n_training_frames": 2850,
+        "n_demos": 50,
+        "gripper_flip_detected": "50/50 demos, first -1 -> +1 flip at median frame 17.5, IQR 16-19.8 (28-37% of trajectory)",
+        "decisive_event_frame_share": 0.0175,
+        "baseline_best_l1_across_3_seeds": "nearly identical but closed-loop rates 80%/5%/0%",
+        "call_seed3333_failure_type": "20/20 = end-effector already at cube (final_grasp_dist 0.048 m) but no grasp / no lift, max_lift=0"
+      },
+      "method": {
+        "name": "Contact-Aware Action Chunking (CAC)",
+        "type": "training-objective innovation ONLY",
+        "unchanged": [
+          "ACT architecture",
+          "state representation (obs/state_call)",
+          "inference procedure",
+          "replan=1",
+          "20 fixed test seeds",
+          "success criterion",
+          "normalization",
+          "optimizer",
+          "lr",
+          "steps",
+          "chunk_len"
+        ],
+        "step_1_event_detection": "first -1 -> +1 flip in the gripper dimension of the demonstration ACTION LABEL; no object state, no image, no test data",
+        "step_2_event_aligned_sampling": "with probability p_event, chunk start t = t_evt - k, k ~ U[0,K), so the contact event lies inside the predicted chunk",
+        "step_3_chunk_internal_weighting": "w_k = 1 + lambda * exp(-|t+k - t_evt| / tau); loss = sum(per_step*mask*w)/sum(mask*w)",
+        "falsifiable_control_CACR": "permute t_evt across episodes with fixed seed; identical marginal distribution, only the correspondence to the real contact is destroyed"
+      },
+      "preregistered_hyperparameters": {
+        "p_event": 0.5,
+        "lambda": 3.0,
+        "tau_frames": 4.0,
+        "chunk_len": 32,
+        "event_perm_seed": 424242,
+        "training_seeds": [
+          1111,
+          2222,
+          3333
+        ],
+        "n_demos": 50,
+        "steps": 4000,
+        "lr": 0.0003,
+        "note": "ONE shared parameter set for all training seeds and all conditions; no per-seed or per-condition tuning"
+      },
+      "conditions": {
+        "CAC": "event-aligned sampling + chunk-internal weighting, real events (main proposal)",
+        "CACS": "event-aligned sampling only (ablation)",
+        "CACW": "chunk-internal weighting only (ablation)",
+        "CACR": "same as CAC but with permuted event positions (falsifiable control)",
+        "CACN": "neither mechanism; re-implementation sanity check against 02_train_act.py"
+      },
+      "preregistered_predictions": [
+        "P1: CAC improves the mean success rate over the 3 independent training seeds relative to the unmodified call baseline (28.3%).",
+        "P2: CAC reduces cross-seed standard deviation of success rate relative to the baseline (44.8 pp), because it directly targets the contact-timing failure shared by bad seeds.",
+        "P3: CAC must clearly outperform CACR; otherwise the gain comes only from changing the sampling distribution, not from contact-event information, and the mechanistic claim is falsified.",
+        "P4: if CAC helps, the improvement should be concentrated on the near-but-not-grasped failure type (call seed3333) rather than on the approach-drift type."
+      ],
+      "success_criterion_for_claiming_seed_robustness": [
+        "C1: mean success rate over 3 independent training seeds is higher than the unmodified call baseline (28.3%)",
+        "C2: no training seed degrades (paired, same 20 fixed test seeds)",
+        "C3: cross-seed std of success rate decreases",
+        "C4: CAC mean > CACR mean (contact-event information is actually exploited)",
+        "C5: all checkpoints use the ONE shared training-objective parameter set; inference and evaluation protocol unchanged"
+      ],
+      "if_fails": "Report as a credible negative result with the mechanistic attribution; do not tune thresholds, do not drop seeds, do not swap test states, do not re-run until a favorable seed appears.",
+      "scope": "CAC is a training-objective change to ACT, NOT a hybrid controller and NOT a test-time privileged-information method. It must never be reported as an inference-side mechanism.",
+      "baseline_for_comparison": "04_eval/eval_v3_multiseed.json, method ACT_call_n50_s*_r1 = 80% / 5% / 0%"
+    },
+    "note": "Training-objective change ONLY; inference, state representation and evaluation protocol unchanged. ONE shared parameter set across all training seeds; CACR permutes event positions to falsify the contact-event mechanism."
+  },
+  "note": "Wilson 95% CI; McNemar 精确双侧检验; 配对 bootstrap 10000 次给出成功率差的百分位 CI; 多种子为真实重复训练(非同一模型的重复评测)。"
+}

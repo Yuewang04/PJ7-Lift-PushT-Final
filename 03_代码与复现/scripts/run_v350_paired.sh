@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# v3.50 paired OFF/ON runner for one 10-seed shard.
+# usage: bash run_v350_paired.sh OUT_OFF OUT_ON SEED1 ... SEED10
+# CAL / D1 / D2 are descriptive-or-excluded; B1 / B2 are the UNIQUE blind
+# test, guarded by run_v350_blind_shard.sh. NO outcome-dependent logic here.
+set -euo pipefail
+cd /personal/wy/13_PJ7_Lift_ACT
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+       NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+PY=.venv_pusht/bin/python
+OUT_OFF="$1"; OUT_ON="$2"; shift 2
+SEEDS="$*"
+mkdir -p logs
+if [ -f "$OUT_OFF" ] || [ -f "$OUT_ON" ]; then
+  echo "REFUSE: output already exists: $OUT_OFF / $OUT_ON" >&2
+  exit 1
+fi
+echo "=== PAIRED OFF: $OUT_OFF [$SEEDS] ==="
+$PY scripts/454_pusht_tca.py --seeds $SEEDS --label V350_OFF \
+    --out "$OUT_OFF"
+echo "=== PAIRED ON: $OUT_ON [$SEEDS] ==="
+$PY scripts/454_pusht_tca.py --tca --seeds $SEEDS --label V350_ON \
+    --out "$OUT_ON"
+echo "PAIRED SHARD DONE $OUT_OFF $OUT_ON"

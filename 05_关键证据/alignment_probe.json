@@ -1,0 +1,109 @@
+{
+  "demo_stats": [
+    {
+      "chromatic_frac": 0.0545,
+      "mean_rgb": [
+        247.5,
+        249.9,
+        248.9
+      ],
+      "std_rgb": [
+        26.3,
+        18.8,
+        20.6
+      ],
+      "green": 209,
+      "blue_agent": 34,
+      "bluish_T": 260,
+      "gray_T": 13,
+      "white": 7947
+    },
+    {
+      "chromatic_frac": 0.0511,
+      "mean_rgb": [
+        247.9,
+        250.0,
+        249.3
+      ],
+      "std_rgb": [
+        25.5,
+        18.5,
+        19.6
+      ],
+      "green": 174,
+      "blue_agent": 36,
+      "bluish_T": 254,
+      "gray_T": 13,
+      "white": 8051
+    },
+    {
+      "chromatic_frac": 0.0538,
+      "mean_rgb": [
+        247.6,
+        249.9,
+        249.0
+      ],
+      "std_rgb": [
+        26.0,
+        18.8,
+        20.4
+      ],
+      "green": 190,
+      "blue_agent": 24,
+      "bluish_T": 262,
+      "gray_T": 17,
+      "white": 7868
+    },
+    {
+      "chromatic_frac": 0.0599,
+      "mean_rgb": [
+        247.0,
+        249.9,
+        248.4
+      ],
+      "std_rgb": [
+        26.8,
+        18.5,
+        21.7
+      ],
+      "green": 253,
+      "blue_agent": 24,
+      "bluish_T": 267,
+      "gray_T": 21,
+      "white": 7855
+    },
+    {
+      "chromatic_frac": 0.0503,
+      "mean_rgb": [
+        247.9,
+        250.0,
+        249.5
+      ],
+      "std_rgb": [
+        25.1,
+        18.6,
+        19.3
+      ],
+      "green": 157,
+      "blue_agent": 29,
+      "bluish_T": 264,
+      "gray_T": 14,
+      "white": 7850
+    }
+  ],
+  "pose_estimate": {
+    "n": 20,
+    "missing": 0,
+    "center_err_median_px": 61.742722310765735,
+    "center_err_mean_px": 60.9526473533282,
+    "center_err_max_px": 64.18697330746406,
+    "theta_err_median_rad": 1.4628871781325294,
+    "theta_err_mean_rad": 0.8558347256325103
+  },
+  "domain_gap": {
+    "demo_chromatic_frac": 0.05392,
+    "env_chromatic_frac": 0.052954999999999995,
+    "demo_green_px": 196.6,
+    "env_green_px": 204.2
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "protocol": "PJ7 v3.8 · SR-H independent confirmation set (holdout-2)",
+  "status": "PRE-REGISTERED: written BEFORE any rollout on seeds 11000..11019",
+  "written_at": "see file mtime on the remote host; 59_pusht_holdout2_eval.py records it before the first episode",
+  "rationale": [
+    "The original fixed test seeds 10000..10019 were already used once in v3.6 for model selection and formal evaluation. Re-evaluating new methods on them would no longer be blind.",
+    "v3.7 therefore produced no new test-set numbers at all. To give the v3.8 method a fair, falsifiable formal evaluation without reusing a seen test set, we freeze a SECOND, independent confirmation set that has never appeared in any script or experiment in this project.",
+    "This is a NEW holdout, not a replacement: all v3.6 numbers on 10000..10019 are kept exactly as they are and are reported alongside, never merged, never swapped, never used to pick a favourable number."
+  ],
+  "confirmation_seeds": [11000, 11001, 11002, 11003, 11004, 11005, 11006, 11007, 11008, 11009, 11010, 11011, 11012, 11013, 11014, 11015, 11016, 11017, 11018, 11019],
+  "confirmation_seeds_never_used_before": true,
+  "verification": "grep -rn '11000\\|11019\\|range(110' scripts/*.py returned no matches before this file was written",
+  "environment": {
+    "id": "gym_pusht/PushT-v0",
+    "obs_type": "pixels_agent_pos",
+    "max_steps": 300,
+    "primary_success_rule": "reward >= 0.90 for 5 consecutive steps",
+    "secondary_reported_only": "env.info['is_success'] (official coverage > 0.95), reported alongside but NEVER used as the primary metric",
+    "termination": "episode ends on terminated/truncated exactly as in 13_pusht_eval.py"
+  },
+  "frozen_hyperparameters": {
+    "SR_H40_K1_global": {
+      "H": 40, "k": 1, "mode": "global", "feature": "24x24 grayscale + chroma, PCA-24, agent_pos weighted 0.35",
+      "retrieval": "global nearest neighbour every H steps; replay H consecutive official-demo actions; clip at episode boundary",
+      "reads": "RGB 96x96 + agent_pos ONLY, no simulator ground truth, deployable"
+    },
+    "selection_rule": "H was scanned ONLY on TRAIN seeds 5000..5009 (H in 1,4,8,16,24,32,40,48,64,96,128); H=40 was frozen BEFORE this file was written. No hyperparameter may be tuned on the confirmation seeds."
+  },
+  "frozen_methods": [
+    {"label": "SR_H40_K1_global", "role": "v3.8 NEW method", "deployable": true},
+    {"label": "SR_H1_K1_global", "role": "single-step retrieval control (degenerates to v3.6 VNN_K1)", "deployable": true},
+    {"label": "VSE", "role": "v3.6 best deployable baseline", "deployable": true},
+    {"label": "SR_H40_K1_follow", "role": "mechanistic ablation: local instead of global re-retrieval", "deployable": true},
+    {"label": "random", "role": "random-action floor", "deployable": true}
+  ],
+  "frozen_statistics": [
+    "Wilson 95% confidence interval for every condition",
+    "paired McNemar exact two-sided test: SR_H40_K1_global vs SR_H1_K1_global, and vs VSE",
+    "mean max coverage as a continuous secondary progress metric"
+  ],
+  "frozen_decision_rules": [
+    "P1 (mechanism): SR_H40 must exceed SR_H1 on mean max coverage on the confirmation set.",
+    "P2 (progress): SR_H40 must exceed the v3.7 train-seed wall 0.6832 in mean max coverage.",
+    "P3 (success): report the primary success rate with its Wilson CI; do NOT claim method-level superiority unless the paired McNemar exact p < 0.05.",
+    "All P1/P2/P3 outcomes are reported verbatim, including failures. No post-hoc threshold relaxation, no seed picking, no metric substitution."
+  ],
+  "honesty_clauses": [
+    "The v3.6 result VSE 2/20 on the ORIGINAL test seeds 10000..10019 remains the best deployable result on that set; this confirmation set is a separate experiment and its numbers are never presented as an improvement on that set.",
+    "If SR_H40 does not beat the controls here, this is written up as a falsification, not hidden.",
+    "The McNemar/Wilson results are computed once, on all 20 paired episodes, with no peeking-driven early stopping.",
+    "The pre-registration file is read by the evaluation script and its mtime is recorded in the output JSON as evidence that it predates every confirmation episode."
+  ],
+  "original_test_set": {
+    "seeds": "10000..10019",
+    "status": "UNCHANGED and reported alongside",
+    "v36_best_deployable": "VSE 2/20 (10%), Wilson 95% CI [0.0279, 0.3010], McNemar p=0.5"
+  }
+}

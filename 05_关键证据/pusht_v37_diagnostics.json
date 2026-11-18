@@ -1,0 +1,299 @@
+{
+  "protocol": {
+    "development_seeds": "5000..5009 (TRAIN only)",
+    "test_seeds": "10000..10019 NOT re-evaluated in v3.7",
+    "primary_rule": "step reward >= 0.90 for 5 consecutive steps (unchanged)",
+    "max_steps": 300,
+    "why_no_new_test_eval": "Test seeds were already used once in v3.6; re-evaluating newly developed conditions would not be a blind test. We therefore report only train-seed diagnostics and do NOT claim any new test-set success rate."
+  },
+  "conditions": [
+    {
+      "label": "FOLLOW",
+      "description": "解析跟随推控(无搜索)",
+      "file": "control_probe_follow.json",
+      "status": "OK",
+      "n_train_seeds": [
+        5000,
+        5001,
+        5002,
+        5003,
+        5004
+      ],
+      "n": 0,
+      "success_rate": 0.0,
+      "mean_max_coverage": 0.31,
+      "elapsed_sec": 3.3771016597747803,
+      "n_episodes": 5,
+      "n_success": 0
+    },
+    {
+      "label": "RHC_BASE",
+      "description": "策略参数搜索(无绕行)",
+      "file": "control_probe_rhc.json",
+      "status": "OK",
+      "n_train_seeds": [
+        5000,
+        5001,
+        5002
+      ],
+      "n": 1,
+      "success_rate": 0.3333333333333333,
+      "mean_max_coverage": 0.3395,
+      "elapsed_sec": 5.330640554428101,
+      "n_episodes": 3,
+      "n_success": 1
+    },
+    {
+      "label": "RHC_ORBIT",
+      "description": "绕行+跟随+参数搜索",
+      "file": "rhc_tune_A.json",
+      "status": "OK",
+      "n_train_seeds": [
+        5000,
+        5001,
+        5002,
+        5003,
+        5004
+      ],
+      "n": 0,
+      "success_rate": 0.0,
+      "mean_max_coverage": 0.662,
+      "elapsed_sec": 17.316020011901855,
+      "n_episodes": 5,
+      "n_success": 0
+    },
+    {
+      "label": "RHC_DETACH",
+      "description": "+软着陆脱离保持",
+      "file": "rhc_tune_B.json",
+      "status": "OK",
+      "n_train_seeds": [
+        5000,
+        5001,
+        5002,
+        5003,
+        5004,
+        5005,
+        5006,
+        5007,
+        5008,
+        5009
+      ],
+      "n": 1,
+      "success_rate": 0.1,
+      "mean_max_coverage": 0.6706,
+      "elapsed_sec": 35.74382948875427,
+      "n_episodes": 10,
+      "n_success": 1
+    },
+    {
+      "label": "RHC_LAM8",
+      "description": "+coverage 权重 8",
+      "file": "rhc_tune_C.json",
+      "status": "OK",
+      "n_train_seeds": [
+        5000,
+        5001,
+        5002,
+        5003,
+        5004,
+        5005,
+        5006,
+        5007,
+        5008,
+        5009
+      ],
+      "n": 1,
+      "success_rate": 0.1,
+      "mean_max_coverage": 0.6063,
+      "elapsed_sec": 34.75958847999573,
+      "n_episodes": 10,
+      "n_success": 1
+    },
+    {
+      "label": "RHC_NOANGLE",
+      "description": "去掉角度 shaping",
+      "file": "rhc_tune_D.json",
+      "status": "OK",
+      "n_train_seeds": [
+        5000,
+        5001,
+        5002,
+        5003,
+        5004,
+        5005,
+        5006,
+        5007,
+        5008,
+        5009
+      ],
+      "n": 0,
+      "success_rate": 0.0,
+      "mean_max_coverage": 0.5667,
+      "elapsed_sec": 36.39515829086304,
+      "n_episodes": 10,
+      "n_success": 0
+    },
+    {
+      "label": "RHC_MAXCOV",
+      "description": "峰值 coverage 评分",
+      "file": "rhc_tune_E.json",
+      "status": "OK",
+      "n_train_seeds": [
+        5000,
+        5001,
+        5002,
+        5003,
+        5004,
+        5005,
+        5006,
+        5007,
+        5008,
+        5009
+      ],
+      "n": 0,
+      "success_rate": 0.0,
+      "mean_max_coverage": 0.6208,
+      "elapsed_sec": 45.56150770187378,
+      "n_episodes": 10,
+      "n_success": 0
+    },
+    {
+      "label": "CEM_SEQ",
+      "description": "CEM 分段动作序列优化",
+      "file": "cem_tune_A.json",
+      "status": "OK",
+      "n_train_seeds": [
+        5000,
+        5001,
+        5002
+      ],
+      "n": 0,
+      "success_rate": 0.0,
+      "mean_max_coverage": 0.6832,
+      "elapsed_sec": 13.893227577209473,
+      "n_episodes": 3,
+      "n_success": 0
+    },
+    {
+      "label": "GEOM_VSE",
+      "description": "几何键检索(可部署)",
+      "file": "geom_tune_A.json",
+      "status": "OK",
+      "n_train_seeds": [
+        5000,
+        5001,
+        5002,
+        5003,
+        5004,
+        5005,
+        5006,
+        5007,
+        5008,
+        5009
+      ],
+      "n": 0,
+      "success_rate": 0.0,
+      "mean_max_coverage": 0.2898,
+      "elapsed_sec": 16.035240650177002,
+      "n_episodes": 10,
+      "n_success": 0
+    },
+    {
+      "label": "EGO_VSE",
+      "description": "自我中心动作检索(可部署)",
+      "file": "ego_tune_A.json",
+      "status": "OK",
+      "n_train_seeds": [
+        5000,
+        5001,
+        5002,
+        5003,
+        5004,
+        5005,
+        5006,
+        5007,
+        5008,
+        5009
+      ],
+      "n": 0,
+      "success_rate": 0.0,
+      "mean_max_coverage": 0.1803,
+      "elapsed_sec": 21.841588258743286,
+      "n_episodes": 10,
+      "n_success": 0
+    }
+  ],
+  "n_conditions": 10,
+  "best_train_success_rate": 0.1,
+  "best_train_mean_max_coverage": 0.6706,
+  "small_sample_note": "RHC_BASE 1/3 and CEM_SEQ 0/3 use only 3 train seeds; their rates are excluded from the best-case summary.",
+  "finding_1_visual_pose_correction": {
+    "source": "scripts/52_pusht_visual_pose_cal.py -> visual_pose_cal.json",
+    "v36_claim": "visual pose angle error median 1.463 rad, perception is unreliable",
+    "verdict": "WRONG: it is a fixed ~pi/2 coordinate bias",
+    "n_valid": 220,
+    "raw_angle_median_abs": 1.5759,
+    "after_minus_pi2_median_abs": 0.0567,
+    "position_error_median_px": 45.47,
+    "note": "The 45 px centroid offset is also systematic (T centroid vs body origin), and the 2nd-moment principal axis is only defined mod pi. v3.7 therefore keeps everything in image coordinates with cos(2phi)/sin(2phi) rather than calibrating into the body frame."
+  },
+  "finding_2_termination_cliff": {
+    "source": "scripts/50_pusht_goal_geometry_audit.py -> termination_cliff_audit.json",
+    "source_facts": {
+      "reward_line": [
+        "reward = np.clip(coverage / self.success_threshold, 0.0, 1.0)"
+      ],
+      "terminated_line": [
+        "terminated = is_success = coverage > self.success_threshold"
+      ],
+      "success_threshold_line": [
+        "self.success_threshold = 0.95  # 95% coverage"
+      ],
+      "coverage_line": [
+        "intersection_area = goal_geom.intersection(block_geom).area",
+        "return intersection_area / goal_area"
+      ]
+    },
+    "reward_rule": "clip(coverage / 0.95, 0, 1)",
+    "termination_rule": "coverage > 0.95 terminates the episode immediately",
+    "main_metric_coverage_band": [
+      0.855,
+      0.95
+    ],
+    "v36_empirical_cases": [
+      {
+        "file": "mpc_teacher_formal.json",
+        "seed": 10017,
+        "steps": 105,
+        "max_coverage": 1.0,
+        "max_hold": 1,
+        "reward_curve_tail": [
+          0.6486,
+          0.6479,
+          0.6527,
+          0.6285,
+          0.8677,
+          1.0
+        ],
+        "episode_ended_early": true
+      }
+    ],
+    "n_cases": 1,
+    "verdict": "The primary metric requires holding coverage in [0.855, 0.95); exceeding 0.95 terminates after ONE step. A stronger controller can score LOWER. This is a metric artifact and is reported alongside is_success, never used to relax the pre-registered rule."
+  },
+  "finding_3_solvability_ceiling": {
+    "verdict": "Six families of controllers/representations were all falsified on TRAIN seeds: none reached mean max coverage 0.70 (best 0.6832 from a 3-episode CEM pilot; 0.6706 among conditions with >=10 episodes) or exceeded 1/10 primary success. The bottleneck is long-horizon contact-rich pushing from random initial states, not the visual representation and not the expressiveness of the planner.",
+    "wall_mean_max_coverage": 0.7,
+    "wall_note": "hard line 0.70; observed ceiling 0.6832 (3-episode pilot)",
+    "best_deployable_v36": "VSE 2/20 on test seeds (unchanged, still the best)"
+  },
+  "honesty": {
+    "no_new_test_set_numbers": true,
+    "no_threshold_relaxation": true,
+    "no_seed_picking": true,
+    "all_negative_results_retained": true,
+    "corrected_a_v36_claim": true,
+    "discarded_artifact": "The first version of the goal-geometry audit produced self-contradictory numbers due to manual pymunk body writes; it was removed and replaced by a source-level + real-rollout audit."
+  }
+}

@@ -1,0 +1,86 @@
+> ## ⚠️ 最终口径覆盖声明（2026-11-18 · v439 更新）
+>
+> 本文件为**历史版本 / 历史探索记录**。老师第 11 页要求「所选环境须支持 Lift 与推 T 任务」，
+> 旧 PushT 方案使用 gym-pusht + LeRobot，与 Lift 的 robosuite + MuJoCo 不是同一环境；
+> 旧文中的 **17/20、Tier 1、选做达标** 等结论**已全部撤回**，不得作为最终答辩口径。
+>
+> **最终口径**：Lift 与 PushT 已在**同一套 robosuite / MuJoCo** 中重做；
+> 脚本 oracle 17/20 只是特权上界；同一环境 PushT ACT 经 v430→v431→v439 逐级涨分，最终 **18/20（90%）**，**选做达标**（固定测试集观察值，n=20 CI 重叠，非总体显著性声明）。权威口径见 V439 单一环境涨分说明。
+> 权威说明见 [`04_合规说明/单一环境重做说明.md`](../04_合规说明/单一环境重做说明.md)，
+> 逐条对照见 [`00_提交说明_按老师要求.md`](../00_提交说明_按老师要求.md)。
+>
+> 下方原文按 append-only 原则保留，仅供追溯，不予改写。
+
+---
+
+# PJ7 课程设计：方法与工具引用清单
+
+> 说明：本清单列出本项目**实际使用/直接依据**的方法、环境与工具。
+> 课程论文中的正式参考文献表应以课程模板要求为准，由组员核定后统稿；
+> 本文件不编造页码、DOI 或未核实的书目细节。
+
+## 1. 任务环境与基线
+
+- **PushT / gym-pusht**：`gym_pusht/PushT-v0`，
+  `obs_type="pixels_agent_pos"`，96×96 RGB + `agent_pos`。
+  环境源码 `gym_pusht/pusht.py` 中
+  `reward = clip(coverage / success_threshold, 0, 1)`、
+  `terminated = is_success = coverage > 0.95`（阈值 0.95）。
+  本项目的**冻结判据**与之不同：`coverage >= 0.90` 连续 5 步、
+  300 步内完成；二者不可直接比较，已在
+  `CRITERION_LINEAGE_DISCLOSURE.md` 中显式披露。
+- **ACT / ALOHA 系模仿学习基线**、**Diffusion Policy** 等为本项目
+  选做实验对照时引用的公开策略范式；具体实现以本项目 `scripts/`
+  中冻结的 runner 为准。
+- 课程任务书：`2026202701-ICE50015.02-机器学习.doc`（工作区根目录）。
+
+## 2. 统计方法（本项目所有裁决均基于预注册冻结的口径）
+
+- **McNemar 精确双尾检验**：配对二分类结果比较；
+  实现为 `scipy.stats.binomtest(min(n01,n10), n01+n10, 0.5,
+  alternative="two-sided")`。
+- **Holm 逐步校正**：每个池内单一族，`m` 在预注册中冻结
+  （v3.92 为 m=8/池）；仅描述性、不提名 Tier。
+- **Wilson score 95% 置信区间**：比例估计；
+  不同轮次裁决器冻结的 z 常数不同（v3.89 用 1.96，
+  v3.93 用 1.959963984540054），该差异已由
+  `1239d` 与 `1242` 的诊断/复核显式登记，未改写任何数字。
+- **分层配对 bootstrap**：`B=10000`、固定 seed、
+  仅给描述性 CI，**不计算 bootstrap p 值**。
+- **floor guard / 低功效门**：discordant 对不足时判为
+  `INCONCLUSIVE_LOW_POWER`，只可收紧、不可放宽；
+  低功效不是「无效应」的证据。
+- **种子新颖性**：解析式扫描历史 JSON 的 seed / seed 数组 /
+  `range(a,b)` / `--seeds`，浮点数与 bootstrap seed 不算冲突。
+
+## 3. 软件与计算环境
+
+- Python 3.11（远端 `.venv`、` .venv_pusht` 两个虚拟环境）。
+- `numpy`、`scipy`、`matplotlib`、`Pillow`（300 DPI 图与渲染复核）。
+- `gymnasium` / `gym_pusht`（PushT 环境）。
+- 远端路径 `/personal/wy/13_PJ7_Lift_ACT/`，
+  本地扁平镜像 `D:/机器学习/pj7_remote/results/`。
+- 图统一 300 DPI，pHYs 实测 dpi 约 `[300, 300]`，
+  并有独立的人工看图登记（`V393_VISUAL_REVIEW_REGISTRATION.md`）。
+
+## 4. 本项目自产的、需在论文中自引的内部材料
+
+以下均位于 `results/`，撰写论文时按章节自引即可：
+
+- 冻结主效应与确认集说明、各轮预注册与 verdict JSON。
+- `V386_V393_MECHANISM_SYNTHESIS.md`（机制综合报告）。
+- `V392_CRITERION_LINEAGE_CONCORDANCE.md`、
+  `V392_CRITERION_SOURCE_ATTRIBUTION.md`（判据谱系与源码归因）。
+- `V393_OBSERVATION_WINDOW_TRUNCATION.md`、
+  `V393_BOUNDARY_DIAGNOSIS.md`（前瞻反事实与边界诊断）。
+- `CROSS_SURFACE_VERDICT_AUDIT.md`、
+  `POWER_MDE_DISCLOSURE.md`、`CRITERION_LINEAGE_DISCLOSURE.md`、
+  `METADATA_DRIFT_DISCLOSURE.md` 等审计披露。
+- `DELIVERY_COMPLIANCE_CHECKLIST_V393.md`、
+  `AI_USAGE_DISCLOSURE.md`、`FULL_DELIVERY_MD5_V393.json`。
+
+## 5. 待组员核定
+
+- 正式参考文献的排版格式（课程模板要求）。
+- 是否需要补充外部 GitHub / 论文调研的完整书目信息；
+  本清单只登记**已在本项目代码与报告中实际出现**的条目。

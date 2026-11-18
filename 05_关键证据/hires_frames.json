@@ -1,0 +1,485 @@
+{
+  "protocol": {
+    "policy_input_resolution": 84,
+    "display_render_resolution": 504,
+    "upsampling": "NONE - frames are real offscreen renders, not resized",
+    "replay": "same seed + same recorded action sequence, physics is resolution-independent",
+    "ground_truth_usage": "cube_pos used only for diagnostic overlay and physics-consistency check",
+    "claim": "no evaluation number is changed: policy always sees 84x84 images"
+  },
+  "checks": [
+    {
+      "tag": "s9004_1111",
+      "seed": 9004,
+      "n_actions": 82,
+      "n_check_steps": 4,
+      "max_abs_state_diff": 0.0,
+      "mean_abs_state_diff": 0.0,
+      "frames": [
+        {
+          "file": "s9004_1111_f0_t0.png",
+          "t": 0,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9004_1111_f1_t40.png",
+          "t": 40,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9004_1111_f2_t60.png",
+          "t": 60,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        }
+      ],
+      "low_res_result": {
+        "seed": 9004,
+        "success": true,
+        "steps": 82,
+        "max_lift": 0.2096,
+        "max_hold": 10
+      }
+    },
+    {
+      "tag": "s9004_2222",
+      "seed": 9004,
+      "n_actions": 250,
+      "n_check_steps": 8,
+      "max_abs_state_diff": 0.0,
+      "mean_abs_state_diff": 0.0,
+      "frames": [
+        {
+          "file": "s9004_2222_f0_t0.png",
+          "t": 0,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9004_2222_f1_t90.png",
+          "t": 90,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9004_2222_f2_t240.png",
+          "t": 240,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        }
+      ],
+      "low_res_result": {
+        "seed": 9004,
+        "success": false,
+        "steps": 250,
+        "max_lift": 0.0,
+        "max_hold": 0
+      }
+    },
+    {
+      "tag": "s9004_3333",
+      "seed": 9004,
+      "n_actions": 250,
+      "n_check_steps": 8,
+      "max_abs_state_diff": 0.0,
+      "mean_abs_state_diff": 0.0,
+      "frames": [
+        {
+          "file": "s9004_3333_f0_t0.png",
+          "t": 0,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9004_3333_f1_t90.png",
+          "t": 90,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9004_3333_f2_t240.png",
+          "t": 240,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        }
+      ],
+      "low_res_result": {
+        "seed": 9004,
+        "success": false,
+        "steps": 250,
+        "max_lift": 0.0,
+        "max_hold": 0
+      }
+    },
+    {
+      "tag": "s9000_1111",
+      "seed": 9000,
+      "n_actions": 250,
+      "n_check_steps": 8,
+      "max_abs_state_diff": 0.0,
+      "mean_abs_state_diff": 0.0,
+      "frames": [
+        {
+          "file": "s9000_1111_f0_t0.png",
+          "t": 0,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9000_1111_f1_t90.png",
+          "t": 90,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9000_1111_f2_t240.png",
+          "t": 240,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        }
+      ],
+      "low_res_result": {
+        "seed": 9000,
+        "success": false,
+        "steps": 250,
+        "max_lift": 0.0,
+        "max_hold": 0
+      }
+    },
+    {
+      "tag": "s9000_2222",
+      "seed": 9000,
+      "n_actions": 250,
+      "n_check_steps": 8,
+      "max_abs_state_diff": 0.0,
+      "mean_abs_state_diff": 0.0,
+      "frames": [
+        {
+          "file": "s9000_2222_f0_t0.png",
+          "t": 0,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9000_2222_f1_t90.png",
+          "t": 90,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9000_2222_f2_t240.png",
+          "t": 240,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        }
+      ],
+      "low_res_result": {
+        "seed": 9000,
+        "success": false,
+        "steps": 250,
+        "max_lift": 0.0,
+        "max_hold": 0
+      }
+    },
+    {
+      "tag": "s9000_3333",
+      "seed": 9000,
+      "n_actions": 250,
+      "n_check_steps": 8,
+      "max_abs_state_diff": 0.0,
+      "mean_abs_state_diff": 0.0,
+      "frames": [
+        {
+          "file": "s9000_3333_f0_t0.png",
+          "t": 0,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9000_3333_f1_t90.png",
+          "t": 90,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9000_3333_f2_t240.png",
+          "t": 240,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        }
+      ],
+      "low_res_result": {
+        "seed": 9000,
+        "success": false,
+        "steps": 250,
+        "max_lift": 0.0,
+        "max_hold": 0
+      }
+    },
+    {
+      "tag": "s9011_1111",
+      "seed": 9011,
+      "n_actions": 87,
+      "n_check_steps": 4,
+      "max_abs_state_diff": 0.0,
+      "mean_abs_state_diff": 0.0,
+      "frames": [
+        {
+          "file": "s9011_1111_f0_t0.png",
+          "t": 0,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9011_1111_f1_t40.png",
+          "t": 40,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9011_1111_f2_t60.png",
+          "t": 60,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        }
+      ],
+      "low_res_result": {
+        "seed": 9011,
+        "success": true,
+        "steps": 87,
+        "max_lift": 0.205,
+        "max_hold": 10
+      }
+    },
+    {
+      "tag": "s9011_2222",
+      "seed": 9011,
+      "n_actions": 52,
+      "n_check_steps": 3,
+      "max_abs_state_diff": 0.0,
+      "mean_abs_state_diff": 0.0,
+      "frames": [
+        {
+          "file": "s9011_2222_f0_t0.png",
+          "t": 0,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9011_2222_f1_t20.png",
+          "t": 20,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9011_2222_f2_t40.png",
+          "t": 40,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        }
+      ],
+      "low_res_result": {
+        "seed": 9011,
+        "success": true,
+        "steps": 52,
+        "max_lift": 0.2165,
+        "max_hold": 10
+      }
+    },
+    {
+      "tag": "s9011_3333",
+      "seed": 9011,
+      "n_actions": 250,
+      "n_check_steps": 8,
+      "max_abs_state_diff": 0.0,
+      "mean_abs_state_diff": 0.0,
+      "frames": [
+        {
+          "file": "s9011_3333_f0_t0.png",
+          "t": 0,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9011_3333_f1_t90.png",
+          "t": 90,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        },
+        {
+          "file": "s9011_3333_f2_t240.png",
+          "t": 240,
+          "size": [
+            504,
+            504
+          ],
+          "physics_max_abs_diff": 0.0
+        }
+      ],
+      "low_res_result": {
+        "seed": 9011,
+        "success": false,
+        "steps": 250,
+        "max_lift": 0.0,
+        "max_hold": 0
+      }
+    }
+  ],
+  "max_abs_state_diff_overall": 0.0,
+  "low_res_results": [
+    {
+      "tag": "s9004_1111",
+      "seed": 9004,
+      "success": true,
+      "steps": 82,
+      "max_lift": 0.2096,
+      "max_hold": 10
+    },
+    {
+      "tag": "s9004_2222",
+      "seed": 9004,
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0,
+      "max_hold": 0
+    },
+    {
+      "tag": "s9004_3333",
+      "seed": 9004,
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0,
+      "max_hold": 0
+    },
+    {
+      "tag": "s9000_1111",
+      "seed": 9000,
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0,
+      "max_hold": 0
+    },
+    {
+      "tag": "s9000_2222",
+      "seed": 9000,
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0,
+      "max_hold": 0
+    },
+    {
+      "tag": "s9000_3333",
+      "seed": 9000,
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0,
+      "max_hold": 0
+    },
+    {
+      "tag": "s9011_1111",
+      "seed": 9011,
+      "success": true,
+      "steps": 87,
+      "max_lift": 0.205,
+      "max_hold": 10
+    },
+    {
+      "tag": "s9011_2222",
+      "seed": 9011,
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2165,
+      "max_hold": 10
+    },
+    {
+      "tag": "s9011_3333",
+      "seed": 9011,
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0,
+      "max_hold": 0
+    }
+  ],
+  "dpi": 300,
+  "elapsed_sec": 50.063820600509644
+}
