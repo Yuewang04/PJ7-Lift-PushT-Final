@@ -122,7 +122,7 @@ oracle 读取物体真值，仅为特权上界。逐 seed 记录见 [`eval_pusht
 ## 仍需组员完成
 
 1. [`CONTRIBUTION.md`](04_合规说明/CONTRIBUTION.md) 与报告 §13 中 5 位组员姓名 / 学号 / 贡献占比为「待填」，须本人填写。
-2. 新 PushT checkpoint 曾写入原 `03_act/` 同名文件；最终版本已归档在 [`single_env_rebuild/`](03_代码与复现/single_env_rebuild/)。
+2. 最终 PushT checkpoint 已统一归档在 [`single_env_rebuild/`](03_代码与复现/single_env_rebuild/)，权威权重为 `act_pusht_v439_term120_48k.pt`；说明见 [checkpoint 归档说明](04_合规说明/CHECKPOINT_ARCHIVE_NOTE.md)。
 
 <details>
 <summary>合规与完整性</summary>

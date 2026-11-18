@@ -36,7 +36,6 @@
 ```
 01_env_check/   环境验证截图、相机标定探针、视觉分割可视化
 02_demos/       60 条 Lift 示范 HDF5（含 state / state_aug / state_vis / state_vis3d）
-03_act/         ACT checkpoints 与训练日志
 04_eval/        闭环评测 JSON/CSV、干预实验、baseline_v1 备份、seeds/ 多种子
 05_report/      RESULT.md / PJ7_FULL_REPORT.md / 全部图表 / stats.json
 06_pusht/       LeRobot 官方示范转换结果、推 T checkpoints 与评测
