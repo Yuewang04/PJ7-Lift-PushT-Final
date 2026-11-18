@@ -1,0 +1,91 @@
+{
+  "round": "v449p",
+  "kind": "PUSHT TEMPORAL-ENSEMBLING ONE-SHOT TEST (DEV-selected winner)",
+  "created_utc": "2026-11-18T15:49:51.239467+00:00",
+  "prereg_sha256": "8bdc10e24ec33b5123c241f39651c6387c7f5b51f0fbd01330d9898593279e4e",
+  "dev": {
+    "band": [
+      59500000,
+      59500031
+    ],
+    "summaries": {
+      "TEMP2_K1": {
+        "n_episodes": 32,
+        "n_success": 27,
+        "success_rate": 0.84375,
+        "mean_max_cov": 0.9233,
+        "K": 1,
+        "m": 0.0,
+        "ckpt": "/personal/wy/13_PJ7_Lift_ACT/results/v448/v448_temp2_48k.pt"
+      },
+      "TEMP2_K4": {
+        "n_episodes": 32,
+        "n_success": 31,
+        "success_rate": 0.96875,
+        "mean_max_cov": 0.9237625,
+        "K": 4,
+        "m": 0.01,
+        "ckpt": "/personal/wy/13_PJ7_Lift_ACT/results/v448/v448_temp2_48k.pt"
+      },
+      "TEMP2_K8": {
+        "n_episodes": 32,
+        "n_success": 31,
+        "success_rate": 0.96875,
+        "mean_max_cov": 0.927034375,
+        "K": 8,
+        "m": 0.02,
+        "ckpt": "/personal/wy/13_PJ7_Lift_ACT/results/v448/v448_temp2_48k.pt"
+      },
+      "TEMP4_K4": {
+        "n_episodes": 32,
+        "n_success": 25,
+        "success_rate": 0.78125,
+        "mean_max_cov": 0.9073968750000001,
+        "K": 4,
+        "m": 0.01,
+        "ckpt": "/personal/wy/13_PJ7_Lift_ACT/results/v448/v448_temp4_48k.pt"
+      },
+      "ANCHOR_K4": {
+        "n_episodes": 32,
+        "n_success": 29,
+        "success_rate": 0.90625,
+        "mean_max_cov": 0.9146468750000001,
+        "K": 4,
+        "m": 0.01,
+        "ckpt": "/personal/wy/13_PJ7_Lift_ACT/results/v439/v439_act_term120_s48000.pt"
+      }
+    },
+    "winner_by_prereg_rule": "TEMP2_K8"
+  },
+  "test": {
+    "seeds": [
+      10000,
+      10019
+    ],
+    "n_episodes": 20,
+    "n_ok": 19,
+    "baseline_v448_n_ok": 19,
+    "fixed_seeds": [
+      10005
+    ],
+    "regressed_seeds": [
+      10014
+    ],
+    "failures": {
+      "10014": {
+        "cov": 0.8266,
+        "dist": 0.0085,
+        "ang": 0.173
+      }
+    },
+    "one_shot": true,
+    "no_test_tuning": true
+  },
+  "verdict": "NO_IMPROVEMENT",
+  "capability_claim": false,
+  "reading": "时间聚合在 DEV 上 +4 seeds (27/32 -> 31/32), 盲测中把被诊断的 10005 修好, 但 10014 同时倒退, 净成功率不变。说明 PushT 的剩余瓶颈不是单个坏 seed, 而是多个 seed 上的边缘对齐抖动; 单一推理侧平滑不足以跨过 20/20。",
+  "evidence": {
+    "dev_screen": "results/v449p/v449p_dev_screen.json",
+    "blind_test": "results/v449p/v449p_blind_test.json"
+  }
+}
