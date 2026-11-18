@@ -1,0 +1,160 @@
+{
+  "round": "v451",
+  "question": "Lift 的残余失败 (v450 后仍有 9003/9010) 是否来自标定样本不足与深度误差, cal4 能否继续提升",
+  "diagnosis_from_v450": {
+    "residual_failures": [
+      "9003",
+      "9010"
+    ],
+    "failure_mode": "两局均为抓取时夹空 (max_lift=0.0, gw->0.001), 首帧 xy 估计误差 2.22cm / 1.67cm, 9003 另有约 2.4cm 深度误差",
+    "test_positions": "9003 true_xy=(-0.0009, 0.0275), 9010 true_xy=(-0.0124, 0.0227) —— 都在 +y 远端, 与 v450 修正的 +x 侧不同, 属拟合外推区",
+    "cost_note": "训练 290s/种子, 评测 3s/局, 允许按纪律再迭代一轮"
+  },
+  "fix": {
+    "name": "cal4",
+    "data": "训练侧 seed 5000-5599 的 reset 首帧 (600 条, 零漏检), 与 DEV/TEST 完全不相交",
+    "model_pick": "5 折交叉验证在 {二次多项式, 单应, 单应+残差} 中选, 结果 quad 0.227cm 最优 (homog 0.237cm, homog+quad 0.237cm) —— 单应并未胜出, 说明 v450 的误差主因是样本量而非模型族, 如实记录",
+    "cv": {
+      "quad": {
+        "mean": 0.002268509911277805,
+        "p90": 0.0037364910809758256,
+        "max": 0.006198051011237294
+      },
+      "homog": {
+        "mean": 0.002373641564716948,
+        "p90": 0.003925055542037726,
+        "max": 0.007017697349782063
+      },
+      "homog+quad": {
+        "mean": 0.0023738130445281756,
+        "p90": 0.003933137071285719,
+        "max": 0.007010638091912793
+      }
+    },
+    "z": "方块静置, 中心高度实测恒定 0.83099 (std 0.58mm), 故 z 取常数而非回归; CV 0.50mm (cal3 的深度误差为 1-2.4cm)",
+    "feature": "16 维本体 + 3 维(目标点 - 末端位置), 与 v3-b/v3-c/cal3 完全同结构, 无锁存, 判据/预算/成功阈值不变"
+  },
+  "dev_band": {
+    "seeds": [
+      9180,
+      9181,
+      9182,
+      9183,
+      9184,
+      9185,
+      9186,
+      9187,
+      9188,
+      9189,
+      9190,
+      9191,
+      9192,
+      9193,
+      9194,
+      9195,
+      9196,
+      9197,
+      9198,
+      9199,
+      9200,
+      9201,
+      9202,
+      9203,
+      9204,
+      9205,
+      9206,
+      9207,
+      9208,
+      9209,
+      9210,
+      9211
+    ],
+    "note": "新 DEV 带; 与 v449 (9100-9131)、v450 (9140-9171)、TEST (9000-9019)、确认带 (9300-9319) 均不相交"
+  },
+  "primary_band": {
+    "seeds": [
+      9300,
+      9301,
+      9302,
+      9303,
+      9304,
+      9305,
+      9306,
+      9307,
+      9308,
+      9309,
+      9310,
+      9311,
+      9312,
+      9313,
+      9314,
+      9315,
+      9316,
+      9317,
+      9318,
+      9319
+    ],
+    "note": "全新留出带, 此前任何轮次均未运行; 用于本轮主判定"
+  },
+  "secondary_band": {
+    "seeds": [
+      9000,
+      9001,
+      9002,
+      9003,
+      9004,
+      9005,
+      9006,
+      9007,
+      9008,
+      9009,
+      9010,
+      9011,
+      9012,
+      9013,
+      9014,
+      9015,
+      9016,
+      9017,
+      9018,
+      9019
+    ],
+    "note": "项目固定测试集; 本轮为第三次使用, 结果仅作可比性报告, 不参与选臂, 并在披露中明确 test-set 复用"
+  },
+  "candidate_pool": [
+    "03_act/act_v451_cal4_n50_seed1111_s4000.pt",
+    "03_act/act_v451_cal4_n50_seed2222_s4000.pt",
+    "03_act/act_v451_cal4_n50_seed3333_s4000.pt",
+    "03_act/act_v451_cal4_n50_seed4444_s4000.pt",
+    "03_act/act_v450_cal3_n50_seed1111_s4000.pt",
+    "03_act/act_call_n50_seed1111.pt"
+  ],
+  "selection_rule": {
+    "metric": "DEV 32 局成功率; 并列取 mean_max_lift 更高者; 仍并列取字典序靠前",
+    "constraint": "选出唯一胜者前不运行 primary/secondary band"
+  },
+  "decision_rule": {
+    "strong": "胜者在 primary band >= 19/20 且不低于 cal3 锚点 -> ROBUST_IMPROVEMENT",
+    "improvement": "胜者在 primary band >= 18/20 且严格优于同带 cal3 锚点 -> IMPROVEMENT",
+    "negative": "否则为诚实阴性, 对外保持 18/20",
+    "boundary": "n=20, 区间宽; capability_claim=False; 无 test-set 调参; primary 与 secondary 分开报告, 后者标注复用"
+  },
+  "frozen_hashes": {
+    "scripts/v451_calib_fit.py": "1f941fbe702dfa634727b6bf22e016ff03ae1c1d87875f7d79bc4e77ad76041c",
+    "scripts/v451_cal4.py": "067f361f68266c0c500998a9282dfff6bbbabbe36191d7bbed34996373e73e5b",
+    "scripts/v451_make_demos.py": "b19ec3afb4556999a89744efb4b0f07047659244a1bb9521d7b10e8b48c20ef0",
+    "scripts/v451_train.py": "6fb96bd78b3a6a4ee0b5eb235d9226c9dd66eaae7e6c7ca50a72c4bf996dddaf",
+    "scripts/v451_eval.py": "5e9a1c3a87c085b8c9065e29569fb07f537ccf5eaadf2b2e059b3dcd62fbfac8",
+    "scripts/v449_train_hist.py": "9395a28c32de7287428d29c366f2474317cb692e572dd26b074e72e951301bf8",
+    "scripts/v449_eval_parallel.py": "ae0f5598f313c0852e5e1d5c9b2b432b9825a3df72a7b2893ea9c0648f8fca04",
+    "02_demos/lift_demos_cal4.hdf5": "f95a159383b848f4a9e0d02d015e8cb2b7b51393db6f1f899613cd5ce6cb0d73",
+    "results/v451/v451_cal_fit.json": "ea0013339768f15d3f93e98b0c381010dc1547645e25cffb707e33e88aa1fab0",
+    "results/v451/v451_calib_samples.json": "211248b9f21b3dd9bccdffe5ce2602fbb036a03d59588dc243aa79473e03d4d3",
+    "03_act/act_v451_cal4_n50_seed1111_s4000.pt": "36833ecdbbae8e6e024acaad50855d2c3af91cbd2c5899038a224a8d89401644",
+    "03_act/act_v451_cal4_n50_seed2222_s4000.pt": "b6039c52d8ed82b1dd2a3ba1a831153fae45e289ba265dea87a593ffa9eb9e01",
+    "03_act/act_v451_cal4_n50_seed3333_s4000.pt": "d1119302c9a08adc6f11a6c5521923f14b50e46be32916f4fdb3521d828bde03",
+    "03_act/act_v451_cal4_n50_seed4444_s4000.pt": "16341b90e575650fc1561c7aae1df34b909bfb496223595d97331217c9abe8bb",
+    "03_act/act_v450_cal3_n50_seed1111_s4000.pt": "81e070ff4996948f3504963921a777e4b6575677ff77b2fdaa8e06e8672e8b02",
+    "03_act/act_call_n50_seed1111.pt": "4184137bb24f0a51c1add905cecb0b88d173287fe78412d3224b4d9d741b1c87"
+  }
+}
