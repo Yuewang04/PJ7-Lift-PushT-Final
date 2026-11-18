@@ -1335,3 +1335,36 @@
   （失败 seed [10001, 10012, 10015, 10017]），独立复核 18/18 all_pass。
   判定：**NO_IMPROVEMENT**。逐 seed 与 v439 比较：FAIL→OK 1 个 [(10005, 'FAIL→OK', 0.1038)]；OK→FAIL 3 个 [(10001, 'OK→FAIL', -0.0849), (10012, 'OK→FAIL', -0.051), (10015, 'OK→FAIL', -0.0279)]；mean_max_cov 净变化 -0.0080。NO_IMPROVEMENT：未超过 v439 18/20，未集成。该 seesaw 说明临界幅度只改变失败 seed 分布，未提高净数量。
 - 当前最佳仍为 **v439 18/20**（成绩链 4→7→13→18；仅当本轮正向才更新）。
+
+
+---
+
+## 四十四、2026-11-18 追加：v448 时序 RGB 历史感知 涨分
+
+- 预注册 sha `fbd9f2dc978025f0c7e49c981a3c0aa11bdf025f2451e64c1ff50d02985b9d9d`（DEV band 58000000..58000031，冻结于结果之前）。
+  单一自由度：RGB 历史长度 H；复用 v439 同一 120 条成功即终止示范池，不新增相机、
+  不改环境、不改固定判据。H=1 锚即 v439 权威 ckpt；H=2 24K/48K、H=4 48K。
+- 依据：离线 0-episode 探针显示红色方块检测率 100%，但接近目标区时分割质心相对
+  真实投影误差 far mean 8.8px → close mean 37.3px（median 8.3→38.2px）。
+  探索性推理探针（DEV-only，冻结后完成、最终数字未参与设计）current 30/32、
+  lag1 22/32、avg2 28/32、avg4 19/32：推理时换帧/平均均无法维持 current，
+  说明时序若有效必须在训练中学到，而不是事后拼帧。
+- H=1 评估器等价证书 results/v448_h1_harness_equiv.json：4 个独立 seed 与权威单帧
+  评估器逐字段一致（all_same=True），保证锚公平。
+- DEV（256 episodes，replan{1,32}）：
+
+| arm / replan | DEV / 32 | mean max cov |
+|---|---:|---:|
+| TEMP2_48K / r1 | 29/32 | 0.9146 |
+| ANCHOR / r1 | 29/32 | 0.9096 |
+| TEMP2_24K / r1 | 27/32 | 0.9205 |
+| TEMP4_48K / r1 | 27/32 | 0.9193 |
+| TEMP2_48K / r32 | 25/32 | 0.8947 |
+| ANCHOR / r32 | 24/32 | 0.9051 |
+| TEMP4_48K / r32 | 22/32 | 0.8959 |
+| TEMP2_24K / r32 | 18/32 | 0.8755 |
+
+- 冻结规则选 **TEMP2_48K/H2/replan1** → 官方 TEST 10000..10019 **一次盲测：19/20**
+  （失败 seed [10005]），独立复核 19/19 all_pass。
+  判定：**IMPROVEMENT_OBSERVED**。逐 seed 与 v439 比较：FAIL→OK 1 个 [(10017, 'FAIL→OK', 0.125)]；OK→FAIL 0 个 []；mean_max_cov 净变化 +0.0165。IMPROVEMENT_OBSERVED：超过 v439 18/20，按 append-only 规则集成。
+- 当前最佳更新为 **v448 19/20**（TEMP2_48K/H2/replan1，已按 append-only 集成）；v439 18/20 作为上一最佳保留在成绩链中。

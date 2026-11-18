@@ -159,3 +159,29 @@ v431 之后共 13 个独立方向尝试继续涨分，**没有一个超过 18/20
 | v439 检查点 | `03_代码与复现/single_env_rebuild/act_pusht_v439_term120_48k.pt` |
 | v439 结果图（300 DPI） | `assets/fig_v439_success_terminated.png` |
 | 最终提交说明 | `00_提交说明_按老师要求.md`（顶部最终口径） |
+
+---
+
+## 8. v446-v448 追加（2026-11-18，append-only）
+
+第 4 节"13 个阴性"Writing 时点早于 v446-v448；此处按真实裁决追加，不改写历史数字。
+
+| 版本 | 机制 | 一次盲测 TEST | 裁决 |
+|---|---|---:|---|
+| v446 | 感知/控制可行性 0-episode（教师微调 / 反投影 / 本体推断） | 无 TEST（0-episode 全阴性） | NO_IMPROVEMENT |
+| v447 | 10001, 10012, 10015, 10017 | 16/20 | NO_IMPROVEMENT |
+| v448 | 10005 | 19/20 | IMPROVEMENT_OBSERVED |
+
+v446 的三项 0-episode 诊断共同定位到信息瓶颈：84×84 单目在目标区被遮挡，
+反投影重标定后误差仍 mean 0.102（p90 0.258），eef→cube 本体代理误差 mean 0.057，
+均远大于 dist 判据 0.025；教师精确定位本身已 dist~0.006，不是示范质量问题。
+v447（临界动作 ×0.9）与 v448（训练时 RGB 历史帧栈）按各自预注册独立完成 DEV→TEST；
+具体 seesaw、预注册 sha 与全部原始 JSON 见 `results/v447/`、`results/v448/` 及
+`04_合规说明/V447_*` / `04_合规说明/V448_*`。
+
+**当前最佳为 v448 19/20**（TEMP2_48K/H2/replan1，DEV 冻结筛选 + 官方 TEST 一次盲测，
+独立复核 19/19 all_pass，已按 append-only 集成；v439 18/20 为上一最佳）。
+所有新增结果仍遵守：固定 TEST 一次盲测、无 test-set 调参、无 best-of-N、
+capability_claim=False、append-only 集成。
+
+生成时间：2026-11-18T14:46:24.969157+00:00
