@@ -80,9 +80,9 @@
 | | VGE-3D n50 r1 | 25% | 本组方法，n=20 |
 | | base ACT | 5% | 未加改进的基线 |
 | **PushT**（选做） | oracle | 85% | 特权上界，不计成绩 |
-| | ACT 最好（v439） | 90%（18/20） | **达标**，n=20，固定测试集观察值 |
+| | ACT 最好（v448） | 95%（19/20） | **达标**，n=20，固定测试集观察值 |
 
-**必做已完成，有系统的对照实验与事前固定的评测口径。选做实验工作已完成；同一环境 PushT ACT 经 v430/v431/v439 逐级涨分至 18/20（90%），在该固定测试集上达标（n=20 CI 重叠，非总体显著性声明）。**
+**必做已完成，有系统的对照实验与事前固定的评测口径。选做实验工作已完成；同一环境 PushT ACT 经 v430/v431/v439/v448 逐级涨分至 19/20（95%），在该固定测试集上达标（n=20 CI 重叠，非总体显著性声明）。**
 早期报告的 17/20 Tier 1 来自 gym-pusht + LeRobot 第二套环境，不满足单一环境要求，已撤回；
 详见 [单一环境重做说明](04_合规说明/单一环境重做说明.md)。
 
@@ -132,7 +132,7 @@ oracle 读取物体真值，仅为特权上界。逐 seed 记录见 [`eval_pusht
 ## 仍需组员完成
 
 1. [`CONTRIBUTION.md`](04_合规说明/CONTRIBUTION.md) 与报告 §13 中 5 位组员姓名 / 学号 / 贡献占比为「待填」，须本人填写。
-2. 最终 PushT checkpoint 已统一归档在 [`single_env_rebuild/`](03_代码与复现/single_env_rebuild/)，权威权重为 `act_pusht_v439_term120_48k.pt`；说明见 [checkpoint 归档说明](04_合规说明/CHECKPOINT_ARCHIVE_NOTE.md)。
+2. 最终 PushT checkpoint 已统一归档在 [`single_env_rebuild/`](03_代码与复现/single_env_rebuild/)，权威权重为 `act_pusht_v448_temp2_48k_h2.pt`；说明见 [checkpoint 归档说明](04_合规说明/CHECKPOINT_ARCHIVE_NOTE.md)。
 
 <details>
 <summary>合规与完整性</summary>

@@ -1467,7 +1467,7 @@
 | `single_env_rebuild/00_smoke_test.py` | 冒烟测试：实例化环境，验证 84×84×3 相机、coverage 接口、reset 与连续 step；不采集、不训练、不评测。 |
 | `single_env_rebuild/00_probe_pusht.py` | 只读诊断：在指定 seed 上跑一遍脚本 oracle，打印 coverage / 距离 / 朝向与是否成功。 |
 | `single_env_rebuild/01_collect_pusht_single.py` | 在同一环境内采集 60 条脚本策略成功示范并写入 HDF5；每次 reset 后重置策略内部阶段，避免只采到 1 条。 |
-| `single_env_rebuild/02_eval_pusht_single.py` | 固定口径评测：oracle + ACT 20/50 条 × 重规划 32/1，在 seed 10000–10019 上输出逐 seed JSON；结果基线 4/20，经 v439 涨分至 18/20（90%）达标。 |
+| `single_env_rebuild/02_eval_pusht_single.py` | 固定口径评测：oracle + ACT 20/50 条 × 重规划 32/1，在 seed 10000–10019 上输出逐 seed JSON；结果基线 4/20，经 v439→v448 涨分至 19/20（95%）达标。 |
 
 ## 4. 4 个没有模块 docstring 的脚本（已补写作用）
 
