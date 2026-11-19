@@ -1,0 +1,96 @@
+{
+  "round": "v457",
+  "kind": "PushT dual-camera + temporal H2 (12ch) final verdict",
+  "generated_utc": "2026-11-19T06:47:56.750846+00:00",
+  "prereg_sha": "2b4224b16382960045c0d8b9636b7d44e428e2f4e8a5cd364931a78ad6a73879",
+  "dev_winner": "CAMH2_s2222/rp1",
+  "dev_results": {
+    "CAMH2_s1111/rp1": {
+      "ckpt": "results/v457/pusht_camh2_s1111.pt",
+      "replan": 1,
+      "n_ok": 8,
+      "mean_max_cov": 0.65199
+    },
+    "CAMH2_s1111/rp32": {
+      "ckpt": "results/v457/pusht_camh2_s1111.pt",
+      "replan": 32,
+      "n_ok": 10,
+      "mean_max_cov": 0.77346
+    },
+    "CAMH2_s2222/rp1": {
+      "ckpt": "results/v457/pusht_camh2_s2222.pt",
+      "replan": 1,
+      "n_ok": 11,
+      "mean_max_cov": 0.72016
+    },
+    "CAMH2_s2222/rp32": {
+      "ckpt": "results/v457/pusht_camh2_s2222.pt",
+      "replan": 32,
+      "n_ok": 10,
+      "mean_max_cov": 0.80152
+    }
+  },
+  "winner_ckpt": "results/v457/pusht_camh2_s2222.pt",
+  "winner_replan": 1,
+  "test_n_ok": 7,
+  "test_n_total": 20,
+  "test_success_rate": 0.35,
+  "mean_max_cov": 0.67157,
+  "failed_seeds": [
+    10000,
+    10004,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010,
+    10013,
+    10014,
+    10016,
+    10017,
+    10018,
+    10019
+  ],
+  "reference_failures": {
+    "v448": [
+      10005
+    ],
+    "v455": [
+      10004,
+      10011
+    ]
+  },
+  "fixed_vs_references": [
+    10005,
+    10011
+  ],
+  "newly_broken_vs_v448": [
+    10000,
+    10004,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010,
+    10013,
+    10014,
+    10016,
+    10017,
+    10018,
+    10019
+  ],
+  "independent_verify": {
+    "recount": 7,
+    "inconsistent_seeds": [],
+    "all_pass": true
+  },
+  "verdict": "NEGATIVE",
+  "integrate": false,
+  "facade_action": "keep PushT 19/20 (95%, v448)",
+  "one_shot": true,
+  "test_untouched_before_selection": true,
+  "capability_claim": false,
+  "boundary": "n=20 fixed test set; Wilson CI wide; observed-on-this-set only; no test-set tuning; no best-of-N; no retrain after TEST",
+  "blind_test_sha": "898dad18ff20b42597c29f54f71328c9123d89f4136cb1208340546387b0dc60",
+  "ckpt_sha": "18fabe58742e13083fe43d96a515a3a8c60817d0ea2dcd1d1b0b8bad7cd22a1c"
+}

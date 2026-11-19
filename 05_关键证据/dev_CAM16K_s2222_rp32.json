@@ -1,0 +1,1170 @@
+{
+  "config": {
+    "ckpt": "/personal/wy/13_PJ7_Lift_ACT/results/v456/lift_cam16k_s2222.pt",
+    "replan": 32,
+    "dual_camera": true,
+    "img_channels": 6,
+    "lift_margin": 0.1,
+    "hold_steps": 10,
+    "max_steps": 250,
+    "cam_size": 84
+  },
+  "summaries": {
+    "n_episodes": 32,
+    "n_success": 24,
+    "success_rate": 0.75,
+    "mean_max_lift": 0.15116,
+    "failure_counts": {
+      "success": 24,
+      "抬升不足": 1,
+      "未抬起": 7
+    }
+  },
+  "rollouts": [
+    {
+      "seed": 9220,
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.1911,
+      "max_hold": 10,
+      "final_gripper_width": 0.0458,
+      "final_grasp_dist": 0.0249,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0104,
+          "gw": 0.0472
+        },
+        {
+          "t": 50,
+          "lift": 0.1911,
+          "gw": 0.0458
+        }
+      ]
+    },
+    {
+      "seed": 9221,
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.1948,
+      "max_hold": 10,
+      "final_gripper_width": 0.0445,
+      "final_grasp_dist": 0.0199,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0105,
+          "gw": 0.0466
+        },
+        {
+          "t": 50,
+          "lift": 0.1948,
+          "gw": 0.0445
+        }
+      ]
+    },
+    {
+      "seed": 9222,
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.0015,
+      "final_grasp_dist": 0.3643,
+      "failure": "未抬起",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0098,
+          "gw": 0.0266
+        },
+        {
+          "t": 50,
+          "lift": -0.0102,
+          "gw": 0.0012
+        },
+        {
+          "t": 75,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 100,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 125,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 150,
+          "lift": -0.0102,
+          "gw": 0.0014
+        },
+        {
+          "t": 175,
+          "lift": -0.0102,
+          "gw": 0.0024
+        },
+        {
+          "t": 200,
+          "lift": -0.0102,
+          "gw": 0.0027
+        },
+        {
+          "t": 225,
+          "lift": -0.0102,
+          "gw": 0.001
+        }
+      ]
+    },
+    {
+      "seed": 9223,
+      "success": true,
+      "steps": 59,
+      "max_lift": 0.1974,
+      "max_hold": 10,
+      "final_gripper_width": 0.0441,
+      "final_grasp_dist": 0.0179,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0098,
+          "gw": 0.0454
+        },
+        {
+          "t": 50,
+          "lift": 0.1181,
+          "gw": 0.0445
+        }
+      ]
+    },
+    {
+      "seed": 9224,
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.001,
+      "final_grasp_dist": 0.3807,
+      "failure": "未抬起",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0097,
+          "gw": 0.02
+        },
+        {
+          "t": 50,
+          "lift": -0.0102,
+          "gw": 0.0011
+        },
+        {
+          "t": 75,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 100,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 125,
+          "lift": -0.0102,
+          "gw": 0.0012
+        },
+        {
+          "t": 150,
+          "lift": -0.0102,
+          "gw": 0.0019
+        },
+        {
+          "t": 175,
+          "lift": -0.0102,
+          "gw": 0.0024
+        },
+        {
+          "t": 200,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 225,
+          "lift": -0.0102,
+          "gw": 0.001
+        }
+      ]
+    },
+    {
+      "seed": 9225,
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.001,
+      "final_grasp_dist": 0.3524,
+      "failure": "未抬起",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0107,
+          "gw": 0.0474
+        },
+        {
+          "t": 50,
+          "lift": -0.0102,
+          "gw": 0.0014
+        },
+        {
+          "t": 75,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 100,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 125,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 150,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 175,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 200,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 225,
+          "lift": -0.0102,
+          "gw": 0.001
+        }
+      ]
+    },
+    {
+      "seed": 9226,
+      "success": true,
+      "steps": 65,
+      "max_lift": 0.2068,
+      "max_hold": 10,
+      "final_gripper_width": 0.051,
+      "final_grasp_dist": 0.0137,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0104,
+          "gw": 0.0535
+        },
+        {
+          "t": 50,
+          "lift": 0.0392,
+          "gw": 0.0521
+        }
+      ]
+    },
+    {
+      "seed": 9227,
+      "success": true,
+      "steps": 65,
+      "max_lift": 0.2051,
+      "max_hold": 10,
+      "final_gripper_width": 0.0523,
+      "final_grasp_dist": 0.0154,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0104,
+          "gw": 0.0545
+        },
+        {
+          "t": 50,
+          "lift": 0.0392,
+          "gw": 0.0533
+        }
+      ]
+    },
+    {
+      "seed": 9228,
+      "success": true,
+      "steps": 58,
+      "max_lift": 0.1956,
+      "max_hold": 10,
+      "final_gripper_width": 0.0424,
+      "final_grasp_dist": 0.0128,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0103,
+          "gw": 0.044
+        },
+        {
+          "t": 50,
+          "lift": 0.1354,
+          "gw": 0.0427
+        }
+      ]
+    },
+    {
+      "seed": 9229,
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.001,
+      "final_grasp_dist": 0.3481,
+      "failure": "未抬起",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0102,
+          "gw": 0.038
+        },
+        {
+          "t": 50,
+          "lift": -0.0102,
+          "gw": 0.0014
+        },
+        {
+          "t": 75,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 100,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 125,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 150,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 175,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 200,
+          "lift": -0.0102,
+          "gw": 0.0027
+        },
+        {
+          "t": 225,
+          "lift": -0.0102,
+          "gw": 0.001
+        }
+      ]
+    },
+    {
+      "seed": 9230,
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.1983,
+      "max_hold": 10,
+      "final_gripper_width": 0.0392,
+      "final_grasp_dist": 0.0244,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0102,
+          "gw": 0.0455
+        },
+        {
+          "t": 50,
+          "lift": 0.1983,
+          "gw": 0.0392
+        }
+      ]
+    },
+    {
+      "seed": 9231,
+      "success": true,
+      "steps": 65,
+      "max_lift": 0.2052,
+      "max_hold": 10,
+      "final_gripper_width": 0.0526,
+      "final_grasp_dist": 0.0176,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0105,
+          "gw": 0.0554
+        },
+        {
+          "t": 50,
+          "lift": 0.04,
+          "gw": 0.0537
+        }
+      ]
+    },
+    {
+      "seed": 9232,
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.1938,
+      "max_hold": 10,
+      "final_gripper_width": 0.054,
+      "final_grasp_dist": 0.0229,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0103,
+          "gw": 0.0573
+        },
+        {
+          "t": 50,
+          "lift": 0.1938,
+          "gw": 0.054
+        }
+      ]
+    },
+    {
+      "seed": 9233,
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2004,
+      "max_hold": 10,
+      "final_gripper_width": 0.0457,
+      "final_grasp_dist": 0.0154,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.01,
+          "gw": 0.0467
+        },
+        {
+          "t": 50,
+          "lift": 0.1957,
+          "gw": 0.0457
+        }
+      ]
+    },
+    {
+      "seed": 9234,
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.001,
+      "final_grasp_dist": 0.3431,
+      "failure": "未抬起",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0104,
+          "gw": 0.0389
+        },
+        {
+          "t": 50,
+          "lift": -0.0102,
+          "gw": 0.0013
+        },
+        {
+          "t": 75,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 100,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 125,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 150,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 175,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 200,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 225,
+          "lift": -0.0102,
+          "gw": 0.001
+        }
+      ]
+    },
+    {
+      "seed": 9235,
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2066,
+      "max_hold": 10,
+      "final_gripper_width": 0.048,
+      "final_grasp_dist": 0.0211,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0101,
+          "gw": 0.052
+        },
+        {
+          "t": 50,
+          "lift": 0.2016,
+          "gw": 0.0481
+        }
+      ]
+    },
+    {
+      "seed": 9236,
+      "success": true,
+      "steps": 65,
+      "max_lift": 0.2089,
+      "max_hold": 10,
+      "final_gripper_width": 0.0534,
+      "final_grasp_dist": 0.015,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0103,
+          "gw": 0.0554
+        },
+        {
+          "t": 50,
+          "lift": 0.0388,
+          "gw": 0.0538
+        }
+      ]
+    },
+    {
+      "seed": 9237,
+      "success": true,
+      "steps": 65,
+      "max_lift": 0.2062,
+      "max_hold": 10,
+      "final_gripper_width": 0.058,
+      "final_grasp_dist": 0.0197,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0102,
+          "gw": 0.0581
+        },
+        {
+          "t": 50,
+          "lift": 0.039,
+          "gw": 0.0581
+        }
+      ]
+    },
+    {
+      "seed": 9238,
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.1957,
+      "max_hold": 10,
+      "final_gripper_width": 0.0441,
+      "final_grasp_dist": 0.0175,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0104,
+          "gw": 0.0449
+        },
+        {
+          "t": 50,
+          "lift": 0.1957,
+          "gw": 0.0441
+        }
+      ]
+    },
+    {
+      "seed": 9239,
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.1923,
+      "max_hold": 10,
+      "final_gripper_width": 0.0402,
+      "final_grasp_dist": 0.0198,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0104,
+          "gw": 0.0404
+        },
+        {
+          "t": 50,
+          "lift": 0.1923,
+          "gw": 0.0402
+        }
+      ]
+    },
+    {
+      "seed": 9240,
+      "success": true,
+      "steps": 64,
+      "max_lift": 0.1966,
+      "max_hold": 10,
+      "final_gripper_width": 0.0412,
+      "final_grasp_dist": 0.0222,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.01,
+          "gw": 0.047
+        },
+        {
+          "t": 50,
+          "lift": 0.0519,
+          "gw": 0.0433
+        }
+      ]
+    },
+    {
+      "seed": 9241,
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.1976,
+      "max_hold": 10,
+      "final_gripper_width": 0.0479,
+      "final_grasp_dist": 0.0209,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0105,
+          "gw": 0.0495
+        },
+        {
+          "t": 50,
+          "lift": 0.1976,
+          "gw": 0.0479
+        }
+      ]
+    },
+    {
+      "seed": 9242,
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.1915,
+      "max_hold": 10,
+      "final_gripper_width": 0.046,
+      "final_grasp_dist": 0.0241,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0099,
+          "gw": 0.0474
+        },
+        {
+          "t": 50,
+          "lift": 0.1915,
+          "gw": 0.046
+        }
+      ]
+    },
+    {
+      "seed": 9243,
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.001,
+      "final_grasp_dist": 0.3489,
+      "failure": "未抬起",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0102,
+          "gw": 0.0379
+        },
+        {
+          "t": 50,
+          "lift": -0.0102,
+          "gw": 0.0013
+        },
+        {
+          "t": 75,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 100,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 125,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 150,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 175,
+          "lift": -0.0102,
+          "gw": 0.0024
+        },
+        {
+          "t": 200,
+          "lift": -0.0102,
+          "gw": 0.0027
+        },
+        {
+          "t": 225,
+          "lift": -0.0102,
+          "gw": 0.001
+        }
+      ]
+    },
+    {
+      "seed": 9244,
+      "success": true,
+      "steps": 64,
+      "max_lift": 0.2082,
+      "max_hold": 10,
+      "final_gripper_width": 0.0448,
+      "final_grasp_dist": 0.0111,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0104,
+          "gw": 0.0476
+        },
+        {
+          "t": 50,
+          "lift": 0.062,
+          "gw": 0.0458
+        }
+      ]
+    },
+    {
+      "seed": 9245,
+      "success": true,
+      "steps": 65,
+      "max_lift": 0.2096,
+      "max_hold": 10,
+      "final_gripper_width": 0.0526,
+      "final_grasp_dist": 0.02,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0104,
+          "gw": 0.0549
+        },
+        {
+          "t": 50,
+          "lift": 0.0401,
+          "gw": 0.0536
+        }
+      ]
+    },
+    {
+      "seed": 9246,
+      "success": true,
+      "steps": 58,
+      "max_lift": 0.1962,
+      "max_hold": 10,
+      "final_gripper_width": 0.0438,
+      "final_grasp_dist": 0.0169,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0104,
+          "gw": 0.0452
+        },
+        {
+          "t": 50,
+          "lift": 0.1337,
+          "gw": 0.0442
+        }
+      ]
+    },
+    {
+      "seed": 9247,
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0364,
+      "max_hold": 0,
+      "final_gripper_width": 0.0015,
+      "final_grasp_dist": 0.3531,
+      "failure": "抬升不足",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0104,
+          "gw": 0.0431
+        },
+        {
+          "t": 50,
+          "lift": -0.0106,
+          "gw": 0.0018
+        },
+        {
+          "t": 75,
+          "lift": -0.0106,
+          "gw": 0.001
+        },
+        {
+          "t": 100,
+          "lift": -0.0106,
+          "gw": 0.001
+        },
+        {
+          "t": 125,
+          "lift": -0.0106,
+          "gw": 0.001
+        },
+        {
+          "t": 150,
+          "lift": -0.0106,
+          "gw": 0.0014
+        },
+        {
+          "t": 175,
+          "lift": -0.0106,
+          "gw": 0.0024
+        },
+        {
+          "t": 200,
+          "lift": -0.0106,
+          "gw": 0.0027
+        },
+        {
+          "t": 225,
+          "lift": -0.0106,
+          "gw": 0.001
+        }
+      ]
+    },
+    {
+      "seed": 9248,
+      "success": true,
+      "steps": 65,
+      "max_lift": 0.2082,
+      "max_hold": 10,
+      "final_gripper_width": 0.0496,
+      "final_grasp_dist": 0.0163,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0103,
+          "gw": 0.0511
+        },
+        {
+          "t": 50,
+          "lift": 0.0391,
+          "gw": 0.0506
+        }
+      ]
+    },
+    {
+      "seed": 9249,
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.001,
+      "final_grasp_dist": 0.3315,
+      "failure": "未抬起",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0102,
+          "gw": 0.0377
+        },
+        {
+          "t": 50,
+          "lift": -0.0102,
+          "gw": 0.0011
+        },
+        {
+          "t": 75,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 100,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 125,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 150,
+          "lift": -0.0102,
+          "gw": 0.0017
+        },
+        {
+          "t": 175,
+          "lift": -0.0102,
+          "gw": 0.0024
+        },
+        {
+          "t": 200,
+          "lift": -0.0102,
+          "gw": 0.001
+        },
+        {
+          "t": 225,
+          "lift": -0.0102,
+          "gw": 0.001
+        }
+      ]
+    },
+    {
+      "seed": 9250,
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2073,
+      "max_hold": 10,
+      "final_gripper_width": 0.042,
+      "final_grasp_dist": 0.0143,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0099,
+          "gw": 0.0436
+        },
+        {
+          "t": 50,
+          "lift": 0.2028,
+          "gw": 0.042
+        }
+      ]
+    },
+    {
+      "seed": 9251,
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.1874,
+      "max_hold": 10,
+      "final_gripper_width": 0.0432,
+      "final_grasp_dist": 0.026,
+      "failure": "success",
+      "trace": [
+        {
+          "t": 0,
+          "lift": -0.0115,
+          "gw": 0.0432
+        },
+        {
+          "t": 25,
+          "lift": -0.0105,
+          "gw": 0.0437
+        },
+        {
+          "t": 50,
+          "lift": 0.1874,
+          "gw": 0.0432
+        }
+      ]
+    }
+  ],
+  "elapsed_sec": 19.21
+}
