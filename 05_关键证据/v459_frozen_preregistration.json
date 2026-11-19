@@ -1,0 +1,140 @@
+{
+  "round": "v459",
+  "kind": "PUSHT ENSEMBLE FINE-ALPHA GRID FROZEN PREREGISTRATION (AXIS ROUND 2)",
+  "created_utc": "2026-11-19T09:15:44.002230+00:00",
+  "single_dof": "same v448+v455 inference blend as v458; only the alpha grid is refined around the v458 winner 0.75, replan fixed at 1",
+  "motivation": "v458 winner ENS_a075/rp1 hit 19/20 TIE: fixed 10005 and 10011, sole failure 10004 max_cov 0.8490 vs threshold 0.85 (margin 0.001). A slightly different blend weight may cross the margin.",
+  "fixed": {
+    "success_rule": {
+      "cov": 0.85,
+      "dist": 0.025,
+      "ang": 0.25,
+      "hold": 10
+    },
+    "max_steps": 250,
+    "cam_size": 84,
+    "workers": 8,
+    "replan": 1,
+    "ckpt448": "final_submission/03_代码与复现/single_env_rebuild/act_pusht_v448_temp2_48k_h2.pt",
+    "ckpt455": "results/v455/pusht_cam_s2222.pt"
+  },
+  "arms": {
+    "ENS_a060": {
+      "alpha": 0.6,
+      "role": "ensemble candidate"
+    },
+    "ENS_a065": {
+      "alpha": 0.65,
+      "role": "ensemble candidate"
+    },
+    "ENS_a070": {
+      "alpha": 0.7,
+      "role": "ensemble candidate"
+    },
+    "ENS_a080": {
+      "alpha": 0.8,
+      "role": "ensemble candidate"
+    },
+    "ENS_a085": {
+      "alpha": 0.85,
+      "role": "ensemble candidate"
+    },
+    "ENS_a090": {
+      "alpha": 0.9,
+      "role": "ensemble candidate"
+    },
+    "ANCHOR_v455": {
+      "alpha": 0.0,
+      "role": "descriptive anchor only"
+    },
+    "ANCHOR_v448": {
+      "alpha": 1.0,
+      "role": "descriptive anchor only"
+    }
+  },
+  "dev": {
+    "band": [
+      59600128,
+      59600129,
+      59600130,
+      59600131,
+      59600132,
+      59600133,
+      59600134,
+      59600135,
+      59600136,
+      59600137,
+      59600138,
+      59600139,
+      59600140,
+      59600141,
+      59600142,
+      59600143,
+      59600144,
+      59600145,
+      59600146,
+      59600147,
+      59600148,
+      59600149,
+      59600150,
+      59600151,
+      59600152,
+      59600153,
+      59600154,
+      59600155,
+      59600156,
+      59600157,
+      59600158,
+      59600159
+    ],
+    "n_episodes": 32,
+    "selection_rule": "only ENS_* arms eligible; max n_ok, tie -> max mean_max_cov, tie -> alpha closest to 0.75",
+    "test_gate": "TEST is run ONLY IF winner n_ok >= 31/32 AND winner n_ok strictly greater than BOTH anchors on this band; otherwise axis round 2 closes as honest negative with zero TEST consumption",
+    "note": "fresh band, disjoint from v453p(..31) v455(32..63) v457(64..95) v458(96..127) and TEST"
+  },
+  "test": {
+    "band": [
+      10000,
+      10001,
+      10002,
+      10003,
+      10004,
+      10005,
+      10006,
+      10007,
+      10008,
+      10009,
+      10010,
+      10011,
+      10012,
+      10013,
+      10014,
+      10015,
+      10016,
+      10017,
+      10018,
+      10019
+    ],
+    "one_shot": true,
+    "threshold": {
+      "improvement": "n_ok > 19 (i.e. 20/20)",
+      "tie_or_negative": "facade keeps 19/20 (v448)"
+    }
+  },
+  "decision": {
+    "integrate": "only if TEST n_ok == 20 and independent verify all_pass; append-only",
+    "else": "honest negative; published facade stays PushT 19/20 (v448)",
+    "boundary": "n=20 fixed test set; Wilson CI wide; observed-on-this-set only; capability_claim=False; no test-set tuning; no best-of-N"
+  },
+  "multiplicity_disclosure": "Blind test #2 on the ensemble axis; 5th overall look at PushT TEST band (v448 19/20, v455 18/20, v457 7/20, v458 19/20, this round). Any claimed improvement must clear n_ok=20 exactly and will be reported with this count.",
+  "source_sha256": {
+    "scripts_v454/eval_pusht_ensemble.py": "158522fd0d7780ca4da5b00b69ae2feaea64251a3f51ed8370204f1fc3e4233a",
+    "scripts_v454/run_pusht_v459.py": "10aa38eb53677149c3e51317f630a83d54e90d35cf085785efa7daa903f493d3",
+    "scripts/act_model.py": "db35a3b676309c66f30150c80c13e658cbceb7a1b0eff63f4f5c526909d0fa92",
+    "scripts/common.py": "9d7a85e7c87ebf4e375c718f6b0deae5f0deef71815a7a7e098c214e91db1fb4",
+    "single_env_rebuild/common_single.py": "f1a4f85c382d4bc8d5fc11e915e319f10c92fdaee708a030fdb860a46684246d",
+    "single_env_rebuild/pusht_single_env.py": "4a1b93b94e1eb3318600a20b8447eb9536cc8bb04de900bf1ad2656aefd95758",
+    "final_submission/03_代码与复现/single_env_rebuild/act_pusht_v448_temp2_48k_h2.pt": "0d50bdcd05f91a83b5f951adb0cabca682ee9542ef695b31b0fcff85f47751cf",
+    "results/v455/pusht_cam_s2222.pt": "140808dfbed25a15608a46a9d2aae12e781aeea3442796fe789e2a6d897a7682"
+  }
+}
