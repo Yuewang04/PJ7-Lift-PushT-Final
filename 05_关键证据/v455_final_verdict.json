@@ -1,0 +1,56 @@
+{
+  "round": "v455",
+  "kind": "PushT dual-camera dual-view final verdict",
+  "generated_utc": "2026-11-19T05:04:39.951827+00:00",
+  "prereg_sha": "2a1911b26c36e037155399b9d6573837b405f38aad6871c0608134ec68d4eead",
+  "dev_winner": "CAM_s2222/rp1",
+  "dev_results": {
+    "CAM_s1111/rp1": {
+      "ckpt": "results/v455/pusht_cam_s1111.pt",
+      "replan": 1,
+      "n_ok": 19,
+      "mean_max_cov": 0.85789
+    },
+    "CAM_s1111/rp32": {
+      "ckpt": "results/v455/pusht_cam_s1111.pt",
+      "replan": 32,
+      "n_ok": 16,
+      "mean_max_cov": 0.85708
+    },
+    "CAM_s2222/rp1": {
+      "ckpt": "results/v455/pusht_cam_s2222.pt",
+      "replan": 1,
+      "n_ok": 25,
+      "mean_max_cov": 0.90591
+    },
+    "CAM_s2222/rp32": {
+      "ckpt": "results/v455/pusht_cam_s2222.pt",
+      "replan": 32,
+      "n_ok": 22,
+      "mean_max_cov": 0.88677
+    }
+  },
+  "winner_ckpt": "results/v455/pusht_cam_s2222.pt",
+  "winner_replan": 1,
+  "test_n_ok": 18,
+  "test_n_total": 20,
+  "test_success_rate": 0.9,
+  "mean_max_cov": 0.92488,
+  "failed_seeds": [
+    10004,
+    10011
+  ],
+  "independent_verify": {
+    "recount": 18,
+    "inconsistent_seeds": [],
+    "all_pass": true
+  },
+  "verdict": "NEGATIVE",
+  "integrate": false,
+  "facade_action": "keep v448 19/20",
+  "one_shot": true,
+  "test_untouched_before_selection": true,
+  "capability_claim": false,
+  "boundary": "n=20 fixed test set; Wilson CI wide; observed-on-this-set only; no test-set tuning; no best-of-N; no retrain after TEST",
+  "blind_test_sha": "560fad076258b52f4c91f3aa046dfef21472660198d12cf153f8efb37a68032b"
+}

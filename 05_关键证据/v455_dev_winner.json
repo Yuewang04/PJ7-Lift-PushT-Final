@@ -1,0 +1,33 @@
+{
+  "dev_results": {
+    "CAM_s1111/rp1": {
+      "ckpt": "results/v455/pusht_cam_s1111.pt",
+      "replan": 1,
+      "n_ok": 19,
+      "mean_max_cov": 0.85789
+    },
+    "CAM_s1111/rp32": {
+      "ckpt": "results/v455/pusht_cam_s1111.pt",
+      "replan": 32,
+      "n_ok": 16,
+      "mean_max_cov": 0.85708
+    },
+    "CAM_s2222/rp1": {
+      "ckpt": "results/v455/pusht_cam_s2222.pt",
+      "replan": 1,
+      "n_ok": 25,
+      "mean_max_cov": 0.90591
+    },
+    "CAM_s2222/rp32": {
+      "ckpt": "results/v455/pusht_cam_s2222.pt",
+      "replan": 32,
+      "n_ok": 22,
+      "mean_max_cov": 0.88677
+    }
+  },
+  "winner": "CAM_s2222/rp1",
+  "winner_ckpt": "results/v455/pusht_cam_s2222.pt",
+  "winner_replan": 1,
+  "selection_rule": "max n_ok; tie -> max mean_max_cov; tie -> lower arm order; only dual-camera arms eligible to win",
+  "note": "frozen from prereg; TEST not yet run"
+}
