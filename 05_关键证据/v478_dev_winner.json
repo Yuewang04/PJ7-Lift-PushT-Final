@@ -1,0 +1,40 @@
+{
+  "dev_results": {
+    "CLOSED_s1111": {
+      "tag": "CLOSED_s1111",
+      "n_ok": 18,
+      "mean_max_cov": 0.91749,
+      "anchor": false,
+      "ckpt": "results/v478/v478_closeloop_s1111_48k.pt"
+    },
+    "CLOSED_s2222": {
+      "tag": "CLOSED_s2222",
+      "n_ok": 19,
+      "mean_max_cov": 0.9156,
+      "anchor": false,
+      "ckpt": "results/v478/v478_closeloop_s2222_48k.pt"
+    },
+    "ANCHOR_v448": {
+      "tag": "ANCHOR_v448",
+      "n_ok": 27,
+      "mean_max_cov": 0.91066,
+      "anchor": true,
+      "ckpt": "final_submission/03_代码与复现/single_env_rebuild/act_pusht_v448_temp2_48k_h2.pt"
+    },
+    "ANCHOR_v455": {
+      "tag": "ANCHOR_v455",
+      "n_ok": 24,
+      "mean_max_cov": 0.89051,
+      "anchor": true,
+      "ckpt": "results/v455/pusht_cam_s2222.pt"
+    }
+  },
+  "winner": "CLOSED_s2222",
+  "winner_ckpt": "results/v478/v478_closeloop_s2222_48k.pt",
+  "winner_n_ok": 19,
+  "max_anchor": 27,
+  "gate_passed": false,
+  "selection_rule": "only non-anchor arms eligible; max n_ok, tie -> max mean_max_cov, tie -> lower seed; anchors evaluated for gate only",
+  "blind_gate": "winner n_ok >= 31 AND winner n_ok > max(anchor_v448, anchor_v455)",
+  "note": "frozen from prereg; TEST not run yet"
+}
