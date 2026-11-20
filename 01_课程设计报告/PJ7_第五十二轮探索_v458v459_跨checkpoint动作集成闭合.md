@@ -76,3 +76,17 @@
   `v459_frozen_preregistration.json`；
   披露：[`04_合规说明/V458_跨checkpoint动作集成TIE_诚实阴性披露.md`](../04_合规说明/V458_跨checkpoint动作集成TIE_诚实阴性披露.md)、
   [`04_合规说明/V459_集成细化a网格门槛阴性闭合披露.md`](../04_合规说明/V459_集成细化a网格门槛阴性闭合披露.md)。
+
+## 复现脚本
+
+归档于 `03_代码与复现/scripts_v4xx/`：
+
+| 脚本 | 作用 |
+|---|---|
+| `v458_eval_pusht_ensemble.py` | 推理层动作融合评测器（两 checkpoint 归一化动作 chunk 按 α 加权） |
+| `v458_freeze_v458.py` / `v458_run_pusht_v458.py` / `v458_finalize_v458.py` | v458 预注册冻结、DEV→TEST 编排、裁决与披露生成 |
+| `v459_freeze_v459.py` / `v459_run_pusht_v459.py` / `v459_finalize_v459.py` | v459 α 网格 + 盲测门槛的冻结、DEV 编排、闭合裁决 |
+
+两个被融合的权威权重已在包内：`03_代码与复现/single_env_rebuild/act_pusht_v448_temp2_48k_h2.pt`
+与 `results/v455/pusht_cam_s2222.pt`（后者为阴性证据权重，见 `04_合规说明/CHECKPOINT_ARCHIVE_NOTE.md`）。
+复现需在与提交包相同的 robosuite / MuJoCo 环境栈中运行，评测 seed 带见上节与对应预注册 JSON。
