@@ -1,0 +1,280 @@
+{
+  "protocol": "scripted two-arm handover demo (not learned policy)",
+  "env": "TwoArmHandover",
+  "controller": "calibrated OSC servo via measured Jacobian",
+  "n_ok": 0,
+  "n_total": 4,
+  "rate": 0.0,
+  "success_steps_mean": null,
+  "elapsed_sec": 15.9,
+  "rows": [
+    {
+      "seed": 60000,
+      "success": false,
+      "total_steps": 158,
+      "hammer0": [
+        -0.0584,
+        -0.4179,
+        0.8179
+      ],
+      "hammer_final": [
+        -0.0605,
+        -0.0636,
+        0.125
+      ],
+      "log": [
+        {
+          "stage": "approach0",
+          "ok": true,
+          "steps": 12
+        },
+        {
+          "stage": "descend0",
+          "ok": true,
+          "steps": 12
+        },
+        {
+          "stage": "grasp0",
+          "ok": false,
+          "steps": 12
+        },
+        {
+          "stage": "to_handover",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "approach1",
+          "ok": true,
+          "steps": 26
+        },
+        {
+          "stage": "descend1",
+          "ok": true,
+          "steps": 14
+        },
+        {
+          "stage": "grasp1",
+          "ok": true,
+          "steps": 12
+        },
+        {
+          "stage": "release0",
+          "ok": true,
+          "steps": 12
+        },
+        {
+          "stage": "lift1",
+          "ok": true,
+          "steps": 23
+        },
+        {
+          "stage": "native_success",
+          "ok": false,
+          "steps": 0
+        }
+      ]
+    },
+    {
+      "seed": 60001,
+      "success": false,
+      "total_steps": 167,
+      "hammer0": [
+        -0.0285,
+        -0.4994,
+        0.8155
+      ],
+      "hammer_final": [
+        -0.0535,
+        -0.1149,
+        0.0167
+      ],
+      "log": [
+        {
+          "stage": "approach0",
+          "ok": true,
+          "steps": 15
+        },
+        {
+          "stage": "descend0",
+          "ok": true,
+          "steps": 5
+        },
+        {
+          "stage": "grasp0",
+          "ok": true,
+          "steps": 12
+        },
+        {
+          "stage": "to_handover",
+          "ok": true,
+          "steps": 41
+        },
+        {
+          "stage": "approach1",
+          "ok": true,
+          "steps": 30
+        },
+        {
+          "stage": "descend1",
+          "ok": true,
+          "steps": 16
+        },
+        {
+          "stage": "grasp1",
+          "ok": true,
+          "steps": 12
+        },
+        {
+          "stage": "release0",
+          "ok": true,
+          "steps": 12
+        },
+        {
+          "stage": "lift1",
+          "ok": true,
+          "steps": 24
+        },
+        {
+          "stage": "native_success",
+          "ok": false,
+          "steps": 0
+        }
+      ]
+    },
+    {
+      "seed": 60002,
+      "success": false,
+      "total_steps": 216,
+      "hammer0": [
+        0.0577,
+        -0.467,
+        0.8181
+      ],
+      "hammer_final": [
+        0.0714,
+        -0.0367,
+        0.101
+      ],
+      "log": [
+        {
+          "stage": "approach0",
+          "ok": true,
+          "steps": 14
+        },
+        {
+          "stage": "descend0",
+          "ok": true,
+          "steps": 5
+        },
+        {
+          "stage": "grasp0",
+          "ok": true,
+          "steps": 12
+        },
+        {
+          "stage": "to_handover",
+          "ok": true,
+          "steps": 40
+        },
+        {
+          "stage": "approach1",
+          "ok": true,
+          "steps": 44
+        },
+        {
+          "stage": "descend1",
+          "ok": false,
+          "steps": 60
+        },
+        {
+          "stage": "grasp1",
+          "ok": true,
+          "steps": 12
+        },
+        {
+          "stage": "release0",
+          "ok": true,
+          "steps": 12
+        },
+        {
+          "stage": "lift1",
+          "ok": true,
+          "steps": 17
+        },
+        {
+          "stage": "native_success",
+          "ok": false,
+          "steps": 0
+        }
+      ]
+    },
+    {
+      "seed": 60003,
+      "success": false,
+      "total_steps": 173,
+      "hammer0": [
+        0.0675,
+        -0.4049,
+        0.8191
+      ],
+      "hammer_final": [
+        0.0735,
+        -0.1313,
+        0.0196
+      ],
+      "log": [
+        {
+          "stage": "approach0",
+          "ok": true,
+          "steps": 14
+        },
+        {
+          "stage": "descend0",
+          "ok": true,
+          "steps": 4
+        },
+        {
+          "stage": "grasp0",
+          "ok": true,
+          "steps": 12
+        },
+        {
+          "stage": "to_handover",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "approach1",
+          "ok": true,
+          "steps": 32
+        },
+        {
+          "stage": "descend1",
+          "ok": true,
+          "steps": 41
+        },
+        {
+          "stage": "grasp1",
+          "ok": true,
+          "steps": 12
+        },
+        {
+          "stage": "release0",
+          "ok": true,
+          "steps": 12
+        },
+        {
+          "stage": "lift1",
+          "ok": true,
+          "steps": 11
+        },
+        {
+          "stage": "native_success",
+          "ok": false,
+          "steps": 0
+        }
+      ]
+    }
+  ]
+}
