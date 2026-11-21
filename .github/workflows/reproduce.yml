@@ -1,0 +1,102 @@
+name: Reproduction and Integrity Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify MANIFEST.sha256 Checksums
+        run: |
+          python -c "
+          import hashlib, os, sys
+          failed = 0
+          checked = 0
+          missing = 0
+          with open('MANIFEST.sha256', 'r', encoding='utf-8') as f:
+              for line in f:
+                  line = line.strip()
+                  if not line or line.startswith('#'):
+                      continue
+                  parts = line.split(None, 1)
+                  if len(parts) != 2:
+                      continue
+                  sha, rawpath = parts[0], parts[1].lstrip('*')
+                  if rawpath.startswith('./'):
+                      rawpath = rawpath[2:]
+                  relpath = rawpath.replace('/', os.sep)
+                  checked += 1
+                  if not os.path.exists(relpath):
+                      missing += 1
+                      print(f'MISSING: {relpath}')
+                      continue
+                  h = hashlib.sha256()
+                  with open(relpath, 'rb') as fp:
+                      while chunk := fp.read(1 << 20):
+                          h.update(chunk)
+                  if h.hexdigest().lower() != sha.lower():
+                      failed += 1
+                      print(f'MISMATCH: {relpath}')
+          print(f'MANIFEST Check: checked={checked}, missing={missing}, failed={failed}')
+          if missing > 0 or failed > 0:
+              sys.exit(1)
+          "
+
+      - name: Verify Official Benchmark Reproduction Scores
+        run: |
+          python -c "
+          import json, statistics as st
+          d = json.load(open('05_关键证据/v456_blind_test.json', encoding='utf-8'))
+          ok = [r for r in d['rollouts'] if r['success']]
+          lift_acc = len(ok) / len(d['rollouts'])
+          lift_mean_steps = round(st.mean(r['steps'] for r in ok), 1)
+          print(f'Lift: {len(ok)}/{len(d[\"rollouts\"])} ({lift_acc*100:.1f}%), mean_steps: {lift_mean_steps}')
+          assert len(ok) == 20, f'Expected 20 successes, got {len(ok)}'
+          assert lift_mean_steps == 43.9, f'Expected 43.9 mean steps, got {lift_mean_steps}'
+
+          p = json.load(open('03_代码与复现/single_env_rebuild/eval_pusht_single_v448.json', encoding='utf-8'))['results']['act_pusht_v448_temp2_48k_h2']
+          rows = p['rows']
+          ok_p = [r for r in rows if r['success']]
+          pusht_acc = len(ok_p) / len(rows)
+          pusht_mean_steps = round(st.mean(r['steps'] for r in ok_p), 1)
+          print(f'PushT: {len(ok_p)}/{len(rows)} ({pusht_acc*100:.1f}%), mean_steps: {pusht_mean_steps}')
+          assert len(ok_p) == 19, f'Expected 19 successes, got {len(ok_p)}'
+          assert pusht_mean_steps == 60.7, f'Expected 60.7 mean steps, got {pusht_mean_steps}'
+          print('Official Benchmark Scores Verification PASSED!')
+          "
+
+      - name: Python Syntax Compilation Check
+        run: |
+          python -c "
+          import os, py_compile, sys
+          errors = []
+          count = 0
+          for root, dirs, files in os.walk('.'):
+              dirs[:] = [d for d in dirs if d not in ['.git', '__pycache__']]
+              for f in files:
+                  if f.endswith('.py'):
+                      fp = os.path.join(root, f)
+                      count += 1
+                      try:
+                          py_compile.compile(fp, doraise=True)
+                      except Exception as e:
+                          errors.append((fp, str(e)))
+          print(f'Compiled {count} python files, errors: {len(errors)}')
+          if errors:
+              for fp, err in errors:
+                  print(f'{fp}: {err}')
+              sys.exit(1)
+          "

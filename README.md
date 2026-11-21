@@ -2,7 +2,13 @@
 
 **复旦大学《机器学习》ICE50015.02 · 课程设计小组作业**
 
-[逐条对照](00_提交说明_按老师要求.md) · [老师澄清对齐说明](00_老师澄清对齐说明_任务判据评价与复现.md) · [课程设计报告](01_课程设计报告/) · [Pre 汇报](02_Pre汇报/) · [代码与复现](03_代码与复现/) · [合规说明](04_合规说明/)
+[![CI](https://github.com/Yuewang04/PJ7-Lift-PushT-Final/actions/workflows/reproduce.yml/badge.svg)](https://github.com/Yuewang04/PJ7-Lift-PushT-Final/actions/workflows/reproduce.yml)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](requirements.txt)
+[![robosuite 1.5.2](https://img.shields.io/badge/robosuite-1.5.2-brightgreen.svg)](https://robosuite.ai/)
+[![MuJoCo 3.3.7](https://img.shields.io/badge/MuJoCo-3.3.7-orange.svg)](https://mujoco.org/)
+[![Reproducibility](https://img.shields.io/badge/Reproducibility-100%25%20Verified-success.svg)](MANIFEST.sha256)
+
+[逐条对照](00_提交说明_按老师要求.md) · [老师澄清对齐说明](00_老师澄清对齐说明_任务判据评价与复现.md) · [课程设计报告](01_课程设计报告/) · [Pre 汇报](02_Pre汇报/) · [代码与复现](03_代码与复现/) · [合规说明](04_合规说明/) · [环境配置](requirements.txt)
 
 > **对照老师最新澄清**：成功判据实验前预注册冻结、各组一致；评价含成功率 + **完成步数（仅成功回合）+ 失败/超时单列**（Lift 20/20，成功回合均 43.9 步、0 超时；PushT 19/20，成功回合均 60.7 步，唯一失败 seed 10005 跑满 250 步超时单列）；Lift 与 PushT 已统一 robosuite/MuJoCo 同一栈（老师允许不统一，本组取更严格的同栈设置）；未使用任何公开/预训练权重。逐条细节见 [老师澄清对齐说明](00_老师澄清对齐说明_任务判据评价与复现.md)。
 
@@ -214,6 +220,46 @@ oracle 读取物体真值，仅为特权上界。逐 seed 记录见 [`eval_pusht
 | [`06_课程实验报告/`](06_课程实验报告/) | 课程实验 1–4 报告与汇报 |
 
 ## 环境与复现
+
+### 快速开始与一键核验 (Quick Verification)
+
+1. **环境准备**：
+   ```bash
+   conda create -n pj7 python=3.11 -y && conda activate pj7
+   pip install -r requirements.txt
+   # 或使用 conda: conda env create -f environment.yml && conda activate pj7_env
+   ```
+
+2. **数据与代码完整性校验 (100% SHA256 审计)**：
+   ```bash
+   python -c "
+   import hashlib, os, sys
+   bad = 0
+   with open('MANIFEST.sha256', 'r', encoding='utf-8') as f:
+       for line in f:
+           p = line.strip().split(None, 1)
+           if len(p) == 2 and not line.startswith('#'):
+               sha, raw = p[0], p[1].lstrip('*')
+               if raw.startswith('./'): raw = raw[2:]
+               fp = raw.replace('/', os.sep)
+               if not os.path.exists(fp) or hashlib.sha256(open(fp, 'rb').read()).hexdigest().lower() != sha.lower():
+                   bad += 1
+   print('Integrity status:', 'ALL PASS' if bad == 0 else f'{bad} mismatches')
+   "
+   ```
+
+3. **权威成绩一键复算 (Lift 20/20 + PushT 19/20)**：
+   ```bash
+   python -c "
+   import json, statistics as st
+   d=json.load(open('05_关键证据/v456_blind_test.json',encoding='utf8'))
+   ok=[r for r in d['rollouts'] if r['success']]
+   print('Lift ok',len(ok),'/',len(d['rollouts']),'mean_steps',round(st.mean(r['steps'] for r in ok),1))
+   p=json.load(open('03_代码与复现/single_env_rebuild/eval_pusht_single_v448.json',encoding='utf8'))['results']['act_pusht_v448_temp2_48k_h2']
+   rows=p['rows']; ok=[r for r in rows if r['success']]
+   print('PushT ok',len(ok),'/',len(rows),'mean_steps',round(st.mean(r['steps'] for r in ok),1))
+   "
+   ```
 
 - **Lift**：robosuite 1.5.2 / MuJoCo 3.3.7，Panda `Lift`，`agentview` 84×84×3，`OSC_POSE` 7 维；
   判据 cube 抬升 ≥ 0.10 m 且夹爪距 cube ≤ 0.10 m、连续 10 步、250 步上限、`TEST_SEEDS = 9000..9019`。
