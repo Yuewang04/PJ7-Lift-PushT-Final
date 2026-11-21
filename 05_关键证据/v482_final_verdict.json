@@ -1,0 +1,135 @@
+{
+  "round": "v482",
+  "kind": "PushT demo hold-tail final verdict (gate not passed)",
+  "generated_utc": "2026-11-21T12:30:22.745981+00:00",
+  "prereg_sha": "b32eef5d3ee6b9a645c469469ebe4d6cc48da2e21b749e42365f99d634ac1a0f",
+  "single_dof": "demo pool = term120 prefix (bit-exact replay) + 12-step hold tail (hold_gain=1.0, hold_back=-0.04, hold_z=0.004, hold_need=12). Architecture / hparams / steps / seeds / success predicate identical to v448.",
+  "dev_band": [
+    59601000,
+    59601031
+  ],
+  "dev_results": {
+    "HOLD_s1111": {
+      "n_ok": 28,
+      "n_total": 32,
+      "mean_max_cov": 0.925540625,
+      "anchor": false
+    },
+    "HOLD_s2222": {
+      "n_ok": 29,
+      "n_total": 32,
+      "mean_max_cov": 0.924025,
+      "anchor": false
+    },
+    "ANCHOR_v448": {
+      "n_ok": 30,
+      "n_total": 32,
+      "mean_max_cov": 0.926665625,
+      "anchor": true
+    },
+    "ANCHOR_v455": {
+      "n_ok": 29,
+      "n_total": 32,
+      "mean_max_cov": 0.87239375,
+      "anchor": true
+    }
+  },
+  "dev_winner": "HOLD_s2222",
+  "winner_ckpt": "03_act/act_v481_base_n117_seed2222_h2_s48000.pt",
+  "winner_n_ok_dev": 29,
+  "max_anchor": 30,
+  "gate_passed": false,
+  "test_consumed": false,
+  "blind_test_ledger_after": 4,
+  "independent_verify": {
+    "per_arm": {
+      "HOLD_s1111": {
+        "recount": 28,
+        "reported": 28,
+        "inconsistent": [],
+        "all_pass": true
+      },
+      "HOLD_s2222": {
+        "recount": 29,
+        "reported": 29,
+        "inconsistent": [],
+        "all_pass": true
+      },
+      "ANCHOR_v448": {
+        "recount": 30,
+        "reported": 30,
+        "inconsistent": [],
+        "all_pass": true
+      },
+      "ANCHOR_v455": {
+        "recount": 29,
+        "reported": 29,
+        "inconsistent": [],
+        "all_pass": true
+      }
+    },
+    "all_pass": true
+  },
+  "mechanism": {
+    "headline": "hold-tail 把退让动作绑到了进区瞬间而非稳住之后，反而更易丢方块",
+    "evidence": {
+      "all_success_hold_is_10": true,
+      "all_failures_hold_is_0": true,
+      "regressed_seeds": [
+        59601006,
+        59601013,
+        59601029
+      ],
+      "same_seed_pairs": [
+        {
+          "seed": 59601006,
+          "v448": {
+            "max_cov": 0.9199,
+            "final_cov": 0.8779,
+            "hold": 10
+          },
+          "hold_arm": {
+            "max_cov": 0.8349,
+            "final_cov": 0.8072,
+            "hold": 0
+          }
+        },
+        {
+          "seed": 59601013,
+          "v448": {
+            "max_cov": 0.9561,
+            "final_cov": 0.927,
+            "hold": 10
+          },
+          "hold_arm": {
+            "max_cov": 0.9161,
+            "final_cov": 0.8462,
+            "hold": 0
+          }
+        },
+        {
+          "seed": 59601029,
+          "v448": {
+            "max_cov": 0.862,
+            "final_cov": 0.8556,
+            "hold": 10
+          },
+          "hold_arm": {
+            "max_cov": 0.864,
+            "final_cov": 0.8418,
+            "hold": 0
+          }
+        }
+      ]
+    },
+    "explanation": "判据要求连续 10 步在区内；观测只有本体状态，不含已在区内多少步。尾巴 12 步的动作是沿 cube->目标区 反向退 0.04m 后轻抵，在示范里它出现在已连续成功 10 步之后；但策略无法从观测区分刚进区与已稳 10 步，于是把退让动作提前到进区瞬间，接触一松方块滑走、连续计数归零 -> hold=0。",
+    "contrast": "v478 的反向（入区后继续满推）同样阴性：两条尾巴都只改变了进区瞬间的行为，而真正的判别信号不在观测里。"
+  },
+  "verdict": "HONEST_NEGATIVE_ZERO_TEST",
+  "integrate": false,
+  "facade_action": "keep PushT 19/20 (95%, v448)",
+  "one_shot": true,
+  "test_untouched_before_selection": true,
+  "capability_claim": false,
+  "boundary": "DEV n=32 fixed band, TEST untouched; DEV-side negative, not a test-set claim; no retrain on the same axis after this verdict"
+}
