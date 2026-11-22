@@ -83,21 +83,12 @@ pip install -r requirements.txt
 ```
 
 ```bash
-# 2. 全量文件 SHA256 完整性快速审计 (100% 校验通过)
-python -c "
-import hashlib, os, sys
-bad = 0
-with open('MANIFEST.sha256', 'r', encoding='utf-8') as f:
-    for line in f:
-        p = line.strip().split(None, 1)
-        if len(p) == 2 and not line.startswith('#'):
-            sha, raw = p[0], p[1].lstrip('*')
-            if raw.startswith('./'): raw = raw[2:]
-            fp = raw.replace('/', os.sep)
-            if not os.path.exists(fp) or hashlib.sha256(open(fp, 'rb').read()).hexdigest().lower() != sha.lower():
-                bad += 1
-print('Integrity status:', 'ALL PASS' if bad == 0 else f'{bad} mismatches')
-"
+# 2. 全量文件 SHA256 完整性审计 (100% 校验通过)
+python 03_代码与复现/rebuild_manifest.py --check
+# 说明：校验器对文本文件按 LF 归一后再哈希（与 git 提交内容一致），
+# 因此 Windows(CRLF) / Linux(LF) 两种检出都能得到同一结论；
+# 二进制文件（.pt/.png/.pdf/.docx/.pptx）按原字节校验。
+# 如需重建清单： python 03_代码与复现/rebuild_manifest.py
 ```
 
 ```bash
