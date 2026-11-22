@@ -109,19 +109,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-        "n_ok_only_after_fallback": len(ok) - first,
-        "hold_rate": round(sum(1 for r in ok if r.get("success_hold")) / max(len(ok), 1), 4),
-        "h_rel_mean": round(sum(r["h_rel"] for r in ok) / max(len(ok), 1), 4),
-        "rows": rows,
-    }
-    out["_once"] = once
-    del out["_once"]
-    with open(a.out, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
-    print("SUMMARY n_ok=%d/%d first_attempt=%d fallback_only=%d hold=%.3f h_rel=%.3f" % (
-        len(ok), len(rows), first, len(ok) - first, out["hold_rate"], out["h_rel_mean"]))
-
-
-if __name__ == "__main__":
-    main()
