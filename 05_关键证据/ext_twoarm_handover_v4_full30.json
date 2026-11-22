@@ -1,0 +1,200 @@
+{
+  "protocol": "proven-sequence two-arm handover + arm1 retry + terminated-safe",
+  "env": "TwoArmHandover",
+  "handover_y": -0.05,
+  "lift_h": 0.1,
+  "retries": 4,
+  "n_ok": 2,
+  "n_hold": 2,
+  "n_total": 30,
+  "rows": [
+    {
+      "seed": 60000,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.0014479184797001592
+    },
+    {
+      "seed": 60001,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "g0": 0.0012439398367668488,
+      "g1": 0.033784725814027625,
+      "h_rel": 0.26835435258702356,
+      "arm1_handle": true
+    },
+    {
+      "seed": 60002,
+      "success": false,
+      "stage": "grasp0",
+      "g0": 0.04346316244053911
+    },
+    {
+      "seed": 60003,
+      "success": false,
+      "stage": "grasp0",
+      "g0": 0.0016209513878627302
+    },
+    {
+      "seed": 60004,
+      "success": false,
+      "stage": "grasp0",
+      "g0": 0.0014482042786396802
+    },
+    {
+      "seed": 60005,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.00099909325315428
+    },
+    {
+      "seed": 60006,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.0009990935708396132
+    },
+    {
+      "seed": 60007,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "g0": 0.001243929483408779,
+      "g1": 0.04289690622669854,
+      "h_rel": 0.2645862637066365,
+      "arm1_handle": true
+    },
+    {
+      "seed": 60008,
+      "success": false,
+      "stage": "grasp0",
+      "g0": 0.03596954544255301
+    },
+    {
+      "seed": 60009,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.0009995008096180492
+    },
+    {
+      "seed": 60010,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.0009990951230126393
+    },
+    {
+      "seed": 60011,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.0009991321804575849
+    },
+    {
+      "seed": 60012,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.0013311577034412368
+    },
+    {
+      "seed": 60013,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.0011288281557561555
+    },
+    {
+      "seed": 60014,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.0009990936745501063
+    },
+    {
+      "seed": 60015,
+      "success": false,
+      "stage": "grasp0",
+      "g0": 0.0015955594020141005
+    },
+    {
+      "seed": 60016,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.0012462205046353426
+    },
+    {
+      "seed": 60017,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.0009990962735802107
+    },
+    {
+      "seed": 60018,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.0012183745728627275
+    },
+    {
+      "seed": 60019,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.001074601853238274
+    },
+    {
+      "seed": 60020,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.0009989650116113509
+    },
+    {
+      "seed": 60021,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.0011933960061276535
+    },
+    {
+      "seed": 60022,
+      "success": false,
+      "stage": "grasp0",
+      "g0": 0.060662490806625925
+    },
+    {
+      "seed": 60023,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.0009991300823882394
+    },
+    {
+      "seed": 60024,
+      "success": false,
+      "stage": "grasp0",
+      "g0": 0.02548112204977957
+    },
+    {
+      "seed": 60025,
+      "success": false,
+      "stage": "grasp0",
+      "g0": 0.06055886069889366
+    },
+    {
+      "seed": 60026,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.000999094711967429
+    },
+    {
+      "seed": 60027,
+      "success": false,
+      "stage": "grasp1",
+      "g1": 0.0010669262355868193
+    },
+    {
+      "seed": 60028,
+      "success": false,
+      "stage": "grasp0",
+      "g0": 0.03319607241308767
+    },
+    {
+      "seed": 60029,
+      "success": false,
+      "stage": "grasp0",
+      "g0": 0.0018062416356165005
+    }
+  ]
+}
