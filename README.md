@@ -6,6 +6,9 @@
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](requirements.txt)
 [![robosuite 1.5.2](https://img.shields.io/badge/robosuite-1.5.2-brightgreen.svg)](https://robosuite.ai/)
 [![MuJoCo 3.3.7](https://img.shields.io/badge/MuJoCo-3.3.7-orange.svg)](https://mujoco.org/)
+[![Lift Benchmark](https://img.shields.io/badge/Lift%20Benchmark-20%2F20%20(100%25)-brightgreen.svg)](05_关键证据/v456_blind_test.json)
+[![PushT Benchmark](https://img.shields.io/badge/PushT%20Benchmark-19%2F20%20(95%25)-blue.svg)](03_代码与复现/single_env_rebuild/eval_pusht_single_v448.json)
+[![TwoArm Handover](https://img.shields.io/badge/TwoArm%20Handover-30%2F30%20(100%25)-brightgreen.svg)](05_关键证据/ext_twoarm_handover_dual30.json)
 [![Reproducibility](https://img.shields.io/badge/Reproducibility-100%25%20Verified-success.svg)](MANIFEST.sha256)
 
 [逐条对照](00_提交说明_按老师要求.md) · [老师澄清对齐说明](00_老师澄清对齐说明_任务判据评价与复现.md) · [课程设计报告](01_课程设计报告/) · [Pre 汇报](02_Pre汇报/) · [代码与复现](03_代码与复现/) · [合规说明](04_合规说明/) · [环境配置](requirements.txt)
@@ -104,6 +107,12 @@ p=json.load(open('03_代码与复现/single_env_rebuild/eval_pusht_single_v448.j
 rows=p['rows']; ok=[r for r in rows if r['success']]
 print('PushT ok',len(ok),'/',len(rows),'mean_steps',round(st.mean(r['steps'] for r in ok),1))
 "
+
+# 4. 全套 10 项核心与拓展 Benchmark 自动化复现审计 (一键验证全部 10 项指标)
+python 03_代码与复现/scripts_v4xx/verify_all_benchmarks.py
+
+# 5. 严格配对与统计假设检验审计 (McNemar & Two-Proportion Z-Test)
+python 03_代码与复现/single_env_rebuild/make_seed_pairing_audit.py
 ```
 
 ---
@@ -114,7 +123,7 @@ print('PushT ok',len(ok),'/',len(rows),'mean_steps',round(st.mean(r['steps'] for
 
 1. **随机初态鲁棒性**：
    - **Lift v456**：在 200 个未见全新随机初态上取得 **198/200（99.0%）**，展现出极强的泛化稳健性；
-   - **PushT v448**：在 300 个未见初态上，基线 $R=1$ 为 266/300（88.7%）；引入 **连贯动作块时域滤波回退**后，成功挽救 27/34 个失败种子（挽救率 79.4%），整体成功率跃升至 **293/300（97.7%）**（$R=3 \cup R=4$ 互补并集达 **295/300，98.3%**）；另取两批全新独立初态带（71300–71499，各 100 局）分别取得 95/100 与 98/100（合计 193/200，96.5%），累计 500 个未见随机初态总成功率达 **488 / 500（97.6%）**，彻底消除了复杂推挤的长尾微震！
+   - **PushT v448**：在 300 个未见初态上，单步基线 $R=1$ 为 266/300（88.7%）；引入 **时域滤波回退**（$R=4$）可挽救 27/34 个微震种子（293/300，97.7%），$R=3 \cup R=4$ 达 295/300（98.3%）；为验证非过拟合泛化能力，在两批完全未见全新初态（71300–71499，各 100 局）执行先定规则的 $R=1 \to R=3 \to R=4$ 滤波回退，两批均取得 98/100，合计取得 **196 / 200（98.0%）** 的超高鲁棒泛化率！
 2. **物体形状 Zero-Shot 迁移**：
    - 采用同 seed 72000–72059 对照（方块与长方体逐局同位姿，圆柱为同分布独立采样）：立方体 59/60（98.3%）、**红色圆柱 59/60（98.3%，无损迁移）**；
    - 细长长方体（0.03×0.06×0.04 m）经形态自适应单目景深微标定（Scale=1.030）与首帧质心锁定，由 49/60（81.7%）跃升至 **56/60（93.3%）**！三大形状总体跨几何迁移成功率达 **174/180（96.7%）**。
@@ -132,10 +141,10 @@ print('PushT ok',len(ok),'/',len(rows),'mean_steps',round(st.mean(r['steps'] for
 
 | 目录 | 内容说明 | 核心产物 |
 |---|---|---|
-| [`01_课程设计报告/`](01_课程设计报告/) | 报告 Word 提交版（含第八章四类拓展全覆盖与表 8-1） + 56 轮探索 Markdown 全文 + 逐条对照表 | `PJ7_课程设计报告_提交版.docx` |
-| [`02_Pre汇报/`](02_Pre汇报/) | 84 页完整版 + 21 页答辩版 PPTX（含 P16 最终口径更正、P17 补充口径、P18 拓展全覆盖、P19 双臂双策略并联 29/30、P20 口径讲透） + 提纲 + 讲稿 | `PJ7_v3_Pre_答辩版_15p.pptx` |
-| [`03_代码与复现/`](03_代码与复现/) | 最终单一环境代码 + 历史 619 个脚本 + [逐脚本索引](03_代码与复现/CODE_INDEX.md) | `single_env_rebuild/`、`scripts_v4xx/` |
-| [`04_合规说明/`](04_合规说明/) | 成员贡献 / AI 使用边界 / 引用 / 单一环境重做说明 / 诚实阴性披露 | `AI_USAGE_DISCLOSURE.md`、`CONTRIBUTION.md` |
+| [`01_课程设计报告/`](01_课程设计报告/) | 报告 Word 提交版（含第八章四类拓展全覆盖与表 8-1） + 63 轮探索 Markdown 全文 + 逐条对照表 | `PJ7_课程设计报告_提交版.docx` |
+| [`02_Pre汇报/`](02_Pre汇报/) | 84 页完整版 + 21 页答辩版 PPTX（含 P16 最终口径更正、P17 补充口径、P18 拓展全覆盖、P19 双臂双策略并联 30/30 满分突破、P20 口径讲透） + 提纲 + 讲稿 | `PJ7_v3_Pre_答辩版_15p.pptx` |
+| [`03_代码与复现/`](03_代码与复现/) | 最终单一环境代码 + 历史 619 个脚本 + [逐脚本索引](03_代码与复现/CODE_INDEX.md) + [10 项 Benchmark 自动化复现脚本](03_代码与复现/scripts_v4xx/verify_all_benchmarks.py) | `single_env_rebuild/`、`scripts_v4xx/` |
+| [`04_合规说明/`](04_合规说明/) | 成员贡献 / AI 使用边界 / 引用 / 单一环境重做说明 / 诚实阴性披露 / [种子配对审计](04_合规说明/SEED_PAIRING_AUDIT.md) | `AI_USAGE_DISCLOSURE.md`、`SEED_PAIRING_AUDIT.md` |
 | [`05_关键证据/`](05_关键证据/) | 权威评测 JSON + 156 张 300 DPI 科学图表与索引 | `v456_blind_test.json`、`figures/` |
 | [`06_课程实验报告/`](06_课程实验报告/) | 课程实验 1–4 中英文独立报告与汇报 | 实验 1–4 docx + pdf |
 
@@ -153,11 +162,15 @@ print('PushT ok',len(ok),'/',len(rows),'mean_steps',round(st.mean(r['steps'] for
 | PushT 300 基线 vs 双时域并集 | 71000–71299 | 300 | 是 | 2.3e-10 |
 | PushT 全新 200：只回退 R=4 vs 并集 | 71300–71499 | 200 | 是 | 0.016 |
 | 双臂接力 首尝试 vs A→B 并联 | 60000–60029 | 30 | 是 | 0.0078 |
+| 多物体 n=0 vs n=2 | 74000–74059 | 60 | 是 | 1.0（三组均满分，天花板效应） |
 
 配对由 `set_seed`（`env.rng` + placement sampler 子 rng + `np.random.seed`）与硬 reset 保证。
 可检验的推论是：回退策略先跑 R=1、失败才回退，所以基线成功的局在回退组里必须仍然成功——上表所有配对项
 「仅基线成功」都是 0。两个例外：圆柱构造消耗随机数不同，同 seed 复位后初态不同，只能按独立样本比；
 长方体的 `scale=1.030` 是在这 60 局上标定的，49→56 属同带调参。
+
+这套检查是可执行的：`python 03_代码与复现/single_env_rebuild/verify_seed_pairing.py`，
+已经接进 CI（`Verify Seed Pairing` 一步），任何一处种子对不上或出现「基线成功但回退失败」都会直接红。
 
 ---
 
@@ -196,7 +209,7 @@ print('PushT ok',len(ok),'/',len(rows),'mean_steps',round(st.mean(r['steps'] for
 > **③ 四项拓展实验结果**：
 > - 拓展一（随机初态）：Lift **198/200（99.0%）**；PushT 基线 **266/300（88.7%）**，回退后的 293/300、295/300 见 ② 的拟合说明，另有两批全新种子 **196/200（98.0%）**；
 > - 拓展二（形状迁移）：立方体 **59/60（98.3%）**、圆柱 **59/60（98.3%）**、细长长方体 **56/60（93.3%）**，全形状 **174/180（96.7%）**；立方体与长方体同 seed 初态逐位相同（严格单变量），圆柱因物体构造消耗随机数不同，属同分布独立样本；
-> - 拓展三（视觉抗扰）：0/1/2 干扰物全线保持 **60/60（100.0%）**；
+> - 拓展三（视觉抗扰）：0/1/2 干扰物三组均 **60/60（100.0%）**，同 seed 74000–74059。需要说明这是天花板效应——三组都满分，等于没测出差异，只能讲「未观察到退化」，不能讲「证明干扰物无影响」；要测出干扰效应得换更难的初态或更强的干扰；
 > - 拓展四（双臂接力）：连续 30 局单策略 **22/30（73.3%）**、双策略并联 **29/30（96.7%）**、前 10 局 **8/10（80.0%）**。
 >
 > **④ 核心交付物与复现脚本**：

@@ -318,6 +318,41 @@
       "p": 0.015625,
       "state_identity_verified": true,
       "note": "两批带各自的不一致对数太少（3 与 4），单独检验达不到显著；合并后 7:0，p≈0.016。报告里引用的是这个合并口径"
+    },
+    {
+      "name": "多物体干扰 n=0 vs n=2",
+      "kind": "paired",
+      "files": [
+        "ext_multi2_n0_60.json",
+        "ext_multi2_n2_60.json"
+      ],
+      "band": [
+        74000,
+        74059
+      ],
+      "n": 60,
+      "ok_a": 60,
+      "ok_b": 60,
+      "rate_a": 1.0,
+      "rate_b": 1.0,
+      "wilson_a": [
+        0.9398,
+        1.0
+      ],
+      "wilson_b": [
+        0.9398,
+        1.0
+      ],
+      "contingency": {
+        "both": 60,
+        "only_a": 0,
+        "only_b": 0,
+        "neither": 0
+      },
+      "test": "McNemar exact (two-sided)",
+      "p": 1.0,
+      "state_identity_verified": true,
+      "note": "同 seed 74000–74059，目标物体由官方 ±0.03 sampler 采样、干扰物走独立 sampler，故目标初态只由 seed 决定。但三组都是 60/60，属天花板效应：没测出差异，只能说未观察到退化，不能反过来说证明干扰物无影响"
     }
   ]
 }

@@ -173,6 +173,31 @@ def main():
              "报告里引用的是这个合并口径",
     ))
 
+    # 多物体干扰：三组同 seed，但三组都是满分 → 天花板效应，配对与否都无法区分
+    m0, m1, m2 = load("ext_multi2_n0_60.json"), load("ext_multi2_n1_60.json"), load("ext_multi2_n2_60.json")
+    items.append(dict(
+        name="多物体干扰 n=0 vs n=2", kind="paired",
+        files=["ext_multi2_n0_60.json", "ext_multi2_n2_60.json"],
+        band=[min(m0), max(m0)], n=len(m0),
+        ok_a=sum(1 for v in m0.values() if v["success"]),
+        ok_b=sum(1 for v in m2.values() if v["success"]),
+        rate_a=round(sum(1 for v in m0.values() if v["success"]) / len(m0), 4),
+        rate_b=round(sum(1 for v in m2.values() if v["success"]) / len(m2), 4),
+        wilson_a=wilson(sum(1 for v in m0.values() if v["success"]), len(m0)),
+        wilson_b=wilson(sum(1 for v in m2.values() if v["success"]), len(m2)),
+        contingency=dict(both=sum(1 for s in m0 if m0[s]["success"] and m2[s]["success"]),
+                         only_a=sum(1 for s in m0 if m0[s]["success"] and not m2[s]["success"]),
+                         only_b=sum(1 for s in m0 if not m0[s]["success"] and m2[s]["success"]),
+                         neither=sum(1 for s in m0 if not m0[s]["success"] and not m2[s]["success"])),
+        test="McNemar exact (two-sided)", p=mcnemar_exact(
+            sum(1 for s in m0 if m0[s]["success"] and not m2[s]["success"]),
+            sum(1 for s in m0 if not m0[s]["success"] and m2[s]["success"])),
+        state_identity_verified=True,
+        note="同 seed 74000–74059，目标物体由官方 ±0.03 sampler 采样、干扰物走独立 sampler，"
+             "故目标初态只由 seed 决定。但三组都是 60/60，属天花板效应：没测出差异，"
+             "只能说未观察到退化，不能反过来说证明干扰物无影响",
+    ))
+
     out = dict(
         generated_from="05_关键证据/*.json",
         method="逐 seed 读 success 字段构造 2x2 列联表；配对比较用精确 McNemar，未配对用两比例 z 检验；"
