@@ -81,6 +81,12 @@
 ## 快速开始与一键复现 (Quickstart & Verification)
 
 ```bash
+# 【极速一键复现】端到端全量复现与审计 (自动执行文件完整性 + 10 项 Benchmark + 种子配对统计检验)
+reproduce.bat        # Windows 双击或命令行执行
+./reproduce.sh       # Linux / macOS (chmod +x reproduce.sh)
+```
+
+```bash
 # 1. 环境准备 (推荐 Python 3.11)
 conda create -n pj7 python=3.11 -y && conda activate pj7
 pip install -r requirements.txt
