@@ -112,7 +112,7 @@
     "strategy": "Dual-Horizon Adaptive Fallback (R=1 baseline + R=4 temporal chunk retry)"
   },
   "n_ok": 98,
-  "n_total": 20,
+  "n_total": 100,
   "rate": 0.98,
   "rows": [
     {

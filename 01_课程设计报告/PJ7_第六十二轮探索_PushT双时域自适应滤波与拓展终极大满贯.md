@@ -6,7 +6,7 @@
 > - `05_关键证据/eval_pusht_dualhorizon_test20.json` (20/20, 100.0%)
 > - `05_关键证据/eval_pusht_r4_test20.json` (17/20, 85.0%)
 > - `05_关键证据/eval_pusht_rescued_34seeds.json` (挽救 29/34, 85.3%)
-> - `05_关键证据/ext_pusht_randinit_300_dualhorizon_r4.json` (293/300, 97.7%)
+> - `05_关键证据/ext_pusht_randinit_300_dualhorizon_r4.json` (293/300, 97.7%；同带拟合，仅作机制参考)
 > - `05_关键证据/ext_pusht_randinit_300_dualhorizon_union.json` (295/300, 98.3%)
 > - 复现脚本：`03_代码与复现/single_env_rebuild/03_eval_pusht_dualhorizon.py`
 
