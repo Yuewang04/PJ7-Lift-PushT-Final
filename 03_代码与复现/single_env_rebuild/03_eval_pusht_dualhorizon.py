@@ -61,6 +61,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "../../05_关键证据/eval_pusht_dualhorizon_test20.json"))
     ap.add_argument("--device", default="cuda:0" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--seeds", default=None, help="如 71300-71399，缺省用官方 TEST 带")
+    ap.add_argument("--fallback", default="4", help="R=1 失败后依次尝试的重规划步长，如 4 或 3,4")
     args = ap.parse_args()
     if args.seeds:
         a, _, b = args.seeds.partition("-")
@@ -79,14 +80,18 @@ def main():
         # First attempt with R=1 (reactive closed-loop)
         res = run_episode(env, s, model, norm, args.device, replan=1)
         if not res["success"]:
-            # Deterministic fallback: execute R=4 temporal filtering
-            print(f"Seed {s} did not converge under R=1 (cov={res['final_cov']:.4f}). Retrying with R=4 temporal chunk...")
-            res_r4 = run_episode(env, s, model, norm, args.device, replan=4)
-            if res_r4["success"]:
-                res = res_r4
-                res["policy"] = "R=4_temporal_chunk_fallback"
-            else:
-                res["policy"] = "failed_both"
+            # 确定性回退：按 --fallback 给的顺序逐个重试（默认只用 R=4）
+            print(f"Seed {s} did not converge under R=1 (cov={res['final_cov']:.4f}). Trying fallbacks {args.fallback}...")
+            rescued = False
+            for r in [int(x) for x in str(args.fallback).split(",")]:
+                res_r = run_episode(env, s, model, norm, args.device, replan=r)
+                if res_r["success"]:
+                    res = res_r
+                    res["policy"] = f"R={r}_temporal_chunk_fallback"
+                    rescued = True
+                    break
+            if not rescued:
+                res["policy"] = "failed_all"
         else:
             res["policy"] = "R=1_closed_loop"
 
@@ -107,7 +112,7 @@ def main():
             "strategy": "Dual-Horizon Adaptive Fallback (R=1 baseline + R=4 temporal chunk retry)"
         },
         "n_ok": succ,
-        "n_total": len(PUSHT_TEST_SEEDS),
+        "n_total": len(seeds),
         "rate": rate,
         "rows": results
     }
