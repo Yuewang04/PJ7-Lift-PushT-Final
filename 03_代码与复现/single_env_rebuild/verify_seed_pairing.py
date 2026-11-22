@@ -120,6 +120,21 @@ def main():
         rates[0] * 100, rates[1] * 100, rates[2] * 100,
         "（三组均满分，属天花板效应，只能说明未观察到退化）" if ceiling else ""))
 
+    # 第六十四轮：位姿锁定的形状实验，三形状 locked_pose 的 (x, y, yaw) 必须逐位一致
+    lk = {}
+    for sh in ("cube", "cylinder", "rect"):
+        lk[sh] = load("ext_shape_locked_%s_30.json" % sh)
+    seeds = sorted(set(lk["cube"]) & set(lk["cylinder"]) & set(lk["rect"]))
+    mism = [s for s in seeds
+            if len({(lk[k][s]["locked_pose"][0], lk[k][s]["locked_pose"][1], lk[k][s]["locked_pose"][3])
+                    for k in lk}) != 1]
+    check("位姿锁定实验 三形状 (x,y,yaw) 逐位一致", len(mism) == 0,
+          "n=%d 不一致=%d" % (len(seeds), len(mism)))
+
+    # 第六十四轮：双臂全新种子带
+    seed_set_equal("双臂新带 60100–60129", "ext_twoarm_v25_fresh30.json",
+                   "ext_twoarm_handover_fresh30.json")
+
     print("-" * 62)
     if FAILS:
         print("FAILED: %d 项" % len(FAILS))

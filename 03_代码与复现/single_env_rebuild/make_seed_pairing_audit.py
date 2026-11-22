@@ -220,6 +220,55 @@ def main():
              "只能说未观察到退化，不能反过来说证明干扰物无影响",
     ))
 
+    # ---- 第六十四轮：位姿锁定形状实验（初态由 locked_pose 逐位核对） ----
+    def load_locked(shape):
+        d = json.load(open(os.path.join(EV, "ext_shape_locked_%s_30.json" % shape), encoding="utf-8"))
+        return {r["seed"]: r for r in d["rollouts"]}
+
+    L = {k: load_locked(k) for k in ("cube", "cylinder", "rect")}
+    lc = sorted(set(L["cube"]) & set(L["cylinder"]) & set(L["rect"]))
+    mism = [s for s in lc
+            if len({(L[k][s]["locked_pose"][0], L[k][s]["locked_pose"][1], L[k][s]["locked_pose"][3])
+                    for k in L}) != 1]
+    for a_, b_ in [("cube", "rect"), ("cube", "cylinder"), ("rect", "cylinder")]:
+        A_, B_ = L[a_], L[b_]
+        both = sum(1 for s in lc if A_[s]["success"] and B_[s]["success"])
+        oa = sum(1 for s in lc if A_[s]["success"] and not B_[s]["success"])
+        ob = sum(1 for s in lc if not A_[s]["success"] and B_[s]["success"])
+        items.append(dict(
+            name="形状(位姿锁定) %s vs %s" % (a_, b_), kind="paired",
+            files=["ext_shape_locked_%s_30.json" % a_, "ext_shape_locked_%s_30.json" % b_],
+            band=[min(lc), max(lc)], n=len(lc),
+            ok_a=both + oa, ok_b=both + ob,
+            rate_a=round((both + oa) / len(lc), 4), rate_b=round((both + ob) / len(lc), 4),
+            wilson_a=wilson(both + oa, len(lc)), wilson_b=wilson(both + ob, len(lc)),
+            contingency=dict(both=both, only_a=oa, only_b=ob, neither=len(lc) - both - oa - ob),
+            test="McNemar exact (two-sided)", p=mcnemar_exact(oa, ob),
+            state_identity_verified=(len(mism) == 0),
+            note="全新种子 72100–72129；三种形状的 (x, y, yaw) 由 locked_xy_yaw(seed) 指定并逐局记录，"
+                 "逐种子核对不一致数为 %d；z 保留各几何体自然落点" % len(mism),
+        ))
+
+    # ---- 第六十四轮：双臂接力全新种子带 60100–60129 ----
+    V = load("ext_twoarm_v25_fresh30.json")
+    F = load("ext_twoarm_handover_fresh30.json")
+    fc = sorted(set(V) & set(F))
+    both = sum(1 for s in fc if V[s]["success"] and F[s]["success"])
+    oa = sum(1 for s in fc if V[s]["success"] and not F[s]["success"])
+    ob = sum(1 for s in fc if not V[s]["success"] and F[s]["success"])
+    items.append(dict(
+        name="双臂接力(新带) v25 单策略 vs A→B 并联", kind="paired",
+        files=["ext_twoarm_v25_fresh30.json", "ext_twoarm_handover_fresh30.json"],
+        band=[min(fc), max(fc)], n=len(fc),
+        ok_a=both + oa, ok_b=both + ob,
+        rate_a=round((both + oa) / len(fc), 4), rate_b=round((both + ob) / len(fc), 4),
+        wilson_a=wilson(both + oa, len(fc)), wilson_b=wilson(both + ob, len(fc)),
+        contingency=dict(both=both, only_a=oa, only_b=ob, neither=len(fc) - both - oa - ob),
+        test="McNemar exact (two-sided)", p=mcnemar_exact(oa, ob),
+        state_identity_verified=True,
+        note="全新种子 60100–60129，未参与任何调参；并联仍只赢不输，但绝对水平从旧带的 30/30 降到 28/30",
+    ))
+
     out = dict(
         generated_from="05_关键证据/*.json",
         method="逐 seed 读 success 字段构造 2x2 列联表；配对比较用精确 McNemar，未配对用两比例 z 检验；"

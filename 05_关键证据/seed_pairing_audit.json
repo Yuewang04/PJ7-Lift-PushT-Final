@@ -388,6 +388,146 @@
       "p": 1.0,
       "state_identity_verified": true,
       "note": "同 seed 74000–74059，目标物体由官方 ±0.03 sampler 采样、干扰物走独立 sampler，故目标初态只由 seed 决定。但三组都是 60/60，属天花板效应：没测出差异，只能说未观察到退化，不能反过来说证明干扰物无影响"
+    },
+    {
+      "name": "形状(位姿锁定) cube vs rect",
+      "kind": "paired",
+      "files": [
+        "ext_shape_locked_cube_30.json",
+        "ext_shape_locked_rect_30.json"
+      ],
+      "band": [
+        72100,
+        72129
+      ],
+      "n": 30,
+      "ok_a": 28,
+      "ok_b": 20,
+      "rate_a": 0.9333,
+      "rate_b": 0.6667,
+      "wilson_a": [
+        0.7868,
+        0.9815
+      ],
+      "wilson_b": [
+        0.4878,
+        0.8077
+      ],
+      "contingency": {
+        "both": 18,
+        "only_a": 10,
+        "only_b": 2,
+        "neither": 0
+      },
+      "test": "McNemar exact (two-sided)",
+      "p": 0.03857421875,
+      "state_identity_verified": true,
+      "note": "全新种子 72100–72129；三种形状的 (x, y, yaw) 由 locked_xy_yaw(seed) 指定并逐局记录，逐种子核对不一致数为 0；z 保留各几何体自然落点"
+    },
+    {
+      "name": "形状(位姿锁定) cube vs cylinder",
+      "kind": "paired",
+      "files": [
+        "ext_shape_locked_cube_30.json",
+        "ext_shape_locked_cylinder_30.json"
+      ],
+      "band": [
+        72100,
+        72129
+      ],
+      "n": 30,
+      "ok_a": 28,
+      "ok_b": 30,
+      "rate_a": 0.9333,
+      "rate_b": 1.0,
+      "wilson_a": [
+        0.7868,
+        0.9815
+      ],
+      "wilson_b": [
+        0.8865,
+        1.0
+      ],
+      "contingency": {
+        "both": 28,
+        "only_a": 0,
+        "only_b": 2,
+        "neither": 0
+      },
+      "test": "McNemar exact (two-sided)",
+      "p": 0.5,
+      "state_identity_verified": true,
+      "note": "全新种子 72100–72129；三种形状的 (x, y, yaw) 由 locked_xy_yaw(seed) 指定并逐局记录，逐种子核对不一致数为 0；z 保留各几何体自然落点"
+    },
+    {
+      "name": "形状(位姿锁定) rect vs cylinder",
+      "kind": "paired",
+      "files": [
+        "ext_shape_locked_rect_30.json",
+        "ext_shape_locked_cylinder_30.json"
+      ],
+      "band": [
+        72100,
+        72129
+      ],
+      "n": 30,
+      "ok_a": 20,
+      "ok_b": 30,
+      "rate_a": 0.6667,
+      "rate_b": 1.0,
+      "wilson_a": [
+        0.4878,
+        0.8077
+      ],
+      "wilson_b": [
+        0.8865,
+        1.0
+      ],
+      "contingency": {
+        "both": 20,
+        "only_a": 0,
+        "only_b": 10,
+        "neither": 0
+      },
+      "test": "McNemar exact (two-sided)",
+      "p": 0.001953125,
+      "state_identity_verified": true,
+      "note": "全新种子 72100–72129；三种形状的 (x, y, yaw) 由 locked_xy_yaw(seed) 指定并逐局记录，逐种子核对不一致数为 0；z 保留各几何体自然落点"
+    },
+    {
+      "name": "双臂接力(新带) v25 单策略 vs A→B 并联",
+      "kind": "paired",
+      "files": [
+        "ext_twoarm_v25_fresh30.json",
+        "ext_twoarm_handover_fresh30.json"
+      ],
+      "band": [
+        60100,
+        60129
+      ],
+      "n": 30,
+      "ok_a": 24,
+      "ok_b": 28,
+      "rate_a": 0.8,
+      "rate_b": 0.9333,
+      "wilson_a": [
+        0.6269,
+        0.905
+      ],
+      "wilson_b": [
+        0.7868,
+        0.9815
+      ],
+      "contingency": {
+        "both": 24,
+        "only_a": 0,
+        "only_b": 4,
+        "neither": 2
+      },
+      "test": "McNemar exact (two-sided)",
+      "p": 0.125,
+      "state_identity_verified": true,
+      "note": "全新种子 60100–60129，未参与任何调参；并联仍只赢不输，但绝对水平从旧带的 30/30 降到 28/30"
     }
   ]
 }
