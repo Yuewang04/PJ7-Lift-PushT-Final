@@ -25,13 +25,13 @@ jobs:
           # 这样 Windows 工作区的 CRLF 不会再把 CI 误判成"复现失败"。
           python "03_代码与复现/rebuild_manifest.py" --check
 
-      - name: Verify Seed Pairing
-        run: |
-          python "03_代码与复现/single_env_rebuild/verify_seed_pairing.py"
-
       - name: Verify All 10 Benchmark Reproduction Scores
         run: |
           python "03_代码与复现/scripts_v4xx/verify_all_benchmarks.py"
+
+      - name: Verify Seed Pairing and Statistical Containment
+        run: |
+          python "03_代码与复现/single_env_rebuild/verify_seed_pairing.py"
 
       - name: Python Syntax Compilation Check
         run: |
