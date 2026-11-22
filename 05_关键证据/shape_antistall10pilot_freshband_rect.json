@@ -1,0 +1,595 @@
+{
+  "config": {
+    "shape": "rect",
+    "seed0": 72200,
+    "n": 30,
+    "shape_scale": 1.03,
+    "grip_dist": 0.022,
+    "grip_z": 0.02,
+    "stall_wait": 10,
+    "stall_lift": 0.02,
+    "lift_z": 0.97,
+    "lift_goal": 0.1,
+    "rule": "gripfb latch 后 lift 停滞则注入 a[:3]=[0,0,lift_z] 抬升到 lift>=lift_goal; 纯原生观测, 不读真值"
+  },
+  "summaries": {
+    "n_episodes": 30,
+    "n_success": 29,
+    "success_rate": 0.9667,
+    "n_anti_stall": 20,
+    "success_steps_mean": 44.79
+  },
+  "rollouts": [
+    {
+      "seed": 72200,
+      "success": true,
+      "steps": 45,
+      "locked_pose": [
+        -0.004529,
+        0.014074,
+        0.83,
+        -1.535748
+      ],
+      "max_lift": 0.2086,
+      "max_hold": 10,
+      "final_gripper_width": 0.0297,
+      "final_grasp_dist": 0.0244,
+      "failure": "success",
+      "grip_fb_trigger_step": 20,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 7
+    },
+    {
+      "seed": 72201,
+      "success": true,
+      "steps": 44,
+      "locked_pose": [
+        0.024478,
+        -0.007538,
+        0.83,
+        -1.393607
+      ],
+      "max_lift": 0.2074,
+      "max_hold": 10,
+      "final_gripper_width": 0.0308,
+      "final_grasp_dist": 0.0239,
+      "failure": "success",
+      "grip_fb_trigger_step": 19,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 7
+    },
+    {
+      "seed": 72202,
+      "success": true,
+      "steps": 48,
+      "locked_pose": [
+        0.024457,
+        0.024628,
+        0.83,
+        2.625373
+      ],
+      "max_lift": 0.2135,
+      "max_hold": 10,
+      "final_gripper_width": 0.0429,
+      "final_grasp_dist": 0.0198,
+      "failure": "success",
+      "grip_fb_trigger_step": 22,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 8
+    },
+    {
+      "seed": 72203,
+      "success": true,
+      "steps": 42,
+      "locked_pose": [
+        -0.024214,
+        -0.016482,
+        0.83,
+        1.448994
+      ],
+      "max_lift": 0.2087,
+      "max_hold": 10,
+      "final_gripper_width": 0.0299,
+      "final_grasp_dist": 0.0226,
+      "failure": "success",
+      "grip_fb_trigger_step": 17,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 7
+    },
+    {
+      "seed": 72204,
+      "success": true,
+      "steps": 43,
+      "locked_pose": [
+        -0.013034,
+        -0.016157,
+        0.83,
+        3.100611
+      ],
+      "max_lift": 0.2142,
+      "max_hold": 10,
+      "final_gripper_width": 0.0597,
+      "final_grasp_dist": 0.0107,
+      "failure": "success",
+      "grip_fb_trigger_step": 17,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 8
+    },
+    {
+      "seed": 72205,
+      "success": true,
+      "steps": 45,
+      "locked_pose": [
+        -0.002013,
+        0.017788,
+        0.83,
+        -0.97526
+      ],
+      "max_lift": 0.2198,
+      "max_hold": 10,
+      "final_gripper_width": 0.0382,
+      "final_grasp_dist": 0.0179,
+      "failure": "success",
+      "grip_fb_trigger_step": 20,
+      "anti_stall_triggered": false,
+      "anti_stall_steps": 0
+    },
+    {
+      "seed": 72206,
+      "success": true,
+      "steps": 46,
+      "locked_pose": [
+        -0.020003,
+        0.017705,
+        0.83,
+        0.035805
+      ],
+      "max_lift": 0.198,
+      "max_hold": 10,
+      "final_gripper_width": 0.06,
+      "final_grasp_dist": 0.0096,
+      "failure": "success",
+      "grip_fb_trigger_step": 18,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 10
+    },
+    {
+      "seed": 72207,
+      "success": true,
+      "steps": 42,
+      "locked_pose": [
+        0.005607,
+        -0.000714,
+        0.83,
+        2.176439
+      ],
+      "max_lift": 0.2122,
+      "max_hold": 10,
+      "final_gripper_width": 0.04,
+      "final_grasp_dist": 0.0133,
+      "failure": "success",
+      "grip_fb_trigger_step": 18,
+      "anti_stall_triggered": false,
+      "anti_stall_steps": 0
+    },
+    {
+      "seed": 72208,
+      "success": true,
+      "steps": 43,
+      "locked_pose": [
+        0.016603,
+        -0.02249,
+        0.83,
+        -1.880808
+      ],
+      "max_lift": 0.2125,
+      "max_hold": 10,
+      "final_gripper_width": 0.0335,
+      "final_grasp_dist": 0.0171,
+      "failure": "success",
+      "grip_fb_trigger_step": 18,
+      "anti_stall_triggered": false,
+      "anti_stall_steps": 0
+    },
+    {
+      "seed": 72209,
+      "success": true,
+      "steps": 51,
+      "locked_pose": [
+        -0.012669,
+        -0.019657,
+        0.83,
+        -3.015062
+      ],
+      "max_lift": 0.2112,
+      "max_hold": 10,
+      "final_gripper_width": 0.061,
+      "final_grasp_dist": 0.0112,
+      "failure": "success",
+      "grip_fb_trigger_step": 19,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 10
+    },
+    {
+      "seed": 72210,
+      "success": false,
+      "steps": 250,
+      "locked_pose": [
+        0.024161,
+        0.008427,
+        0.83,
+        -1.664494
+      ],
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.001,
+      "final_grasp_dist": 0.5626,
+      "failure": "未抬起",
+      "grip_fb_trigger_step": 19,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 222
+    },
+    {
+      "seed": 72211,
+      "success": true,
+      "steps": 42,
+      "locked_pose": [
+        -0.016095,
+        -0.010946,
+        0.83,
+        1.519362
+      ],
+      "max_lift": 0.2193,
+      "max_hold": 10,
+      "final_gripper_width": 0.0297,
+      "final_grasp_dist": 0.0199,
+      "failure": "success",
+      "grip_fb_trigger_step": 16,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 8
+    },
+    {
+      "seed": 72212,
+      "success": true,
+      "steps": 42,
+      "locked_pose": [
+        -0.018211,
+        0.019487,
+        0.83,
+        -1.430046
+      ],
+      "max_lift": 0.2125,
+      "max_hold": 10,
+      "final_gripper_width": 0.0305,
+      "final_grasp_dist": 0.0159,
+      "failure": "success",
+      "grip_fb_trigger_step": 17,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 7
+    },
+    {
+      "seed": 72213,
+      "success": true,
+      "steps": 43,
+      "locked_pose": [
+        0.006003,
+        0.024769,
+        0.83,
+        2.474457
+      ],
+      "max_lift": 0.2071,
+      "max_hold": 10,
+      "final_gripper_width": 0.0381,
+      "final_grasp_dist": 0.028,
+      "failure": "success",
+      "grip_fb_trigger_step": 19,
+      "anti_stall_triggered": false,
+      "anti_stall_steps": 0
+    },
+    {
+      "seed": 72214,
+      "success": true,
+      "steps": 48,
+      "locked_pose": [
+        0.016724,
+        -0.018565,
+        0.83,
+        2.589031
+      ],
+      "max_lift": 0.2102,
+      "max_hold": 10,
+      "final_gripper_width": 0.0433,
+      "final_grasp_dist": 0.0193,
+      "failure": "success",
+      "grip_fb_trigger_step": 19,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 11
+    },
+    {
+      "seed": 72215,
+      "success": true,
+      "steps": 47,
+      "locked_pose": [
+        -0.002764,
+        -0.016058,
+        0.83,
+        3.104317
+      ],
+      "max_lift": 0.2134,
+      "max_hold": 10,
+      "final_gripper_width": 0.0597,
+      "final_grasp_dist": 0.0114,
+      "failure": "success",
+      "grip_fb_trigger_step": 19,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 10
+    },
+    {
+      "seed": 72216,
+      "success": true,
+      "steps": 42,
+      "locked_pose": [
+        -0.022522,
+        0.020421,
+        0.83,
+        1.91584
+      ],
+      "max_lift": 0.2148,
+      "max_hold": 10,
+      "final_gripper_width": 0.0336,
+      "final_grasp_dist": 0.0197,
+      "failure": "success",
+      "grip_fb_trigger_step": 17,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 7
+    },
+    {
+      "seed": 72217,
+      "success": true,
+      "steps": 42,
+      "locked_pose": [
+        0.002131,
+        -0.024098,
+        0.83,
+        -1.874326
+      ],
+      "max_lift": 0.208,
+      "max_hold": 10,
+      "final_gripper_width": 0.0318,
+      "final_grasp_dist": 0.0212,
+      "failure": "success",
+      "grip_fb_trigger_step": 17,
+      "anti_stall_triggered": false,
+      "anti_stall_steps": 0
+    },
+    {
+      "seed": 72218,
+      "success": true,
+      "steps": 48,
+      "locked_pose": [
+        0.019616,
+        0.001564,
+        0.83,
+        0.156191
+      ],
+      "max_lift": 0.2077,
+      "max_hold": 10,
+      "final_gripper_width": 0.0606,
+      "final_grasp_dist": 0.0102,
+      "failure": "success",
+      "grip_fb_trigger_step": 20,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 10
+    },
+    {
+      "seed": 72219,
+      "success": true,
+      "steps": 46,
+      "locked_pose": [
+        -0.007372,
+        -0.007936,
+        0.83,
+        -0.299027
+      ],
+      "max_lift": 0.1855,
+      "max_hold": 10,
+      "final_gripper_width": 0.0631,
+      "final_grasp_dist": 0.0125,
+      "failure": "success",
+      "grip_fb_trigger_step": 17,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 11
+    },
+    {
+      "seed": 72220,
+      "success": true,
+      "steps": 44,
+      "locked_pose": [
+        0.006705,
+        0.003725,
+        0.83,
+        -1.509406
+      ],
+      "max_lift": 0.2046,
+      "max_hold": 10,
+      "final_gripper_width": 0.0299,
+      "final_grasp_dist": 0.0239,
+      "failure": "success",
+      "grip_fb_trigger_step": 19,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 7
+    },
+    {
+      "seed": 72221,
+      "success": true,
+      "steps": 48,
+      "locked_pose": [
+        0.016865,
+        -0.024369,
+        0.83,
+        -2.89806
+      ],
+      "max_lift": 0.2068,
+      "max_hold": 10,
+      "final_gripper_width": 0.0624,
+      "final_grasp_dist": 0.0113,
+      "failure": "success",
+      "grip_fb_trigger_step": 20,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 10
+    },
+    {
+      "seed": 72222,
+      "success": true,
+      "steps": 41,
+      "locked_pose": [
+        -0.021699,
+        0.005754,
+        0.83,
+        -1.313937
+      ],
+      "max_lift": 0.2134,
+      "max_hold": 10,
+      "final_gripper_width": 0.0311,
+      "final_grasp_dist": 0.0183,
+      "failure": "success",
+      "grip_fb_trigger_step": 16,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 7
+    },
+    {
+      "seed": 72223,
+      "success": true,
+      "steps": 43,
+      "locked_pose": [
+        -0.003315,
+        0.001712,
+        0.83,
+        1.116154
+      ],
+      "max_lift": 0.209,
+      "max_hold": 10,
+      "final_gripper_width": 0.0382,
+      "final_grasp_dist": 0.015,
+      "failure": "success",
+      "grip_fb_trigger_step": 19,
+      "anti_stall_triggered": false,
+      "anti_stall_steps": 0
+    },
+    {
+      "seed": 72224,
+      "success": true,
+      "steps": 50,
+      "locked_pose": [
+        0.022059,
+        -0.020228,
+        0.83,
+        0.261331
+      ],
+      "max_lift": 0.2084,
+      "max_hold": 10,
+      "final_gripper_width": 0.0633,
+      "final_grasp_dist": 0.0107,
+      "failure": "success",
+      "grip_fb_trigger_step": 22,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 10
+    },
+    {
+      "seed": 72225,
+      "success": true,
+      "steps": 46,
+      "locked_pose": [
+        0.016875,
+        0.021467,
+        0.83,
+        3.104403
+      ],
+      "max_lift": 0.2095,
+      "max_hold": 10,
+      "final_gripper_width": 0.0598,
+      "final_grasp_dist": 0.0153,
+      "failure": "success",
+      "grip_fb_trigger_step": 23,
+      "anti_stall_triggered": false,
+      "anti_stall_steps": 0
+    },
+    {
+      "seed": 72226,
+      "success": true,
+      "steps": 47,
+      "locked_pose": [
+        0.022493,
+        0.016031,
+        0.83,
+        -1.153057
+      ],
+      "max_lift": 0.2099,
+      "max_hold": 10,
+      "final_gripper_width": 0.0357,
+      "final_grasp_dist": 0.0234,
+      "failure": "success",
+      "grip_fb_trigger_step": 23,
+      "anti_stall_triggered": false,
+      "anti_stall_steps": 0
+    },
+    {
+      "seed": 72227,
+      "success": true,
+      "steps": 41,
+      "locked_pose": [
+        -0.020206,
+        -0.014346,
+        0.83,
+        0.891664
+      ],
+      "max_lift": 0.215,
+      "max_hold": 10,
+      "final_gripper_width": 0.0429,
+      "final_grasp_dist": 0.0131,
+      "failure": "success",
+      "grip_fb_trigger_step": 17,
+      "anti_stall_triggered": false,
+      "anti_stall_steps": 0
+    },
+    {
+      "seed": 72228,
+      "success": true,
+      "steps": 50,
+      "locked_pose": [
+        0.017039,
+        0.02369,
+        0.83,
+        -2.552713
+      ],
+      "max_lift": 0.2087,
+      "max_hold": 10,
+      "final_gripper_width": 0.0355,
+      "final_grasp_dist": 0.029,
+      "failure": "success",
+      "grip_fb_trigger_step": 21,
+      "anti_stall_triggered": true,
+      "anti_stall_steps": 11
+    },
+    {
+      "seed": 72229,
+      "success": true,
+      "steps": 40,
+      "locked_pose": [
+        -0.016295,
+        -0.021561,
+        0.83,
+        0.948708
+      ],
+      "max_lift": 0.2142,
+      "max_hold": 10,
+      "final_gripper_width": 0.0431,
+      "final_grasp_dist": 0.012,
+      "failure": "success",
+      "grip_fb_trigger_step": 16,
+      "anti_stall_triggered": false,
+      "anti_stall_steps": 0
+    }
+  ],
+  "elapsed_sec": 18.55
+}
