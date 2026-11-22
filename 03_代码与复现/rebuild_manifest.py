@@ -84,8 +84,12 @@ def main() -> int:
                 parts = line.split(None, 1)
                 if len(parts) != 2:
                     continue
+                rel = parts[1].lstrip("*").strip()
+                if rel in SKIP_FILES:
+                    # 清单里若残留对自身的哈希行，永远不可能自洽（改一行则全行失效），直接忽略。
+                    continue
                 checked += 1
-                seen[parts[1].lstrip("*").strip()] = parts[0].lower()
+                seen[rel] = parts[0].lower()
         actual = {rel: dg for dg, rel in rows}
         for rel, dg in seen.items():
             path = os.path.join(ROOT, rel.replace("/", os.sep))
