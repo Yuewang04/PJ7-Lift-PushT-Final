@@ -1,0 +1,206 @@
+{
+  "results": [
+    {
+      "seed": 10000,
+      "success": true,
+      "steps": 53,
+      "final_cov": 0.9662,
+      "final_dist": 0.0035,
+      "final_ang": 0.0071,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10001,
+      "success": true,
+      "steps": 54,
+      "final_cov": 0.8895,
+      "final_dist": 0.0099,
+      "final_ang": 0.0484,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10002,
+      "success": true,
+      "steps": 66,
+      "final_cov": 0.9706,
+      "final_dist": 0.0028,
+      "final_ang": 0.0095,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10003,
+      "success": true,
+      "steps": 58,
+      "final_cov": 0.9012,
+      "final_dist": 0.009,
+      "final_ang": 0.0408,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10004,
+      "success": false,
+      "steps": 250,
+      "final_cov": 0.7553,
+      "final_dist": 0.0108,
+      "final_ang": 0.2664,
+      "hold": 0,
+      "replan": 4
+    },
+    {
+      "seed": 10005,
+      "success": true,
+      "steps": 47,
+      "final_cov": 0.8584,
+      "final_dist": 0.0105,
+      "final_ang": 0.0931,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10006,
+      "success": true,
+      "steps": 62,
+      "final_cov": 0.8855,
+      "final_dist": 0.0064,
+      "final_ang": 0.1014,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10007,
+      "success": false,
+      "steps": 250,
+      "final_cov": 0.8446,
+      "final_dist": 0.0054,
+      "final_ang": 0.181,
+      "hold": 0,
+      "replan": 4
+    },
+    {
+      "seed": 10008,
+      "success": true,
+      "steps": 51,
+      "final_cov": 0.9742,
+      "final_dist": 0.0013,
+      "final_ang": 0.0238,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10009,
+      "success": true,
+      "steps": 73,
+      "final_cov": 0.8636,
+      "final_dist": 0.0148,
+      "final_ang": 0.0238,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10010,
+      "success": true,
+      "steps": 84,
+      "final_cov": 0.8715,
+      "final_dist": 0.01,
+      "final_ang": 0.0779,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10011,
+      "success": true,
+      "steps": 60,
+      "final_cov": 0.8999,
+      "final_dist": 0.0082,
+      "final_ang": 0.054,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10012,
+      "success": true,
+      "steps": 41,
+      "final_cov": 0.8677,
+      "final_dist": 0.0056,
+      "final_ang": 0.1412,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10013,
+      "success": true,
+      "steps": 79,
+      "final_cov": 0.8879,
+      "final_dist": 0.01,
+      "final_ang": 0.0494,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10014,
+      "success": true,
+      "steps": 39,
+      "final_cov": 0.9343,
+      "final_dist": 0.005,
+      "final_ang": 0.04,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10015,
+      "success": true,
+      "steps": 60,
+      "final_cov": 0.918,
+      "final_dist": 0.0061,
+      "final_ang": 0.0512,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10016,
+      "success": true,
+      "steps": 58,
+      "final_cov": 0.9404,
+      "final_dist": 0.0012,
+      "final_ang": 0.0791,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10017,
+      "success": false,
+      "steps": 250,
+      "final_cov": 0.6575,
+      "final_dist": 0.0181,
+      "final_ang": 0.3545,
+      "hold": 0,
+      "replan": 4
+    },
+    {
+      "seed": 10018,
+      "success": true,
+      "steps": 43,
+      "final_cov": 0.8552,
+      "final_dist": 0.009,
+      "final_ang": 0.118,
+      "hold": 10,
+      "replan": 4
+    },
+    {
+      "seed": 10019,
+      "success": true,
+      "steps": 70,
+      "final_cov": 0.9406,
+      "final_dist": 0.0017,
+      "final_ang": 0.072,
+      "hold": 10,
+      "replan": 4
+    }
+  ],
+  "succ": 17,
+  "total": 20
+}
