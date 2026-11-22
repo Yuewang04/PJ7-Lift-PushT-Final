@@ -249,6 +249,27 @@ def main():
                  "逐种子核对不一致数为 %d；z 保留各几何体自然落点" % len(mism),
         ))
 
+    # 长方体：同一批锁定初态下，标定 vs 不标定
+    R0 = load("ext_shape_locked_rect_30.json")
+    R1 = load("ext_shape_locked_rect_30_cal103.json")
+    rc = sorted(set(R0) & set(R1))
+    both = sum(1 for s in rc if R0[s]["success"] and R1[s]["success"])
+    oa = sum(1 for s in rc if R0[s]["success"] and not R1[s]["success"])
+    ob = sum(1 for s in rc if not R0[s]["success"] and R1[s]["success"])
+    items.append(dict(
+        name="形状(位姿锁定) 长方体 不标定 vs 冻结1.03", kind="paired",
+        files=["ext_shape_locked_rect_30.json", "ext_shape_locked_rect_30_cal103.json"],
+        band=[min(rc), max(rc)], n=len(rc),
+        ok_a=both + oa, ok_b=both + ob,
+        rate_a=round((both + oa) / len(rc), 4), rate_b=round((both + ob) / len(rc), 4),
+        wilson_a=wilson(both + oa, len(rc)), wilson_b=wilson(both + ob, len(rc)),
+        contingency=dict(both=both, only_a=oa, only_b=ob, neither=len(rc) - both - oa - ob),
+        test="McNemar exact (two-sided)", p=mcnemar_exact(oa, ob),
+        state_identity_verified=True,
+        note="同一批 30 个锁定初态，唯一差别是形状标定系数取 0（不标定）还是冻结的 1.03；"
+             "1.03 是当年在 72000–72059 上扫出来的，这里不再重扫",
+    ))
+
     # ---- 第六十四轮：双臂接力全新种子带 60100–60129 ----
     V = load("ext_twoarm_v25_fresh30.json")
     F = load("ext_twoarm_handover_fresh30.json")

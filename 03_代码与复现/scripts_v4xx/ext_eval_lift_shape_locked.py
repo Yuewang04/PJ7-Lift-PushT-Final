@@ -35,8 +35,10 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, "/personal/wy/13_PJ7_Lift_ACT/scripts")
 from act_model import ACT
-from common import (CAM_SIZE, HOLD_STEPS, LIFT_MARGIN, MAX_STEPS,
-                    cube_lift, grasp_dist, is_success, set_seed)
+from common import (CAM_SIZE, HOLD_STEPS, LIFT_MARGIN, MAX_STEPS, A_EFF_CAL, CAM_F,
+                    CAM_POS, CAL_BIAS, camera_ray,
+                    cube_lift, grasp_dist, get_image, get_state, is_success,
+                    set_seed, segment_cube)
 import v450_cal2 as c3
 from v449_eval_parallel import classify_fail
 from ext_lift_shape_env import make_shape
@@ -63,6 +65,30 @@ def apply_lock(env, x, y, yaw):
     return (round(x, 6), round(y, 6), round(z, 6), round(yaw, 6))
 
 
+
+class ShapeStaticTrackerV3:
+    """probes/eval_rect_fine.py 里的同一套形状标定跟踪器，原样搬过来。"""
+
+    def __init__(self, shape_scale=1.03):
+        self.shape_scale = shape_scale
+        self.p0 = None
+
+    def reset(self):
+        self.p0 = None
+
+    def estimate(self, im, eef_pos):
+        if self.p0 is None:
+            seg = segment_cube(im)
+            if seg is not None:
+                u, v, a = float(seg[0]), float(seg[1]), float(seg[2])
+                d0 = camera_ray(u, v)
+                t = float(CAM_F * np.sqrt((A_EFF_CAL * self.shape_scale) / max(a, 1.0)))
+                raw_p = CAM_POS + t * d0 + CAL_BIAS
+                self.p0 = raw_p + c3._feats(u, v, a) @ c3._W
+        p = self.p0 if self.p0 is not None else np.array([0.0, 0.0, 0.0])
+        return (p - np.asarray(eef_pos, dtype=np.float64)).astype(np.float32)
+
+
 def dual_img(obs):
     av = np.asarray(obs["agentview_image"], dtype=np.float32) / 255.0
     wr = np.asarray(obs["robot0_eye_in_hand_image"], dtype=np.float32) / 255.0
@@ -81,13 +107,14 @@ def load_model(ckpt, device):
     return m, norm, cfg
 
 
-def _init(shape, ckpt, device, replan):
+def _init(shape, ckpt, device, replan, shape_scale):
     torch.set_num_threads(1)
     dev = torch.device(device if torch.cuda.is_available() else "cpu")
     m, norm, cfg = load_model(ckpt, dev)
     env = make_shape(shape)
     env.reset()
-    _WORKER.update(model=m, norm=norm, cfg=cfg, device=dev, env=env, replan=replan)
+    _WORKER.update(model=m, norm=norm, cfg=cfg, device=dev, env=env, replan=replan,
+                   tracker=(ShapeStaticTrackerV3(shape_scale) if shape_scale else None))
 
 
 def rollout(seed):
@@ -100,7 +127,11 @@ def rollout(seed):
     # robosuite 的 observation 有缓存；直接改 qpos 后必须 force_update，
     # 否则策略拿到的还是复位时的旧 cube_pos / 旧相机画面。
     obs = env._get_observations(force_update=True)
-    c3.reset_cal3()
+    trk = _WORKER.get("tracker")
+    if trk is not None:
+        trk.reset()
+    else:
+        c3.reset_cal3()
     cube0_z = float(np.asarray(obs["cube_pos"])[2])
     pred = None
     hold = max_hold = 0
@@ -109,7 +140,11 @@ def rollout(seed):
     steps = 0
     for t in range(MAX_STEPS):
         img = dual_img(obs)
-        st = c3.cal3_state(obs)
+        if trk is not None:
+            st = np.concatenate([get_state(obs),
+                                 trk.estimate(get_image(obs), obs["robot0_eef_pos"])])
+        else:
+            st = c3.cal3_state(obs)
         if t % replan == 0:
             st_n = (st - norm["state_mean"]) / norm["state_std"]
             with torch.no_grad():
@@ -149,11 +184,13 @@ def main():
     ap.add_argument("--seed0", type=int, default=72100)
     ap.add_argument("--n", type=int, default=30)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--shape-scale", type=float, default=0.0,
+                    help=">0 时用 eval_rect_fine 的形状标定跟踪器（1.03 为原扫描最优值）")
     args = ap.parse_args()
     seeds = list(range(args.seed0, args.seed0 + args.n))
     t0 = time.time()
     with Pool(args.workers, initializer=_init,
-              initargs=(args.shape, args.ckpt, args.device, args.replan)) as pool:
+              initargs=(args.shape, args.ckpt, args.device, args.replan, args.shape_scale)) as pool:
         rows = pool.map(rollout, seeds)
     n_ok = sum(r["success"] for r in rows)
     ok = [r for r in rows if r["success"]]
@@ -162,6 +199,7 @@ def main():
                     dual_camera=True, img_channels=6, lift_margin=LIFT_MARGIN,
                     hold_steps=HOLD_STEPS, max_steps=MAX_STEPS, cam_size=CAM_SIZE,
                     pose_lock="x/y/yaw 由 locked_xy_yaw(seed) 决定，三形状逐位相同；z 保留各自自然落点",
+                    shape_scale=args.shape_scale,
                     note="v456 square-trained weights, zero-shot pose-locked shape transfer"),
         summaries=dict(n_episodes=len(rows), n_success=n_ok,
                        success_rate=round(n_ok / len(rows), 4),

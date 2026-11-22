@@ -495,6 +495,41 @@
       "note": "全新种子 72100–72129；三种形状的 (x, y, yaw) 由 locked_xy_yaw(seed) 指定并逐局记录，逐种子核对不一致数为 0；z 保留各几何体自然落点"
     },
     {
+      "name": "形状(位姿锁定) 长方体 不标定 vs 冻结1.03",
+      "kind": "paired",
+      "files": [
+        "ext_shape_locked_rect_30.json",
+        "ext_shape_locked_rect_30_cal103.json"
+      ],
+      "band": [
+        72100,
+        72129
+      ],
+      "n": 30,
+      "ok_a": 20,
+      "ok_b": 23,
+      "rate_a": 0.6667,
+      "rate_b": 0.7667,
+      "wilson_a": [
+        0.4878,
+        0.8077
+      ],
+      "wilson_b": [
+        0.5907,
+        0.8821
+      ],
+      "contingency": {
+        "both": 19,
+        "only_a": 1,
+        "only_b": 4,
+        "neither": 6
+      },
+      "test": "McNemar exact (two-sided)",
+      "p": 0.375,
+      "state_identity_verified": true,
+      "note": "同一批 30 个锁定初态，唯一差别是形状标定系数取 0（不标定）还是冻结的 1.03；1.03 是当年在 72000–72059 上扫出来的，这里不再重扫"
+    },
+    {
       "name": "双臂接力(新带) v25 单策略 vs A→B 并联",
       "kind": "paired",
       "files": [
