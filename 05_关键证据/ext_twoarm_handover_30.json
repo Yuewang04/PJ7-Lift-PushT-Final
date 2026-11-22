@@ -1,0 +1,1411 @@
+{
+  "protocol": "v18 = decoupled translation staging + relaxed posture coupling",
+  "env": "TwoArmHandover",
+  "gain": 0.0111,
+  "ang_gain": 0.015,
+  "pad_dz": 0.0037,
+  "stage_tail": [
+    0.0,
+    -0.02,
+    0.9481
+  ],
+  "grasp_off": -0.01,
+  "deliver_off": 0.04,
+  "axis_target": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "n_ok": 22,
+  "n_hold": 22,
+  "n_total": 30,
+  "rows": [
+    {
+      "seed": 60000,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.799,
+        -0.601,
+        0.0
+      ],
+      "handle_reset": [
+        -0.058,
+        -0.418,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 2,
+      "g0": 0.0624,
+      "q6_preflip": 3.658,
+      "slack6_preflip": 0.094,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 4.05,
+        "q6": 3.753,
+        "slack6": -0.0
+      },
+      "attempt1": {
+        "yaw_dir": 1,
+        "ang_deg": 4.05,
+        "q6": 3.753,
+        "slack6": -0.0
+      },
+      "flip_ok": false,
+      "flip_ang_deg": 4.05,
+      "flip_dir": -1,
+      "slack6": -0.0,
+      "align_ok": false,
+      "align_ang_deg": 4.05,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0109,
+      "tail_staged": [
+        -0.0006,
+        -0.0231,
+        0.9586
+      ],
+      "q6_after_stage": 3.624,
+      "slack6_after_stage": 0.129,
+      "g1": 0.0419,
+      "grasp1_att": 0,
+      "h_rel": 0.3588,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60001,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.29,
+        0.957,
+        0.0
+      ],
+      "handle_reset": [
+        -0.029,
+        -0.499,
+        0.816
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0344,
+      "q6_preflip": 3.592,
+      "slack6_preflip": 0.16,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 2.51,
+        "q6": 2.767,
+        "slack6": 0.986
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 2.51,
+      "flip_dir": -1,
+      "slack6": 0.986,
+      "q6": 2.767,
+      "align_ok": true,
+      "align_ang_deg": 2.51,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0085,
+      "tail_staged": [
+        -0.0005,
+        -0.0167,
+        0.9559
+      ],
+      "q6_after_stage": 1.738,
+      "slack6_after_stage": 1.756,
+      "g1": 0.0324,
+      "grasp1_att": 0,
+      "h_rel": 0.306,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60002,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        0.003,
+        -1.0,
+        0.0
+      ],
+      "handle_reset": [
+        0.058,
+        -0.467,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0357,
+      "q6_preflip": 3.454,
+      "slack6_preflip": 0.299,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 1.78,
+        "q6": 2.834,
+        "slack6": 0.919
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 1.78,
+      "flip_dir": -1,
+      "slack6": 0.919,
+      "q6": 2.834,
+      "align_ok": true,
+      "align_ang_deg": 1.78,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0072,
+      "tail_staged": [
+        0.0007,
+        -0.0219,
+        0.955
+      ],
+      "q6_after_stage": 1.926,
+      "slack6_after_stage": 1.826,
+      "g1": 0.0497,
+      "grasp1_att": 0,
+      "h_rel": 0.3295,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60003,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        0.257,
+        -0.966,
+        0.0
+      ],
+      "handle_reset": [
+        0.067,
+        -0.405,
+        0.819
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0415,
+      "q6_preflip": 3.377,
+      "slack6_preflip": 0.375,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 1.28,
+        "q6": 2.36,
+        "slack6": 1.393
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 1.28,
+      "flip_dir": -1,
+      "slack6": 1.393,
+      "q6": 2.36,
+      "align_ok": true,
+      "align_ang_deg": 1.28,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0101,
+      "tail_staged": [
+        0.0005,
+        -0.0228,
+        0.9578
+      ],
+      "q6_after_stage": 1.695,
+      "slack6_after_stage": 1.713,
+      "g1": 0.0422,
+      "grasp1_att": 0,
+      "h_rel": 0.3502,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60004,
+      "success": false,
+      "success_hold": false,
+      "stage": "done",
+      "axis_reset": [
+        0.044,
+        -0.999,
+        0.0
+      ],
+      "handle_reset": [
+        -0.074,
+        -0.476,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.035,
+      "q6_preflip": 3.512,
+      "slack6_preflip": 0.24,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 1.72,
+        "q6": 3.672,
+        "slack6": 0.081
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 1.72,
+      "flip_dir": -1,
+      "slack6": 0.081,
+      "q6": 3.672,
+      "align_ok": true,
+      "align_ang_deg": 1.72,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0114,
+      "tail_staged": [
+        0.0003,
+        -0.0234,
+        0.959
+      ],
+      "q6_after_stage": 3.685,
+      "slack6_after_stage": 0.067,
+      "g1": 0.0278,
+      "grasp1_att": 0,
+      "h_rel": 0.3522,
+      "arm1_handle": false,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60005,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        0.619,
+        0.785,
+        0.0
+      ],
+      "handle_reset": [
+        0.066,
+        -0.433,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0536,
+      "q6_preflip": 3.455,
+      "slack6_preflip": 0.298,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 3.09,
+        "q6": 3.178,
+        "slack6": 0.574
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 3.09,
+      "flip_dir": -1,
+      "slack6": 0.574,
+      "q6": 3.178,
+      "align_ok": true,
+      "align_ang_deg": 3.09,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0112,
+      "tail_staged": [
+        -0.0007,
+        -0.0205,
+        0.9593
+      ],
+      "q6_after_stage": 2.181,
+      "slack6_after_stage": 1.572,
+      "g1": 0.038,
+      "grasp1_att": 0,
+      "h_rel": 0.3252,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60006,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.526,
+        -0.85,
+        0.0
+      ],
+      "handle_reset": [
+        0.089,
+        -0.41,
+        0.817
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0489,
+      "q6_preflip": 3.299,
+      "slack6_preflip": 0.453,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 3.09,
+        "q6": 2.884,
+        "slack6": 0.868
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 3.09,
+      "flip_dir": -1,
+      "slack6": 0.868,
+      "q6": 2.884,
+      "align_ok": true,
+      "align_ang_deg": 3.09,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0102,
+      "tail_staged": [
+        0.0023,
+        -0.0212,
+        0.958
+      ],
+      "q6_after_stage": 2.122,
+      "slack6_after_stage": 1.631,
+      "g1": 0.0475,
+      "grasp1_att": 0,
+      "h_rel": 0.3212,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60007,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.412,
+        0.911,
+        0.0
+      ],
+      "handle_reset": [
+        -0.072,
+        -0.457,
+        0.816
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.04,
+      "q6_preflip": 3.467,
+      "slack6_preflip": 0.285,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 1.13,
+        "q6": 3.176,
+        "slack6": 0.577
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 1.13,
+      "flip_dir": -1,
+      "slack6": 0.577,
+      "q6": 3.176,
+      "align_ok": true,
+      "align_ang_deg": 1.13,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0084,
+      "tail_staged": [
+        0.0005,
+        -0.0163,
+        0.9557
+      ],
+      "q6_after_stage": 1.836,
+      "slack6_after_stage": 1.854,
+      "g1": 0.0323,
+      "grasp1_att": 0,
+      "h_rel": 0.2915,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60008,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        0.228,
+        -0.974,
+        0.0
+      ],
+      "handle_reset": [
+        0.051,
+        -0.404,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0385,
+      "q6_preflip": 3.422,
+      "slack6_preflip": 0.331,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 1.29,
+        "q6": 2.365,
+        "slack6": 1.387
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 1.29,
+      "flip_dir": -1,
+      "slack6": 1.387,
+      "q6": 2.365,
+      "align_ok": true,
+      "align_ang_deg": 1.29,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0087,
+      "tail_staged": [
+        0.0008,
+        -0.0229,
+        0.9563
+      ],
+      "q6_after_stage": 1.751,
+      "slack6_after_stage": 1.768,
+      "g1": 0.0423,
+      "grasp1_att": 0,
+      "h_rel": 0.3287,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60009,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        0.755,
+        0.656,
+        0.0
+      ],
+      "handle_reset": [
+        -0.002,
+        -0.479,
+        0.817
+      ],
+      "steps": 0,
+      "grasp0_att": 1,
+      "g0": 0.0639,
+      "q6_preflip": 3.629,
+      "slack6_preflip": 0.124,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 2.17,
+        "q6": 3.058,
+        "slack6": 0.694
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 2.17,
+      "flip_dir": -1,
+      "slack6": 0.694,
+      "q6": 3.058,
+      "align_ok": true,
+      "align_ang_deg": 2.17,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0115,
+      "tail_staged": [
+        -0.0007,
+        -0.0194,
+        0.9596
+      ],
+      "q6_after_stage": 2.177,
+      "slack6_after_stage": 1.576,
+      "g1": 0.0342,
+      "grasp1_att": 0,
+      "h_rel": 0.3659,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60010,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        -0.803,
+        0.597,
+        0.0
+      ],
+      "handle_reset": [
+        -0.013,
+        -0.434,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 1,
+      "g0": 0.0526,
+      "q6_preflip": 3.628,
+      "slack6_preflip": 0.124,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 2.72,
+        "q6": 3.715,
+        "slack6": 0.037
+      },
+      "attempt1": {
+        "yaw_dir": 1,
+        "ang_deg": 2.72,
+        "q6": 3.715,
+        "slack6": 0.037
+      },
+      "flip_ok": false,
+      "flip_ang_deg": 2.72,
+      "flip_dir": -1,
+      "slack6": 0.037,
+      "align_ok": false,
+      "align_ang_deg": 2.72,
+      "carry_ok": false,
+      "stage_ok": false,
+      "stage_err": 0.3708,
+      "tail_staged": [
+        -0.049,
+        -0.3638,
+        0.8182
+      ],
+      "q6_after_stage": 2.53,
+      "slack6_after_stage": 1.223,
+      "g1": 0.0012,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60011,
+      "success": false,
+      "stage": "grasp0",
+      "axis_reset": [
+        0.962,
+        0.272,
+        0.0
+      ],
+      "handle_reset": [
+        -0.057,
+        -0.465,
+        0.815
+      ],
+      "steps": 0,
+      "g0": 0.07120602405107565
+    },
+    {
+      "seed": 60012,
+      "success": false,
+      "success_hold": false,
+      "stage": "done",
+      "axis_reset": [
+        0.689,
+        -0.725,
+        0.0
+      ],
+      "handle_reset": [
+        -0.036,
+        -0.483,
+        0.819
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0607,
+      "q6_preflip": 3.612,
+      "slack6_preflip": 0.141,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 1.78,
+        "q6": 3.742,
+        "slack6": 0.01
+      },
+      "attempt1": {
+        "yaw_dir": 1,
+        "ang_deg": 1.78,
+        "q6": 3.742,
+        "slack6": 0.01
+      },
+      "flip_ok": false,
+      "flip_ang_deg": 1.78,
+      "flip_dir": -1,
+      "slack6": 0.01,
+      "align_ok": false,
+      "align_ang_deg": 1.78,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0104,
+      "tail_staged": [
+        -0.0014,
+        -0.0234,
+        0.9578
+      ],
+      "q6_after_stage": 3.566,
+      "slack6_after_stage": 0.187,
+      "g1": 0.042,
+      "grasp1_att": 0,
+      "h_rel": NaN,
+      "arm1_handle": false,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60013,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        -0.757,
+        -0.654,
+        0.0
+      ],
+      "handle_reset": [
+        0.097,
+        -0.473,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 1,
+      "g0": 0.066,
+      "q6_preflip": 3.66,
+      "slack6_preflip": 0.092,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 2.46,
+        "q6": 1.693,
+        "slack6": 1.71
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 2.46,
+      "flip_dir": -1,
+      "slack6": 1.71,
+      "q6": 1.693,
+      "align_ok": true,
+      "align_ang_deg": 2.46,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0117,
+      "tail_staged": [
+        0.0002,
+        -0.0243,
+        0.959
+      ],
+      "q6_after_stage": 1.761,
+      "slack6_after_stage": 1.779,
+      "g1": 0.0011,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60014,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        0.77,
+        -0.638,
+        0.0
+      ],
+      "handle_reset": [
+        -0.019,
+        -0.464,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 1,
+      "g0": 0.064,
+      "q6_preflip": 3.626,
+      "slack6_preflip": 0.126,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 16.09,
+        "q6": 3.753,
+        "slack6": -0.0
+      },
+      "attempt1": {
+        "yaw_dir": 1,
+        "ang_deg": 16.09,
+        "q6": 3.753,
+        "slack6": -0.0
+      },
+      "flip_ok": false,
+      "flip_ang_deg": 16.09,
+      "flip_dir": 1,
+      "slack6": -0.0,
+      "align_ok": false,
+      "align_ang_deg": 16.09,
+      "carry_ok": false,
+      "stage_ok": false,
+      "stage_err": 0.4902,
+      "tail_staged": [
+        -0.0471,
+        -0.4902,
+        0.8174
+      ],
+      "q6_after_stage": 2.945,
+      "slack6_after_stage": 0.807,
+      "g1": 0.001,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60015,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.327,
+        0.945,
+        0.0
+      ],
+      "handle_reset": [
+        -0.078,
+        -0.482,
+        0.816
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.036,
+      "q6_preflip": 3.597,
+      "slack6_preflip": 0.155,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 3.06,
+        "q6": 3.043,
+        "slack6": 0.71
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 3.06,
+      "flip_dir": -1,
+      "slack6": 0.71,
+      "q6": 3.043,
+      "align_ok": true,
+      "align_ang_deg": 3.06,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0099,
+      "tail_staged": [
+        0.0001,
+        -0.019,
+        0.958
+      ],
+      "q6_after_stage": 2.051,
+      "slack6_after_stage": 1.702,
+      "g1": 0.0313,
+      "grasp1_att": 0,
+      "h_rel": 0.315,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60016,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        0.461,
+        0.887,
+        0.0
+      ],
+      "handle_reset": [
+        -0.08,
+        -0.414,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0449,
+      "q6_preflip": 3.392,
+      "slack6_preflip": 0.361,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 2.55,
+        "q6": 3.067,
+        "slack6": 0.685
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 2.55,
+      "flip_dir": -1,
+      "slack6": 0.685,
+      "q6": 3.067,
+      "align_ok": true,
+      "align_ang_deg": 2.55,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0099,
+      "tail_staged": [
+        -0.0012,
+        -0.0161,
+        0.9572
+      ],
+      "q6_after_stage": 2.133,
+      "slack6_after_stage": 1.62,
+      "g1": 0.0357,
+      "grasp1_att": 0,
+      "h_rel": 0.3132,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60017,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.676,
+        -0.737,
+        0.0
+      ],
+      "handle_reset": [
+        0.068,
+        -0.479,
+        0.817
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0578,
+      "q6_preflip": 3.413,
+      "slack6_preflip": 0.339,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 0.42,
+        "q6": 3.151,
+        "slack6": 0.602
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 0.42,
+      "flip_dir": -1,
+      "slack6": 0.602,
+      "q6": 3.151,
+      "align_ok": true,
+      "align_ang_deg": 0.42,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0111,
+      "tail_staged": [
+        0.0005,
+        -0.0222,
+        0.9589
+      ],
+      "q6_after_stage": 1.87,
+      "slack6_after_stage": 1.882,
+      "g1": 0.0464,
+      "grasp1_att": 0,
+      "h_rel": 0.3548,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60018,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        0.437,
+        -0.899,
+        0.0
+      ],
+      "handle_reset": [
+        0.067,
+        -0.401,
+        0.816
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0436,
+      "q6_preflip": 3.414,
+      "slack6_preflip": 0.339,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 1.96,
+        "q6": 2.344,
+        "slack6": 1.409
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 1.96,
+      "flip_dir": -1,
+      "slack6": 1.409,
+      "q6": 2.344,
+      "align_ok": true,
+      "align_ang_deg": 1.96,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0087,
+      "tail_staged": [
+        -0.0007,
+        -0.0228,
+        0.9563
+      ],
+      "q6_after_stage": 1.686,
+      "slack6_after_stage": 1.703,
+      "g1": 0.0362,
+      "grasp1_att": 0,
+      "h_rel": 0.3494,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60019,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.038,
+        -0.999,
+        0.0
+      ],
+      "handle_reset": [
+        -0.01,
+        -0.454,
+        0.819
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0384,
+      "q6_preflip": 3.576,
+      "slack6_preflip": 0.177,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 0.77,
+        "q6": 3.704,
+        "slack6": 0.049
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 0.77,
+      "flip_dir": -1,
+      "slack6": 0.049,
+      "q6": 3.704,
+      "align_ok": true,
+      "align_ang_deg": 0.77,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0109,
+      "tail_staged": [
+        0.0006,
+        -0.0225,
+        0.9587
+      ],
+      "q6_after_stage": 3.629,
+      "slack6_after_stage": 0.123,
+      "g1": 0.041,
+      "grasp1_att": 0,
+      "h_rel": 0.3589,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60020,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.694,
+        0.72,
+        0.0
+      ],
+      "handle_reset": [
+        -0.034,
+        -0.458,
+        0.815
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0575,
+      "q6_preflip": 3.62,
+      "slack6_preflip": 0.132,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 0.91,
+        "q6": 3.286,
+        "slack6": 0.466
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 0.91,
+      "flip_dir": -1,
+      "slack6": 0.466,
+      "q6": 3.286,
+      "align_ok": true,
+      "align_ang_deg": 0.91,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.019,
+      "tail_staged": [
+        0.0001,
+        -0.0219,
+        0.967
+      ],
+      "q6_after_stage": 2.013,
+      "slack6_after_stage": 1.739,
+      "g1": 0.0324,
+      "grasp1_att": 0,
+      "h_rel": 0.3365,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60021,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.22,
+        -0.975,
+        0.0
+      ],
+      "handle_reset": [
+        -0.011,
+        -0.494,
+        0.819
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0406,
+      "q6_preflip": 3.65,
+      "slack6_preflip": 0.103,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 0.25,
+        "q6": 2.725,
+        "slack6": 1.028
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 0.25,
+      "flip_dir": -1,
+      "slack6": 1.028,
+      "q6": 2.725,
+      "align_ok": true,
+      "align_ang_deg": 0.25,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0116,
+      "tail_staged": [
+        0.0005,
+        -0.0231,
+        0.9593
+      ],
+      "q6_after_stage": 1.644,
+      "slack6_after_stage": 1.661,
+      "g1": 0.0406,
+      "grasp1_att": 0,
+      "h_rel": 0.3387,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60022,
+      "success": false,
+      "stage": "grasp0",
+      "axis_reset": [
+        -0.961,
+        0.278,
+        0.0
+      ],
+      "handle_reset": [
+        0.065,
+        -0.488,
+        0.82
+      ],
+      "steps": 0,
+      "g0": 0.06929581041886416
+    },
+    {
+      "seed": 60023,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        0.971,
+        0.238,
+        0.0
+      ],
+      "handle_reset": [
+        0.051,
+        -0.457,
+        0.816
+      ],
+      "steps": 0,
+      "grasp0_att": 6,
+      "g0": 0.0435,
+      "q6_preflip": 3.665,
+      "slack6_preflip": 0.087,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 1.62,
+        "q6": 3.35,
+        "slack6": 0.402
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 1.62,
+      "flip_dir": -1,
+      "slack6": 0.402,
+      "q6": 3.35,
+      "align_ok": true,
+      "align_ang_deg": 1.62,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.009,
+      "tail_staged": [
+        -0.0005,
+        -0.0203,
+        0.9571
+      ],
+      "q6_after_stage": 2.363,
+      "slack6_after_stage": 1.389,
+      "g1": 0.0327,
+      "grasp1_att": 0,
+      "h_rel": 0.304,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60024,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.493,
+        -0.87,
+        0.0
+      ],
+      "handle_reset": [
+        -0.003,
+        -0.493,
+        0.819
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0499,
+      "q6_preflip": 3.609,
+      "slack6_preflip": 0.144,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 2.71,
+        "q6": 2.792,
+        "slack6": 0.961
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 2.71,
+      "flip_dir": -1,
+      "slack6": 0.961,
+      "q6": 2.792,
+      "align_ok": true,
+      "align_ang_deg": 2.71,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0102,
+      "tail_staged": [
+        0.0012,
+        -0.0232,
+        0.9577
+      ],
+      "q6_after_stage": 1.755,
+      "slack6_after_stage": 1.772,
+      "g1": 0.0449,
+      "grasp1_att": 0,
+      "h_rel": 0.3379,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60025,
+      "success": false,
+      "stage": "grasp0",
+      "axis_reset": [
+        -0.962,
+        0.273,
+        0.0
+      ],
+      "handle_reset": [
+        0.067,
+        -0.466,
+        0.819
+      ],
+      "steps": 0,
+      "g0": 0.05551362717026209
+    },
+    {
+      "seed": 60026,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.593,
+        -0.805,
+        0.0
+      ],
+      "handle_reset": [
+        -0.054,
+        -0.497,
+        0.815
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.046,
+      "q6_preflip": 3.628,
+      "slack6_preflip": 0.124,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 1.47,
+        "q6": 3.605,
+        "slack6": 0.147
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 1.47,
+      "flip_dir": -1,
+      "slack6": 0.147,
+      "q6": 3.605,
+      "align_ok": true,
+      "align_ang_deg": 1.47,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0112,
+      "tail_staged": [
+        0.0003,
+        -0.0225,
+        0.959
+      ],
+      "q6_after_stage": 3.654,
+      "slack6_after_stage": 0.098,
+      "g1": 0.0354,
+      "grasp1_att": 0,
+      "h_rel": 0.3401,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60027,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        0.424,
+        0.906,
+        0.0
+      ],
+      "handle_reset": [
+        0.0,
+        -0.488,
+        0.817
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0403,
+      "q6_preflip": 3.662,
+      "slack6_preflip": 0.09,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 0.81,
+        "q6": 2.976,
+        "slack6": 0.777
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 0.81,
+      "flip_dir": -1,
+      "slack6": 0.777,
+      "q6": 2.976,
+      "align_ok": true,
+      "align_ang_deg": 0.81,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0078,
+      "tail_staged": [
+        -0.0006,
+        -0.0193,
+        0.9558
+      ],
+      "q6_after_stage": 2.114,
+      "slack6_after_stage": 1.639,
+      "g1": 0.0334,
+      "grasp1_att": 0,
+      "h_rel": 0.3033,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60028,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        0.577,
+        -0.817,
+        0.0
+      ],
+      "handle_reset": [
+        -0.086,
+        -0.433,
+        0.817
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0476,
+      "q6_preflip": 3.382,
+      "slack6_preflip": 0.371,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 0.93,
+        "q6": 3.75,
+        "slack6": 0.003
+      },
+      "attempt1": {
+        "yaw_dir": 1,
+        "ang_deg": 0.93,
+        "q6": 3.75,
+        "slack6": 0.003
+      },
+      "flip_ok": false,
+      "flip_ang_deg": 0.93,
+      "flip_dir": -1,
+      "slack6": 0.003,
+      "align_ok": false,
+      "align_ang_deg": 0.93,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0115,
+      "tail_staged": [
+        0.0007,
+        -0.0235,
+        0.9591
+      ],
+      "q6_after_stage": 3.661,
+      "slack6_after_stage": 0.091,
+      "g1": 0.0351,
+      "grasp1_att": 0,
+      "h_rel": 0.3659,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60029,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.187,
+        0.982,
+        0.0
+      ],
+      "handle_reset": [
+        -0.088,
+        -0.416,
+        0.819
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0399,
+      "q6_preflip": 3.375,
+      "slack6_preflip": 0.377,
+      "attempt0": {
+        "yaw_dir": -1,
+        "ang_deg": 2.07,
+        "q6": 3.119,
+        "slack6": 0.633
+      },
+      "flip_ok": true,
+      "flip_ang_deg": 2.07,
+      "flip_dir": -1,
+      "slack6": 0.633,
+      "q6": 3.119,
+      "align_ok": true,
+      "align_ang_deg": 2.07,
+      "carry_ok": true,
+      "stage_ok": true,
+      "stage_err": 0.0084,
+      "tail_staged": [
+        -0.0002,
+        -0.0169,
+        0.9559
+      ],
+      "q6_after_stage": 2.027,
+      "slack6_after_stage": 1.725,
+      "g1": 0.0375,
+      "grasp1_att": 0,
+      "h_rel": 0.3102,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    }
+  ]
+}

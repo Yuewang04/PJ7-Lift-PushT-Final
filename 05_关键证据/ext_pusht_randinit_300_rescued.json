@@ -1,0 +1,2110 @@
+{
+  "task": "PushT_RandInit_300_LiftPegClosedLoop",
+  "checkpoint": "act_pusht_v448_temp2_48k_h2.pt",
+  "strategy": "lift_peg",
+  "n_episodes": 300,
+  "n_success": 266,
+  "success_rate": 0.8867,
+  "rows": [
+    {
+      "seed": 71000,
+      "success": true,
+      "max_cov": 0.8505,
+      "hold": 10,
+      "steps": 88
+    },
+    {
+      "seed": 71001,
+      "success": true,
+      "max_cov": 0.8502,
+      "hold": 10,
+      "steps": 132
+    },
+    {
+      "seed": 71002,
+      "success": true,
+      "max_cov": 0.9524,
+      "hold": 10,
+      "steps": 68
+    },
+    {
+      "seed": 71003,
+      "success": true,
+      "max_cov": 0.8502,
+      "hold": 10,
+      "steps": 102
+    },
+    {
+      "seed": 71004,
+      "success": true,
+      "max_cov": 0.924,
+      "hold": 10,
+      "steps": 39
+    },
+    {
+      "seed": 71005,
+      "success": false,
+      "max_cov": 0.8564,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71006,
+      "success": true,
+      "max_cov": 0.9181,
+      "hold": 10,
+      "steps": 48
+    },
+    {
+      "seed": 71007,
+      "success": true,
+      "max_cov": 0.9503,
+      "hold": 10,
+      "steps": 58
+    },
+    {
+      "seed": 71008,
+      "success": true,
+      "max_cov": 0.9102,
+      "hold": 10,
+      "steps": 55
+    },
+    {
+      "seed": 71009,
+      "success": true,
+      "max_cov": 0.9641,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71010,
+      "success": true,
+      "max_cov": 0.8802,
+      "hold": 10,
+      "steps": 80
+    },
+    {
+      "seed": 71011,
+      "success": false,
+      "max_cov": 0.9112,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71012,
+      "success": true,
+      "max_cov": 0.9095,
+      "hold": 10,
+      "steps": 57
+    },
+    {
+      "seed": 71013,
+      "success": true,
+      "max_cov": 0.9635,
+      "hold": 10,
+      "steps": 44
+    },
+    {
+      "seed": 71014,
+      "success": false,
+      "max_cov": 0.8918,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71015,
+      "success": true,
+      "max_cov": 0.9531,
+      "hold": 10,
+      "steps": 48
+    },
+    {
+      "seed": 71016,
+      "success": true,
+      "max_cov": 0.9139,
+      "hold": 10,
+      "steps": 60
+    },
+    {
+      "seed": 71017,
+      "success": true,
+      "max_cov": 0.9606,
+      "hold": 10,
+      "steps": 50
+    },
+    {
+      "seed": 71018,
+      "success": false,
+      "max_cov": 0.8202,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71019,
+      "success": true,
+      "max_cov": 0.954,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71020,
+      "success": true,
+      "max_cov": 0.8783,
+      "hold": 10,
+      "steps": 80
+    },
+    {
+      "seed": 71021,
+      "success": true,
+      "max_cov": 0.9736,
+      "hold": 10,
+      "steps": 66
+    },
+    {
+      "seed": 71022,
+      "success": true,
+      "max_cov": 0.9452,
+      "hold": 10,
+      "steps": 41
+    },
+    {
+      "seed": 71023,
+      "success": true,
+      "max_cov": 0.8811,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71024,
+      "success": true,
+      "max_cov": 0.8913,
+      "hold": 10,
+      "steps": 66
+    },
+    {
+      "seed": 71025,
+      "success": true,
+      "max_cov": 0.9236,
+      "hold": 10,
+      "steps": 76
+    },
+    {
+      "seed": 71026,
+      "success": true,
+      "max_cov": 0.8928,
+      "hold": 10,
+      "steps": 74
+    },
+    {
+      "seed": 71027,
+      "success": true,
+      "max_cov": 0.9595,
+      "hold": 10,
+      "steps": 53
+    },
+    {
+      "seed": 71028,
+      "success": true,
+      "max_cov": 0.9008,
+      "hold": 10,
+      "steps": 59
+    },
+    {
+      "seed": 71029,
+      "success": true,
+      "max_cov": 0.8851,
+      "hold": 10,
+      "steps": 62
+    },
+    {
+      "seed": 71030,
+      "success": true,
+      "max_cov": 0.9674,
+      "hold": 10,
+      "steps": 67
+    },
+    {
+      "seed": 71031,
+      "success": true,
+      "max_cov": 0.8726,
+      "hold": 10,
+      "steps": 65
+    },
+    {
+      "seed": 71032,
+      "success": true,
+      "max_cov": 0.9628,
+      "hold": 10,
+      "steps": 61
+    },
+    {
+      "seed": 71033,
+      "success": true,
+      "max_cov": 0.9085,
+      "hold": 10,
+      "steps": 72
+    },
+    {
+      "seed": 71034,
+      "success": true,
+      "max_cov": 0.9493,
+      "hold": 10,
+      "steps": 55
+    },
+    {
+      "seed": 71035,
+      "success": true,
+      "max_cov": 0.9578,
+      "hold": 10,
+      "steps": 61
+    },
+    {
+      "seed": 71036,
+      "success": true,
+      "max_cov": 0.9504,
+      "hold": 10,
+      "steps": 63
+    },
+    {
+      "seed": 71037,
+      "success": true,
+      "max_cov": 0.8915,
+      "hold": 10,
+      "steps": 64
+    },
+    {
+      "seed": 71038,
+      "success": true,
+      "max_cov": 0.9848,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71039,
+      "success": true,
+      "max_cov": 0.927,
+      "hold": 10,
+      "steps": 42
+    },
+    {
+      "seed": 71040,
+      "success": true,
+      "max_cov": 0.8605,
+      "hold": 10,
+      "steps": 66
+    },
+    {
+      "seed": 71041,
+      "success": true,
+      "max_cov": 0.8865,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71042,
+      "success": false,
+      "max_cov": 0.8251,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71043,
+      "success": true,
+      "max_cov": 0.9231,
+      "hold": 10,
+      "steps": 48
+    },
+    {
+      "seed": 71044,
+      "success": true,
+      "max_cov": 0.9026,
+      "hold": 10,
+      "steps": 72
+    },
+    {
+      "seed": 71045,
+      "success": true,
+      "max_cov": 0.9197,
+      "hold": 10,
+      "steps": 53
+    },
+    {
+      "seed": 71046,
+      "success": false,
+      "max_cov": 0.8122,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71047,
+      "success": true,
+      "max_cov": 0.9392,
+      "hold": 10,
+      "steps": 58
+    },
+    {
+      "seed": 71048,
+      "success": true,
+      "max_cov": 0.9145,
+      "hold": 10,
+      "steps": 82
+    },
+    {
+      "seed": 71049,
+      "success": true,
+      "max_cov": 0.9419,
+      "hold": 10,
+      "steps": 59
+    },
+    {
+      "seed": 71050,
+      "success": true,
+      "max_cov": 0.8502,
+      "hold": 10,
+      "steps": 124
+    },
+    {
+      "seed": 71051,
+      "success": true,
+      "max_cov": 0.9311,
+      "hold": 10,
+      "steps": 69
+    },
+    {
+      "seed": 71052,
+      "success": true,
+      "max_cov": 0.8871,
+      "hold": 10,
+      "steps": 59
+    },
+    {
+      "seed": 71053,
+      "success": true,
+      "max_cov": 0.8957,
+      "hold": 10,
+      "steps": 75
+    },
+    {
+      "seed": 71054,
+      "success": true,
+      "max_cov": 0.9172,
+      "hold": 10,
+      "steps": 51
+    },
+    {
+      "seed": 71055,
+      "success": true,
+      "max_cov": 0.912,
+      "hold": 10,
+      "steps": 74
+    },
+    {
+      "seed": 71056,
+      "success": true,
+      "max_cov": 0.8819,
+      "hold": 10,
+      "steps": 82
+    },
+    {
+      "seed": 71057,
+      "success": false,
+      "max_cov": 0.8031,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71058,
+      "success": true,
+      "max_cov": 0.9161,
+      "hold": 10,
+      "steps": 70
+    },
+    {
+      "seed": 71059,
+      "success": true,
+      "max_cov": 0.8505,
+      "hold": 10,
+      "steps": 100
+    },
+    {
+      "seed": 71060,
+      "success": true,
+      "max_cov": 0.9156,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71061,
+      "success": true,
+      "max_cov": 0.8785,
+      "hold": 10,
+      "steps": 83
+    },
+    {
+      "seed": 71062,
+      "success": true,
+      "max_cov": 0.9442,
+      "hold": 10,
+      "steps": 66
+    },
+    {
+      "seed": 71063,
+      "success": true,
+      "max_cov": 0.94,
+      "hold": 10,
+      "steps": 58
+    },
+    {
+      "seed": 71064,
+      "success": true,
+      "max_cov": 0.9077,
+      "hold": 10,
+      "steps": 67
+    },
+    {
+      "seed": 71065,
+      "success": false,
+      "max_cov": 0.8196,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71066,
+      "success": true,
+      "max_cov": 0.8744,
+      "hold": 10,
+      "steps": 70
+    },
+    {
+      "seed": 71067,
+      "success": true,
+      "max_cov": 0.9418,
+      "hold": 10,
+      "steps": 85
+    },
+    {
+      "seed": 71068,
+      "success": true,
+      "max_cov": 0.917,
+      "hold": 10,
+      "steps": 63
+    },
+    {
+      "seed": 71069,
+      "success": true,
+      "max_cov": 0.8502,
+      "hold": 10,
+      "steps": 175
+    },
+    {
+      "seed": 71070,
+      "success": true,
+      "max_cov": 0.9258,
+      "hold": 10,
+      "steps": 53
+    },
+    {
+      "seed": 71071,
+      "success": true,
+      "max_cov": 0.9894,
+      "hold": 10,
+      "steps": 53
+    },
+    {
+      "seed": 71072,
+      "success": true,
+      "max_cov": 0.9452,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71073,
+      "success": true,
+      "max_cov": 0.9157,
+      "hold": 10,
+      "steps": 63
+    },
+    {
+      "seed": 71074,
+      "success": false,
+      "max_cov": 0.8344,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71075,
+      "success": false,
+      "max_cov": 0.8593,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71076,
+      "success": true,
+      "max_cov": 0.9134,
+      "hold": 10,
+      "steps": 46
+    },
+    {
+      "seed": 71077,
+      "success": true,
+      "max_cov": 0.9098,
+      "hold": 10,
+      "steps": 70
+    },
+    {
+      "seed": 71078,
+      "success": true,
+      "max_cov": 0.9232,
+      "hold": 10,
+      "steps": 66
+    },
+    {
+      "seed": 71079,
+      "success": true,
+      "max_cov": 0.9402,
+      "hold": 10,
+      "steps": 52
+    },
+    {
+      "seed": 71080,
+      "success": true,
+      "max_cov": 0.9304,
+      "hold": 10,
+      "steps": 81
+    },
+    {
+      "seed": 71081,
+      "success": true,
+      "max_cov": 0.8506,
+      "hold": 10,
+      "steps": 73
+    },
+    {
+      "seed": 71082,
+      "success": true,
+      "max_cov": 0.91,
+      "hold": 10,
+      "steps": 63
+    },
+    {
+      "seed": 71083,
+      "success": true,
+      "max_cov": 0.9427,
+      "hold": 10,
+      "steps": 58
+    },
+    {
+      "seed": 71084,
+      "success": true,
+      "max_cov": 0.8552,
+      "hold": 10,
+      "steps": 77
+    },
+    {
+      "seed": 71085,
+      "success": true,
+      "max_cov": 0.8827,
+      "hold": 10,
+      "steps": 75
+    },
+    {
+      "seed": 71086,
+      "success": true,
+      "max_cov": 0.8645,
+      "hold": 10,
+      "steps": 69
+    },
+    {
+      "seed": 71087,
+      "success": true,
+      "max_cov": 0.9105,
+      "hold": 10,
+      "steps": 77
+    },
+    {
+      "seed": 71088,
+      "success": true,
+      "max_cov": 0.9301,
+      "hold": 10,
+      "steps": 62
+    },
+    {
+      "seed": 71089,
+      "success": true,
+      "max_cov": 0.8524,
+      "hold": 10,
+      "steps": 72
+    },
+    {
+      "seed": 71090,
+      "success": true,
+      "max_cov": 0.8554,
+      "hold": 10,
+      "steps": 73
+    },
+    {
+      "seed": 71091,
+      "success": false,
+      "max_cov": 0.8894,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71092,
+      "success": true,
+      "max_cov": 0.955,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71093,
+      "success": true,
+      "max_cov": 0.8537,
+      "hold": 10,
+      "steps": 69
+    },
+    {
+      "seed": 71094,
+      "success": true,
+      "max_cov": 0.8845,
+      "hold": 10,
+      "steps": 74
+    },
+    {
+      "seed": 71095,
+      "success": true,
+      "max_cov": 0.9133,
+      "hold": 10,
+      "steps": 56
+    },
+    {
+      "seed": 71096,
+      "success": true,
+      "max_cov": 0.8932,
+      "hold": 10,
+      "steps": 69
+    },
+    {
+      "seed": 71097,
+      "success": true,
+      "max_cov": 0.8576,
+      "hold": 10,
+      "steps": 76
+    },
+    {
+      "seed": 71098,
+      "success": true,
+      "max_cov": 0.8503,
+      "hold": 10,
+      "steps": 134
+    },
+    {
+      "seed": 71099,
+      "success": true,
+      "max_cov": 0.9266,
+      "hold": 10,
+      "steps": 67
+    },
+    {
+      "seed": 71100,
+      "success": true,
+      "max_cov": 0.8624,
+      "hold": 10,
+      "steps": 66
+    },
+    {
+      "seed": 71101,
+      "success": true,
+      "max_cov": 0.9018,
+      "hold": 10,
+      "steps": 78
+    },
+    {
+      "seed": 71102,
+      "success": true,
+      "max_cov": 0.8502,
+      "hold": 10,
+      "steps": 97
+    },
+    {
+      "seed": 71103,
+      "success": false,
+      "max_cov": 0.8489,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71104,
+      "success": true,
+      "max_cov": 0.9283,
+      "hold": 10,
+      "steps": 48
+    },
+    {
+      "seed": 71105,
+      "success": true,
+      "max_cov": 0.8669,
+      "hold": 10,
+      "steps": 85
+    },
+    {
+      "seed": 71106,
+      "success": true,
+      "max_cov": 0.9067,
+      "hold": 10,
+      "steps": 81
+    },
+    {
+      "seed": 71107,
+      "success": true,
+      "max_cov": 0.8716,
+      "hold": 10,
+      "steps": 59
+    },
+    {
+      "seed": 71108,
+      "success": true,
+      "max_cov": 0.8853,
+      "hold": 10,
+      "steps": 53
+    },
+    {
+      "seed": 71109,
+      "success": true,
+      "max_cov": 0.8953,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71110,
+      "success": true,
+      "max_cov": 0.9049,
+      "hold": 10,
+      "steps": 69
+    },
+    {
+      "seed": 71111,
+      "success": true,
+      "max_cov": 0.903,
+      "hold": 10,
+      "steps": 76
+    },
+    {
+      "seed": 71112,
+      "success": true,
+      "max_cov": 0.9941,
+      "hold": 10,
+      "steps": 41
+    },
+    {
+      "seed": 71113,
+      "success": true,
+      "max_cov": 0.8771,
+      "hold": 10,
+      "steps": 64
+    },
+    {
+      "seed": 71114,
+      "success": true,
+      "max_cov": 0.9451,
+      "hold": 10,
+      "steps": 69
+    },
+    {
+      "seed": 71115,
+      "success": true,
+      "max_cov": 0.9806,
+      "hold": 10,
+      "steps": 47
+    },
+    {
+      "seed": 71116,
+      "success": true,
+      "max_cov": 0.8665,
+      "hold": 10,
+      "steps": 72
+    },
+    {
+      "seed": 71117,
+      "success": false,
+      "max_cov": 0.8802,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71118,
+      "success": true,
+      "max_cov": 0.973,
+      "hold": 10,
+      "steps": 61
+    },
+    {
+      "seed": 71119,
+      "success": true,
+      "max_cov": 0.8514,
+      "hold": 10,
+      "steps": 94
+    },
+    {
+      "seed": 71120,
+      "success": true,
+      "max_cov": 0.8619,
+      "hold": 10,
+      "steps": 82
+    },
+    {
+      "seed": 71121,
+      "success": false,
+      "max_cov": 0.8434,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71122,
+      "success": true,
+      "max_cov": 0.8747,
+      "hold": 10,
+      "steps": 62
+    },
+    {
+      "seed": 71123,
+      "success": true,
+      "max_cov": 0.94,
+      "hold": 10,
+      "steps": 62
+    },
+    {
+      "seed": 71124,
+      "success": true,
+      "max_cov": 0.8759,
+      "hold": 10,
+      "steps": 52
+    },
+    {
+      "seed": 71125,
+      "success": true,
+      "max_cov": 0.9514,
+      "hold": 10,
+      "steps": 70
+    },
+    {
+      "seed": 71126,
+      "success": true,
+      "max_cov": 0.9569,
+      "hold": 10,
+      "steps": 61
+    },
+    {
+      "seed": 71127,
+      "success": true,
+      "max_cov": 0.9325,
+      "hold": 10,
+      "steps": 65
+    },
+    {
+      "seed": 71128,
+      "success": true,
+      "max_cov": 0.9503,
+      "hold": 10,
+      "steps": 60
+    },
+    {
+      "seed": 71129,
+      "success": true,
+      "max_cov": 0.8504,
+      "hold": 10,
+      "steps": 94
+    },
+    {
+      "seed": 71130,
+      "success": false,
+      "max_cov": 0.8739,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71131,
+      "success": true,
+      "max_cov": 0.8927,
+      "hold": 10,
+      "steps": 84
+    },
+    {
+      "seed": 71132,
+      "success": true,
+      "max_cov": 0.8972,
+      "hold": 10,
+      "steps": 58
+    },
+    {
+      "seed": 71133,
+      "success": false,
+      "max_cov": 0.8325,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71134,
+      "success": true,
+      "max_cov": 0.8505,
+      "hold": 10,
+      "steps": 107
+    },
+    {
+      "seed": 71135,
+      "success": true,
+      "max_cov": 0.8812,
+      "hold": 10,
+      "steps": 74
+    },
+    {
+      "seed": 71136,
+      "success": true,
+      "max_cov": 0.9159,
+      "hold": 10,
+      "steps": 67
+    },
+    {
+      "seed": 71137,
+      "success": true,
+      "max_cov": 0.8864,
+      "hold": 10,
+      "steps": 51
+    },
+    {
+      "seed": 71138,
+      "success": true,
+      "max_cov": 0.9035,
+      "hold": 10,
+      "steps": 64
+    },
+    {
+      "seed": 71139,
+      "success": true,
+      "max_cov": 0.8508,
+      "hold": 10,
+      "steps": 83
+    },
+    {
+      "seed": 71140,
+      "success": true,
+      "max_cov": 0.9392,
+      "hold": 10,
+      "steps": 58
+    },
+    {
+      "seed": 71141,
+      "success": true,
+      "max_cov": 0.9308,
+      "hold": 10,
+      "steps": 65
+    },
+    {
+      "seed": 71142,
+      "success": true,
+      "max_cov": 0.8743,
+      "hold": 10,
+      "steps": 72
+    },
+    {
+      "seed": 71143,
+      "success": true,
+      "max_cov": 0.8986,
+      "hold": 10,
+      "steps": 68
+    },
+    {
+      "seed": 71144,
+      "success": true,
+      "max_cov": 0.9407,
+      "hold": 10,
+      "steps": 76
+    },
+    {
+      "seed": 71145,
+      "success": false,
+      "max_cov": 0.8763,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71146,
+      "success": true,
+      "max_cov": 0.9335,
+      "hold": 10,
+      "steps": 57
+    },
+    {
+      "seed": 71147,
+      "success": true,
+      "max_cov": 0.9368,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71148,
+      "success": true,
+      "max_cov": 0.9358,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71149,
+      "success": true,
+      "max_cov": 0.9348,
+      "hold": 10,
+      "steps": 65
+    },
+    {
+      "seed": 71150,
+      "success": true,
+      "max_cov": 0.9133,
+      "hold": 10,
+      "steps": 50
+    },
+    {
+      "seed": 71151,
+      "success": true,
+      "max_cov": 0.9506,
+      "hold": 10,
+      "steps": 62
+    },
+    {
+      "seed": 71152,
+      "success": true,
+      "max_cov": 0.9461,
+      "hold": 10,
+      "steps": 49
+    },
+    {
+      "seed": 71153,
+      "success": true,
+      "max_cov": 0.9274,
+      "hold": 10,
+      "steps": 45
+    },
+    {
+      "seed": 71154,
+      "success": true,
+      "max_cov": 0.92,
+      "hold": 10,
+      "steps": 49
+    },
+    {
+      "seed": 71155,
+      "success": true,
+      "max_cov": 0.8797,
+      "hold": 10,
+      "steps": 66
+    },
+    {
+      "seed": 71156,
+      "success": true,
+      "max_cov": 0.9472,
+      "hold": 10,
+      "steps": 64
+    },
+    {
+      "seed": 71157,
+      "success": true,
+      "max_cov": 0.9744,
+      "hold": 10,
+      "steps": 51
+    },
+    {
+      "seed": 71158,
+      "success": true,
+      "max_cov": 0.9371,
+      "hold": 10,
+      "steps": 57
+    },
+    {
+      "seed": 71159,
+      "success": true,
+      "max_cov": 0.927,
+      "hold": 10,
+      "steps": 56
+    },
+    {
+      "seed": 71160,
+      "success": true,
+      "max_cov": 0.9231,
+      "hold": 10,
+      "steps": 47
+    },
+    {
+      "seed": 71161,
+      "success": false,
+      "max_cov": 0.8488,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71162,
+      "success": false,
+      "max_cov": 0.833,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71163,
+      "success": true,
+      "max_cov": 0.8897,
+      "hold": 10,
+      "steps": 45
+    },
+    {
+      "seed": 71164,
+      "success": true,
+      "max_cov": 0.8506,
+      "hold": 10,
+      "steps": 82
+    },
+    {
+      "seed": 71165,
+      "success": false,
+      "max_cov": 0.9095,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71166,
+      "success": true,
+      "max_cov": 0.9279,
+      "hold": 10,
+      "steps": 59
+    },
+    {
+      "seed": 71167,
+      "success": true,
+      "max_cov": 0.931,
+      "hold": 10,
+      "steps": 64
+    },
+    {
+      "seed": 71168,
+      "success": true,
+      "max_cov": 0.8792,
+      "hold": 10,
+      "steps": 75
+    },
+    {
+      "seed": 71169,
+      "success": false,
+      "max_cov": 0.8816,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71170,
+      "success": true,
+      "max_cov": 0.9144,
+      "hold": 10,
+      "steps": 58
+    },
+    {
+      "seed": 71171,
+      "success": true,
+      "max_cov": 0.8535,
+      "hold": 10,
+      "steps": 85
+    },
+    {
+      "seed": 71172,
+      "success": true,
+      "max_cov": 0.9541,
+      "hold": 10,
+      "steps": 72
+    },
+    {
+      "seed": 71173,
+      "success": true,
+      "max_cov": 0.9419,
+      "hold": 10,
+      "steps": 71
+    },
+    {
+      "seed": 71174,
+      "success": true,
+      "max_cov": 0.9211,
+      "hold": 10,
+      "steps": 80
+    },
+    {
+      "seed": 71175,
+      "success": true,
+      "max_cov": 0.9513,
+      "hold": 10,
+      "steps": 56
+    },
+    {
+      "seed": 71176,
+      "success": true,
+      "max_cov": 0.9007,
+      "hold": 10,
+      "steps": 66
+    },
+    {
+      "seed": 71177,
+      "success": true,
+      "max_cov": 0.8984,
+      "hold": 10,
+      "steps": 55
+    },
+    {
+      "seed": 71178,
+      "success": true,
+      "max_cov": 0.852,
+      "hold": 10,
+      "steps": 91
+    },
+    {
+      "seed": 71179,
+      "success": true,
+      "max_cov": 0.9443,
+      "hold": 10,
+      "steps": 56
+    },
+    {
+      "seed": 71180,
+      "success": false,
+      "max_cov": 0.8921,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71181,
+      "success": true,
+      "max_cov": 0.8586,
+      "hold": 10,
+      "steps": 91
+    },
+    {
+      "seed": 71182,
+      "success": true,
+      "max_cov": 0.8504,
+      "hold": 10,
+      "steps": 114
+    },
+    {
+      "seed": 71183,
+      "success": true,
+      "max_cov": 0.9141,
+      "hold": 10,
+      "steps": 45
+    },
+    {
+      "seed": 71184,
+      "success": true,
+      "max_cov": 0.9657,
+      "hold": 10,
+      "steps": 52
+    },
+    {
+      "seed": 71185,
+      "success": false,
+      "max_cov": 0.8185,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71186,
+      "success": true,
+      "max_cov": 0.939,
+      "hold": 10,
+      "steps": 65
+    },
+    {
+      "seed": 71187,
+      "success": true,
+      "max_cov": 0.8825,
+      "hold": 10,
+      "steps": 63
+    },
+    {
+      "seed": 71188,
+      "success": true,
+      "max_cov": 0.9426,
+      "hold": 10,
+      "steps": 60
+    },
+    {
+      "seed": 71189,
+      "success": true,
+      "max_cov": 0.9311,
+      "hold": 10,
+      "steps": 60
+    },
+    {
+      "seed": 71190,
+      "success": false,
+      "max_cov": 0.8505,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71191,
+      "success": true,
+      "max_cov": 0.8505,
+      "hold": 10,
+      "steps": 111
+    },
+    {
+      "seed": 71192,
+      "success": false,
+      "max_cov": 0.8958,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71193,
+      "success": true,
+      "max_cov": 0.9357,
+      "hold": 10,
+      "steps": 53
+    },
+    {
+      "seed": 71194,
+      "success": true,
+      "max_cov": 0.926,
+      "hold": 10,
+      "steps": 58
+    },
+    {
+      "seed": 71195,
+      "success": true,
+      "max_cov": 0.9265,
+      "hold": 10,
+      "steps": 62
+    },
+    {
+      "seed": 71196,
+      "success": true,
+      "max_cov": 0.9845,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71197,
+      "success": true,
+      "max_cov": 0.9536,
+      "hold": 10,
+      "steps": 60
+    },
+    {
+      "seed": 71198,
+      "success": true,
+      "max_cov": 0.9018,
+      "hold": 10,
+      "steps": 64
+    },
+    {
+      "seed": 71199,
+      "success": true,
+      "max_cov": 0.889,
+      "hold": 10,
+      "steps": 61
+    },
+    {
+      "seed": 71200,
+      "success": true,
+      "max_cov": 0.8502,
+      "hold": 10,
+      "steps": 163
+    },
+    {
+      "seed": 71201,
+      "success": true,
+      "max_cov": 0.8666,
+      "hold": 10,
+      "steps": 82
+    },
+    {
+      "seed": 71202,
+      "success": true,
+      "max_cov": 0.8917,
+      "hold": 10,
+      "steps": 74
+    },
+    {
+      "seed": 71203,
+      "success": true,
+      "max_cov": 0.9592,
+      "hold": 10,
+      "steps": 66
+    },
+    {
+      "seed": 71204,
+      "success": true,
+      "max_cov": 0.9123,
+      "hold": 10,
+      "steps": 59
+    },
+    {
+      "seed": 71205,
+      "success": true,
+      "max_cov": 0.8872,
+      "hold": 10,
+      "steps": 62
+    },
+    {
+      "seed": 71206,
+      "success": true,
+      "max_cov": 0.949,
+      "hold": 10,
+      "steps": 55
+    },
+    {
+      "seed": 71207,
+      "success": true,
+      "max_cov": 0.8503,
+      "hold": 10,
+      "steps": 130
+    },
+    {
+      "seed": 71208,
+      "success": true,
+      "max_cov": 0.9501,
+      "hold": 10,
+      "steps": 46
+    },
+    {
+      "seed": 71209,
+      "success": true,
+      "max_cov": 0.8556,
+      "hold": 10,
+      "steps": 71
+    },
+    {
+      "seed": 71210,
+      "success": true,
+      "max_cov": 0.8644,
+      "hold": 10,
+      "steps": 61
+    },
+    {
+      "seed": 71211,
+      "success": true,
+      "max_cov": 0.8948,
+      "hold": 10,
+      "steps": 60
+    },
+    {
+      "seed": 71212,
+      "success": true,
+      "max_cov": 0.8736,
+      "hold": 10,
+      "steps": 50
+    },
+    {
+      "seed": 71213,
+      "success": true,
+      "max_cov": 0.8531,
+      "hold": 10,
+      "steps": 62
+    },
+    {
+      "seed": 71214,
+      "success": true,
+      "max_cov": 0.8925,
+      "hold": 10,
+      "steps": 55
+    },
+    {
+      "seed": 71215,
+      "success": false,
+      "max_cov": 0.8936,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71216,
+      "success": true,
+      "max_cov": 0.8793,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71217,
+      "success": true,
+      "max_cov": 0.9119,
+      "hold": 10,
+      "steps": 83
+    },
+    {
+      "seed": 71218,
+      "success": true,
+      "max_cov": 0.9492,
+      "hold": 10,
+      "steps": 63
+    },
+    {
+      "seed": 71219,
+      "success": true,
+      "max_cov": 0.9069,
+      "hold": 10,
+      "steps": 61
+    },
+    {
+      "seed": 71220,
+      "success": true,
+      "max_cov": 0.9512,
+      "hold": 10,
+      "steps": 51
+    },
+    {
+      "seed": 71221,
+      "success": true,
+      "max_cov": 0.8506,
+      "hold": 10,
+      "steps": 82
+    },
+    {
+      "seed": 71222,
+      "success": true,
+      "max_cov": 0.8999,
+      "hold": 10,
+      "steps": 53
+    },
+    {
+      "seed": 71223,
+      "success": true,
+      "max_cov": 0.9479,
+      "hold": 10,
+      "steps": 47
+    },
+    {
+      "seed": 71224,
+      "success": true,
+      "max_cov": 0.8545,
+      "hold": 10,
+      "steps": 66
+    },
+    {
+      "seed": 71225,
+      "success": true,
+      "max_cov": 0.9453,
+      "hold": 10,
+      "steps": 43
+    },
+    {
+      "seed": 71226,
+      "success": true,
+      "max_cov": 0.9367,
+      "hold": 10,
+      "steps": 58
+    },
+    {
+      "seed": 71227,
+      "success": true,
+      "max_cov": 0.8839,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71228,
+      "success": false,
+      "max_cov": 0.8845,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71229,
+      "success": true,
+      "max_cov": 0.8569,
+      "hold": 10,
+      "steps": 60
+    },
+    {
+      "seed": 71230,
+      "success": true,
+      "max_cov": 0.8888,
+      "hold": 10,
+      "steps": 53
+    },
+    {
+      "seed": 71231,
+      "success": true,
+      "max_cov": 0.8545,
+      "hold": 10,
+      "steps": 60
+    },
+    {
+      "seed": 71232,
+      "success": true,
+      "max_cov": 0.9904,
+      "hold": 10,
+      "steps": 58
+    },
+    {
+      "seed": 71233,
+      "success": true,
+      "max_cov": 0.9087,
+      "hold": 10,
+      "steps": 62
+    },
+    {
+      "seed": 71234,
+      "success": true,
+      "max_cov": 0.8954,
+      "hold": 10,
+      "steps": 55
+    },
+    {
+      "seed": 71235,
+      "success": true,
+      "max_cov": 0.9072,
+      "hold": 10,
+      "steps": 64
+    },
+    {
+      "seed": 71236,
+      "success": true,
+      "max_cov": 0.8921,
+      "hold": 10,
+      "steps": 52
+    },
+    {
+      "seed": 71237,
+      "success": true,
+      "max_cov": 0.9068,
+      "hold": 10,
+      "steps": 52
+    },
+    {
+      "seed": 71238,
+      "success": false,
+      "max_cov": 0.8635,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71239,
+      "success": true,
+      "max_cov": 0.8653,
+      "hold": 10,
+      "steps": 76
+    },
+    {
+      "seed": 71240,
+      "success": true,
+      "max_cov": 0.9536,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71241,
+      "success": true,
+      "max_cov": 0.9583,
+      "hold": 10,
+      "steps": 59
+    },
+    {
+      "seed": 71242,
+      "success": true,
+      "max_cov": 0.9314,
+      "hold": 10,
+      "steps": 59
+    },
+    {
+      "seed": 71243,
+      "success": false,
+      "max_cov": 0.8404,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71244,
+      "success": true,
+      "max_cov": 0.9629,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71245,
+      "success": true,
+      "max_cov": 0.9568,
+      "hold": 10,
+      "steps": 66
+    },
+    {
+      "seed": 71246,
+      "success": true,
+      "max_cov": 0.9297,
+      "hold": 10,
+      "steps": 64
+    },
+    {
+      "seed": 71247,
+      "success": false,
+      "max_cov": 0.9169,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71248,
+      "success": true,
+      "max_cov": 0.9695,
+      "hold": 10,
+      "steps": 58
+    },
+    {
+      "seed": 71249,
+      "success": true,
+      "max_cov": 0.8889,
+      "hold": 10,
+      "steps": 74
+    },
+    {
+      "seed": 71250,
+      "success": true,
+      "max_cov": 0.9532,
+      "hold": 10,
+      "steps": 48
+    },
+    {
+      "seed": 71251,
+      "success": true,
+      "max_cov": 0.8994,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71252,
+      "success": false,
+      "max_cov": 0.9525,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71253,
+      "success": false,
+      "max_cov": 0.8478,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71254,
+      "success": true,
+      "max_cov": 0.9006,
+      "hold": 10,
+      "steps": 55
+    },
+    {
+      "seed": 71255,
+      "success": true,
+      "max_cov": 0.8851,
+      "hold": 10,
+      "steps": 50
+    },
+    {
+      "seed": 71256,
+      "success": true,
+      "max_cov": 0.8502,
+      "hold": 10,
+      "steps": 120
+    },
+    {
+      "seed": 71257,
+      "success": true,
+      "max_cov": 0.904,
+      "hold": 10,
+      "steps": 78
+    },
+    {
+      "seed": 71258,
+      "success": true,
+      "max_cov": 0.976,
+      "hold": 10,
+      "steps": 49
+    },
+    {
+      "seed": 71259,
+      "success": true,
+      "max_cov": 0.9717,
+      "hold": 10,
+      "steps": 73
+    },
+    {
+      "seed": 71260,
+      "success": true,
+      "max_cov": 0.9725,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71261,
+      "success": true,
+      "max_cov": 0.8626,
+      "hold": 10,
+      "steps": 68
+    },
+    {
+      "seed": 71262,
+      "success": true,
+      "max_cov": 0.907,
+      "hold": 10,
+      "steps": 62
+    },
+    {
+      "seed": 71263,
+      "success": true,
+      "max_cov": 0.9446,
+      "hold": 10,
+      "steps": 62
+    },
+    {
+      "seed": 71264,
+      "success": true,
+      "max_cov": 0.938,
+      "hold": 10,
+      "steps": 47
+    },
+    {
+      "seed": 71265,
+      "success": true,
+      "max_cov": 0.8631,
+      "hold": 10,
+      "steps": 63
+    },
+    {
+      "seed": 71266,
+      "success": true,
+      "max_cov": 0.9169,
+      "hold": 10,
+      "steps": 60
+    },
+    {
+      "seed": 71267,
+      "success": false,
+      "max_cov": 0.8786,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71268,
+      "success": true,
+      "max_cov": 0.9488,
+      "hold": 10,
+      "steps": 57
+    },
+    {
+      "seed": 71269,
+      "success": true,
+      "max_cov": 0.8542,
+      "hold": 10,
+      "steps": 94
+    },
+    {
+      "seed": 71270,
+      "success": true,
+      "max_cov": 0.9044,
+      "hold": 10,
+      "steps": 71
+    },
+    {
+      "seed": 71271,
+      "success": true,
+      "max_cov": 0.9661,
+      "hold": 10,
+      "steps": 56
+    },
+    {
+      "seed": 71272,
+      "success": true,
+      "max_cov": 0.8869,
+      "hold": 10,
+      "steps": 75
+    },
+    {
+      "seed": 71273,
+      "success": true,
+      "max_cov": 0.9125,
+      "hold": 10,
+      "steps": 62
+    },
+    {
+      "seed": 71274,
+      "success": true,
+      "max_cov": 0.94,
+      "hold": 10,
+      "steps": 65
+    },
+    {
+      "seed": 71275,
+      "success": true,
+      "max_cov": 0.9233,
+      "hold": 10,
+      "steps": 70
+    },
+    {
+      "seed": 71276,
+      "success": true,
+      "max_cov": 0.9076,
+      "hold": 10,
+      "steps": 57
+    },
+    {
+      "seed": 71277,
+      "success": true,
+      "max_cov": 0.9553,
+      "hold": 10,
+      "steps": 47
+    },
+    {
+      "seed": 71278,
+      "success": true,
+      "max_cov": 0.9554,
+      "hold": 10,
+      "steps": 54
+    },
+    {
+      "seed": 71279,
+      "success": true,
+      "max_cov": 0.8512,
+      "hold": 10,
+      "steps": 87
+    },
+    {
+      "seed": 71280,
+      "success": true,
+      "max_cov": 0.945,
+      "hold": 10,
+      "steps": 65
+    },
+    {
+      "seed": 71281,
+      "success": true,
+      "max_cov": 0.9497,
+      "hold": 10,
+      "steps": 64
+    },
+    {
+      "seed": 71282,
+      "success": true,
+      "max_cov": 0.8912,
+      "hold": 10,
+      "steps": 68
+    },
+    {
+      "seed": 71283,
+      "success": true,
+      "max_cov": 0.9378,
+      "hold": 10,
+      "steps": 74
+    },
+    {
+      "seed": 71284,
+      "success": true,
+      "max_cov": 0.9469,
+      "hold": 10,
+      "steps": 75
+    },
+    {
+      "seed": 71285,
+      "success": true,
+      "max_cov": 0.9642,
+      "hold": 10,
+      "steps": 52
+    },
+    {
+      "seed": 71286,
+      "success": true,
+      "max_cov": 0.8854,
+      "hold": 10,
+      "steps": 64
+    },
+    {
+      "seed": 71287,
+      "success": true,
+      "max_cov": 0.8507,
+      "hold": 10,
+      "steps": 82
+    },
+    {
+      "seed": 71288,
+      "success": true,
+      "max_cov": 0.9692,
+      "hold": 10,
+      "steps": 59
+    },
+    {
+      "seed": 71289,
+      "success": false,
+      "max_cov": 0.8768,
+      "hold": 0,
+      "steps": 250
+    },
+    {
+      "seed": 71290,
+      "success": true,
+      "max_cov": 0.9694,
+      "hold": 10,
+      "steps": 50
+    },
+    {
+      "seed": 71291,
+      "success": true,
+      "max_cov": 0.8653,
+      "hold": 10,
+      "steps": 70
+    },
+    {
+      "seed": 71292,
+      "success": true,
+      "max_cov": 0.9089,
+      "hold": 10,
+      "steps": 46
+    },
+    {
+      "seed": 71293,
+      "success": true,
+      "max_cov": 0.9231,
+      "hold": 10,
+      "steps": 46
+    },
+    {
+      "seed": 71294,
+      "success": true,
+      "max_cov": 0.9292,
+      "hold": 10,
+      "steps": 53
+    },
+    {
+      "seed": 71295,
+      "success": true,
+      "max_cov": 0.8797,
+      "hold": 10,
+      "steps": 48
+    },
+    {
+      "seed": 71296,
+      "success": true,
+      "max_cov": 0.9354,
+      "hold": 10,
+      "steps": 63
+    },
+    {
+      "seed": 71297,
+      "success": true,
+      "max_cov": 0.9495,
+      "hold": 10,
+      "steps": 56
+    },
+    {
+      "seed": 71298,
+      "success": true,
+      "max_cov": 0.8893,
+      "hold": 10,
+      "steps": 65
+    },
+    {
+      "seed": 71299,
+      "success": true,
+      "max_cov": 0.9348,
+      "hold": 10,
+      "steps": 78
+    }
+  ]
+}
