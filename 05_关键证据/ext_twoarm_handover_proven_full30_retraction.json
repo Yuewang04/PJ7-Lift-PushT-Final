@@ -1,0 +1,158 @@
+{
+  "protocol": "handover_proven.py (12-stage dual-clamp) on the FULL band 60000-60029",
+  "n_ok": 2,
+  "n_total": 30,
+  "rate": 0.06666666666666667,
+  "rows": [
+    {
+      "seed": 60000,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60001,
+      "success": true,
+      "err": ""
+    },
+    {
+      "seed": 60002,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60003,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60004,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60005,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60006,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60007,
+      "success": true,
+      "err": ""
+    },
+    {
+      "seed": 60008,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60009,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60010,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60011,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60012,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60013,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60014,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60015,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60016,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60017,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60018,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60019,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60020,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60021,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60022,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60023,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60024,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60025,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60026,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60027,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60028,
+      "success": false,
+      "err": ""
+    },
+    {
+      "seed": 60029,
+      "success": false,
+      "err": ""
+    }
+  ]
+}

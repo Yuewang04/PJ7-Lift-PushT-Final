@@ -1,0 +1,906 @@
+{
+  "protocol": "v15 base-frame action + real handle pinch + wrist axis loop + staged tail handover",
+  "env": "TwoArmHandover",
+  "gain": 0.0111,
+  "ang_gain": 0.015,
+  "pad_dz": 0.0037,
+  "stage_tail": [
+    0.0,
+    0.02,
+    0.9481
+  ],
+  "grasp_off": -0.01,
+  "deliver_off": 0.04,
+  "axis_target": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "n_ok": 11,
+  "n_hold": 11,
+  "n_total": 30,
+  "rows": [
+    {
+      "seed": 60000,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.799,
+        -0.601,
+        0.0
+      ],
+      "handle_reset": [
+        -0.058,
+        -0.418,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 2,
+      "g0": 0.0624,
+      "align_ok": true,
+      "align_ang_deg": 2.89,
+      "stage_ok": false,
+      "stage_err": 0.116,
+      "tail_staged": [
+        -0.0216,
+        -0.085,
+        0.9037
+      ],
+      "g1": 0.0383,
+      "grasp1_att": 1,
+      "h_rel": 0.3089,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60001,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.29,
+        0.957,
+        0.0
+      ],
+      "handle_reset": [
+        -0.029,
+        -0.499,
+        0.816
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0344,
+      "align_ok": true,
+      "align_ang_deg": 1.78,
+      "stage_ok": true,
+      "stage_err": 0.0072,
+      "tail_staged": [
+        0.0004,
+        0.013,
+        0.9495
+      ],
+      "g1": 0.0307,
+      "grasp1_att": 0,
+      "h_rel": 0.3278,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60002,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        0.003,
+        -1.0,
+        0.0
+      ],
+      "handle_reset": [
+        0.058,
+        -0.467,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0357,
+      "align_ok": true,
+      "align_ang_deg": 175.54,
+      "stage_ok": false,
+      "stage_err": 0.2092,
+      "tail_staged": [
+        0.0551,
+        -0.1578,
+        0.8526
+      ],
+      "g1": 0.001,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60003,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        0.257,
+        -0.966,
+        0.0
+      ],
+      "handle_reset": [
+        0.067,
+        -0.405,
+        0.819
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0415,
+      "align_ok": false,
+      "align_ang_deg": 1.09,
+      "stage_ok": false,
+      "stage_err": 0.4778,
+      "tail_staged": [
+        0.1128,
+        -0.4417,
+        0.8987
+      ],
+      "g1": 0.0011,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60004,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        0.044,
+        -0.999,
+        0.0
+      ],
+      "handle_reset": [
+        -0.074,
+        -0.476,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.035,
+      "align_ok": true,
+      "align_ang_deg": 175.95,
+      "stage_ok": false,
+      "stage_err": 0.1833,
+      "tail_staged": [
+        0.0428,
+        -0.1377,
+        0.8652
+      ],
+      "g1": 0.001,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60005,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        0.619,
+        0.785,
+        0.0
+      ],
+      "handle_reset": [
+        0.066,
+        -0.433,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0536,
+      "align_ok": true,
+      "align_ang_deg": 0.28,
+      "stage_ok": true,
+      "stage_err": 0.0058,
+      "tail_staged": [
+        0.0022,
+        0.0153,
+        0.9508
+      ],
+      "g1": 0.036,
+      "grasp1_att": 0,
+      "h_rel": 0.3181,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60006,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        -0.526,
+        -0.85,
+        0.0
+      ],
+      "handle_reset": [
+        0.089,
+        -0.41,
+        0.817
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0489,
+      "align_ok": false,
+      "align_ang_deg": 1.58,
+      "stage_ok": false,
+      "stage_err": 0.4317,
+      "tail_staged": [
+        -0.1144,
+        -0.3903,
+        0.8782
+      ],
+      "g1": 0.001,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60007,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.412,
+        0.911,
+        0.0
+      ],
+      "handle_reset": [
+        -0.072,
+        -0.457,
+        0.816
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.04,
+      "align_ok": true,
+      "align_ang_deg": 1.37,
+      "stage_ok": true,
+      "stage_err": 0.0048,
+      "tail_staged": [
+        -0.0007,
+        0.0153,
+        0.9471
+      ],
+      "g1": 0.0326,
+      "grasp1_att": 0,
+      "h_rel": 0.3314,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60008,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        0.228,
+        -0.974,
+        0.0
+      ],
+      "handle_reset": [
+        0.051,
+        -0.404,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0385,
+      "align_ok": false,
+      "align_ang_deg": 1.52,
+      "stage_ok": false,
+      "stage_err": 0.4812,
+      "tail_staged": [
+        0.1133,
+        -0.4447,
+        0.8949
+      ],
+      "g1": 0.001,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60009,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        0.755,
+        0.656,
+        0.0
+      ],
+      "handle_reset": [
+        -0.002,
+        -0.479,
+        0.817
+      ],
+      "steps": 0,
+      "grasp0_att": 1,
+      "g0": 0.0639,
+      "align_ok": true,
+      "align_ang_deg": 0.73,
+      "stage_ok": true,
+      "stage_err": 0.0047,
+      "tail_staged": [
+        -0.0005,
+        0.0162,
+        0.9508
+      ],
+      "g1": 0.0345,
+      "grasp1_att": 0,
+      "h_rel": 0.3468,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60010,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        -0.803,
+        0.597,
+        0.0
+      ],
+      "handle_reset": [
+        -0.013,
+        -0.434,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 1,
+      "g0": 0.0526,
+      "align_ok": true,
+      "align_ang_deg": 2.72,
+      "stage_ok": false,
+      "stage_err": 0.4082,
+      "tail_staged": [
+        -0.049,
+        -0.3638,
+        0.8182
+      ],
+      "g1": 0.0011,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60011,
+      "success": false,
+      "stage": "grasp0",
+      "axis_reset": [
+        0.962,
+        0.272,
+        0.0
+      ],
+      "handle_reset": [
+        -0.057,
+        -0.465,
+        0.815
+      ],
+      "steps": 0,
+      "g0": 0.07120602405107565
+    },
+    {
+      "seed": 60012,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        0.689,
+        -0.725,
+        0.0
+      ],
+      "handle_reset": [
+        -0.036,
+        -0.483,
+        0.819
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0607,
+      "align_ok": true,
+      "align_ang_deg": 6.13,
+      "stage_ok": false,
+      "stage_err": 0.1171,
+      "tail_staged": [
+        0.0194,
+        -0.0899,
+        0.9126
+      ],
+      "g1": 0.001,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60013,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        -0.757,
+        -0.654,
+        0.0
+      ],
+      "handle_reset": [
+        0.097,
+        -0.473,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 1,
+      "g0": 0.066,
+      "align_ok": true,
+      "align_ang_deg": 2.09,
+      "stage_ok": false,
+      "stage_err": 0.1505,
+      "tail_staged": [
+        -0.021,
+        -0.1245,
+        0.9114
+      ],
+      "g1": 0.001,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60014,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        0.77,
+        -0.638,
+        0.0
+      ],
+      "handle_reset": [
+        -0.019,
+        -0.464,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 1,
+      "g0": 0.064,
+      "align_ok": false,
+      "align_ang_deg": 52.07,
+      "stage_ok": false,
+      "stage_err": 0.4652,
+      "tail_staged": [
+        0.053,
+        -0.4233,
+        0.8175
+      ],
+      "g1": 0.0011,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60015,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.327,
+        0.945,
+        0.0
+      ],
+      "handle_reset": [
+        -0.078,
+        -0.482,
+        0.816
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.036,
+      "align_ok": true,
+      "align_ang_deg": 3.53,
+      "stage_ok": true,
+      "stage_err": 0.006,
+      "tail_staged": [
+        -0.0008,
+        0.0141,
+        0.9469
+      ],
+      "g1": 0.0314,
+      "grasp1_att": 0,
+      "h_rel": 0.3214,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60016,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        0.461,
+        0.887,
+        0.0
+      ],
+      "handle_reset": [
+        -0.08,
+        -0.414,
+        0.818
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0449,
+      "align_ok": true,
+      "align_ang_deg": 1.18,
+      "stage_ok": true,
+      "stage_err": 0.0073,
+      "tail_staged": [
+        -0.0015,
+        0.0233,
+        0.9545
+      ],
+      "g1": 0.0349,
+      "grasp1_att": 0,
+      "h_rel": 0.3095,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60017,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        -0.676,
+        -0.737,
+        0.0
+      ],
+      "handle_reset": [
+        0.068,
+        -0.479,
+        0.817
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0578,
+      "align_ok": false,
+      "align_ang_deg": 1.47,
+      "stage_ok": false,
+      "stage_err": 0.4184,
+      "tail_staged": [
+        -0.1075,
+        -0.3769,
+        0.8705
+      ],
+      "g1": 0.001,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60018,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        0.437,
+        -0.899,
+        0.0
+      ],
+      "handle_reset": [
+        0.067,
+        -0.401,
+        0.816
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0436,
+      "align_ok": false,
+      "align_ang_deg": 0.73,
+      "stage_ok": false,
+      "stage_err": 0.492,
+      "tail_staged": [
+        0.1129,
+        -0.4568,
+        0.9032
+      ],
+      "g1": 0.001,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60019,
+      "success": false,
+      "success_hold": false,
+      "stage": "done",
+      "axis_reset": [
+        -0.038,
+        -0.999,
+        0.0
+      ],
+      "handle_reset": [
+        -0.01,
+        -0.454,
+        0.819
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0384,
+      "align_ok": true,
+      "align_ang_deg": 175.47,
+      "stage_ok": false,
+      "stage_err": 0.0864,
+      "tail_staged": [
+        0.0,
+        -0.0476,
+        0.8944
+      ],
+      "g1": 0.0245,
+      "grasp1_att": 0,
+      "h_rel": -0.8003,
+      "arm1_handle": false,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60020,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.694,
+        0.72,
+        0.0
+      ],
+      "handle_reset": [
+        -0.034,
+        -0.458,
+        0.815
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0575,
+      "align_ok": true,
+      "align_ang_deg": 1.18,
+      "stage_ok": true,
+      "stage_err": 0.006,
+      "tail_staged": [
+        -0.0027,
+        0.0165,
+        0.9522
+      ],
+      "g1": 0.0316,
+      "grasp1_att": 0,
+      "h_rel": 0.3475,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60021,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        -0.22,
+        -0.975,
+        0.0
+      ],
+      "handle_reset": [
+        -0.011,
+        -0.494,
+        0.819
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0406,
+      "align_ok": true,
+      "align_ang_deg": 2.15,
+      "stage_ok": false,
+      "stage_err": 0.4573,
+      "tail_staged": [
+        -0.112,
+        -0.4194,
+        0.8889
+      ],
+      "g1": 0.0011,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60022,
+      "success": false,
+      "stage": "grasp0",
+      "axis_reset": [
+        -0.961,
+        0.278,
+        0.0
+      ],
+      "handle_reset": [
+        0.065,
+        -0.488,
+        0.82
+      ],
+      "steps": 0,
+      "g0": 0.06929581041886416
+    },
+    {
+      "seed": 60023,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        0.971,
+        0.238,
+        0.0
+      ],
+      "handle_reset": [
+        0.051,
+        -0.457,
+        0.816
+      ],
+      "steps": 0,
+      "grasp0_att": 6,
+      "g0": 0.0435,
+      "align_ok": true,
+      "align_ang_deg": 2.2,
+      "stage_ok": true,
+      "stage_err": 0.009,
+      "tail_staged": [
+        0.001,
+        0.011,
+        0.9488
+      ],
+      "g1": 0.0319,
+      "grasp1_att": 0,
+      "h_rel": 0.2965,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60024,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        -0.493,
+        -0.87,
+        0.0
+      ],
+      "handle_reset": [
+        -0.003,
+        -0.493,
+        0.819
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0499,
+      "align_ok": true,
+      "align_ang_deg": 1.57,
+      "stage_ok": false,
+      "stage_err": 0.4491,
+      "tail_staged": [
+        -0.1063,
+        -0.4122,
+        0.8879
+      ],
+      "g1": 0.0013,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60025,
+      "success": false,
+      "stage": "grasp0",
+      "axis_reset": [
+        -0.962,
+        0.273,
+        0.0
+      ],
+      "handle_reset": [
+        0.067,
+        -0.466,
+        0.819
+      ],
+      "steps": 0,
+      "g0": 0.05551362717026209
+    },
+    {
+      "seed": 60026,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        -0.593,
+        -0.805,
+        0.0
+      ],
+      "handle_reset": [
+        -0.054,
+        -0.497,
+        0.815
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.046,
+      "align_ok": true,
+      "align_ang_deg": 2.19,
+      "stage_ok": false,
+      "stage_err": 0.4422,
+      "tail_staged": [
+        -0.1152,
+        -0.402,
+        0.8835
+      ],
+      "g1": 0.001,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60027,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        0.424,
+        0.906,
+        0.0
+      ],
+      "handle_reset": [
+        0.0,
+        -0.488,
+        0.817
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0403,
+      "align_ok": true,
+      "align_ang_deg": 1.47,
+      "stage_ok": true,
+      "stage_err": 0.0068,
+      "tail_staged": [
+        -0.0013,
+        0.0142,
+        0.9512
+      ],
+      "g1": 0.0327,
+      "grasp1_att": 0,
+      "h_rel": 0.2979,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    },
+    {
+      "seed": 60028,
+      "success": false,
+      "stage": "grasp1",
+      "axis_reset": [
+        0.577,
+        -0.817,
+        0.0
+      ],
+      "handle_reset": [
+        -0.086,
+        -0.433,
+        0.817
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0476,
+      "align_ok": false,
+      "align_ang_deg": 2.0,
+      "stage_ok": false,
+      "stage_err": 0.4456,
+      "tail_staged": [
+        0.1081,
+        -0.4073,
+        0.8827
+      ],
+      "g1": 0.0012,
+      "grasp1_att": 3
+    },
+    {
+      "seed": 60029,
+      "success": true,
+      "success_hold": true,
+      "stage": "done",
+      "axis_reset": [
+        -0.187,
+        0.982,
+        0.0
+      ],
+      "handle_reset": [
+        -0.088,
+        -0.416,
+        0.819
+      ],
+      "steps": 0,
+      "grasp0_att": 0,
+      "g0": 0.0399,
+      "align_ok": true,
+      "align_ang_deg": 0.61,
+      "stage_ok": true,
+      "stage_err": 0.0065,
+      "tail_staged": [
+        -0.0004,
+        0.0135,
+        0.9479
+      ],
+      "g1": 0.0375,
+      "grasp1_att": 0,
+      "h_rel": 0.3131,
+      "arm1_handle": true,
+      "arm0_grasp": false
+    }
+  ]
+}
