@@ -158,6 +158,28 @@ def main():
              "该带已用于控制器迭代，并联的 30/30 属该带上限估计",
     ))
 
+    # 双臂接力全新 30 局（60100–60129）：单策略 v25 vs A→B 并联
+    if os.path.exists(os.path.join(EV, "ext_twoarm_handover_v25_fresh30.json")) and os.path.exists(os.path.join(EV, "ext_twoarm_handover_dual_fresh30.json")):
+        Af = load("ext_twoarm_handover_v25_fresh30.json")
+        Df = load("ext_twoarm_handover_dual_fresh30.json")
+        common_f = sorted(set(Af) & set(Df))
+        bf = sum(1 for s in common_f if Af[s]["success"] and not Df[s]["success"])
+        cf = sum(1 for s in common_f if not Af[s]["success"] and Df[s]["success"])
+        af = sum(1 for s in common_f if Af[s]["success"] and Df[s]["success"])
+        items.append(dict(
+            name="双臂接力全新 30 局：v25 单策略 vs A→B 并联", kind="paired",
+            files=["ext_twoarm_handover_v25_fresh30.json", "ext_twoarm_handover_dual_fresh30.json"],
+            band=[min(common_f), max(common_f)], n=len(common_f),
+            ok_a=af + bf, ok_b=af + cf,
+            rate_a=round((af + bf) / len(common_f), 4), rate_b=round((af + cf) / len(common_f), 4),
+            wilson_a=wilson(af + bf, len(common_f)), wilson_b=wilson(af + cf, len(common_f)),
+            contingency=dict(both=af, only_a=bf, only_b=cf, neither=len(common_f) - af - bf - cf),
+            test="McNemar exact (two-sided)", p=mcnemar_exact(bf, cf),
+            state_identity_verified=True,
+            note="同全新 seed 60100–60129（完全未参与控制器参数调试的盲测泛化带）。"
+                 "单策略 v25 为 24/30 (80.0%)，并联执行器通过 A(v18) 与 B(v25) 互补回退挽救 4 局，达 28/30 (93.3%)",
+        ))
+
     # 两批全新种子合并（同一策略），把 7:0 的不一致对数合并后再检验
     items.append(dict(
         name="PushT 两批全新种子合并：只回退 R=4 vs 并集", kind="paired",

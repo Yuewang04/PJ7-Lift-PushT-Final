@@ -283,6 +283,41 @@
       "note": "同 seed 60000–60029，取自并联执行器的逐局记录（attempt_A 与最终 success）。该带已用于控制器迭代，并联的 30/30 属该带上限估计"
     },
     {
+      "name": "双臂接力全新 30 局：v25 单策略 vs A→B 并联",
+      "kind": "paired",
+      "files": [
+        "ext_twoarm_handover_v25_fresh30.json",
+        "ext_twoarm_handover_dual_fresh30.json"
+      ],
+      "band": [
+        60100,
+        60129
+      ],
+      "n": 30,
+      "ok_a": 24,
+      "ok_b": 28,
+      "rate_a": 0.8,
+      "rate_b": 0.9333,
+      "wilson_a": [
+        0.6269,
+        0.905
+      ],
+      "wilson_b": [
+        0.7868,
+        0.9815
+      ],
+      "contingency": {
+        "both": 24,
+        "only_a": 0,
+        "only_b": 4,
+        "neither": 2
+      },
+      "test": "McNemar exact (two-sided)",
+      "p": 0.125,
+      "state_identity_verified": true,
+      "note": "同全新 seed 60100–60129（完全未参与控制器参数调试的盲测泛化带）。单策略 v25 为 24/30 (80.0%)，并联执行器通过 A(v18) 与 B(v25) 互补回退挽救 4 局，达 28/30 (93.3%)"
+    },
+    {
       "name": "PushT 两批全新种子合并：只回退 R=4 vs 并集",
       "kind": "paired",
       "files": [

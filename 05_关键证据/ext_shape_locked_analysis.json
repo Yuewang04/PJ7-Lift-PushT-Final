@@ -1,0 +1,33 @@
+{
+  "n_seeds": 30,
+  "pose_lock_verified": true,
+  "comparisons": [
+    {
+      "a": "cube",
+      "b": "rect",
+      "both": 18,
+      "only_a": 10,
+      "only_b": 2,
+      "neither": 0,
+      "p": 0.038574
+    },
+    {
+      "a": "cube",
+      "b": "cylinder",
+      "both": 28,
+      "only_a": 0,
+      "only_b": 2,
+      "neither": 0,
+      "p": 0.5
+    },
+    {
+      "a": "rect",
+      "b": "cylinder",
+      "both": 20,
+      "only_a": 0,
+      "only_b": 10,
+      "neither": 0,
+      "p": 0.001953
+    }
+  ]
+}

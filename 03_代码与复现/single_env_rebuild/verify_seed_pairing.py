@@ -98,6 +98,8 @@ def main():
                    "ext_pusht_dualhorizon_fresh100_union_71400.json")
     seed_set_equal("形状三构型", "ext_shape_cube_60.json", "ext_shape_rect_60_best.json")
     seed_set_equal("形状 cube/cylinder", "ext_shape_cube_60.json", "ext_shape_cylinder_60.json")
+    seed_set_equal("双臂接力全新 30 局", "ext_twoarm_handover_v25_fresh30.json",
+                   "ext_twoarm_handover_dual_fresh30.json")
 
     containment("PushT 300", "ext_pusht_randinit_300.json",
                 "ext_pusht_randinit_300_dualhorizon_union.json")

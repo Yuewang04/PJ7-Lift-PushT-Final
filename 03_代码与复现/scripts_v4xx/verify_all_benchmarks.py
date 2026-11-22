@@ -67,14 +67,23 @@ def main():
     if os.path.exists(v25_file):
         with open(v25_file, "r", encoding="utf-8") as f:
             d_v25 = json.load(f)
-        check("Handover v25 Single Strategy", d_v25["n_ok"] == 27 and d_v25["n_total"] == 30, f"{d_v25['n_ok']}/30 (90.0%)")
+        check("Handover v25 Single Strategy (60000..60029)", d_v25["n_ok"] == 27 and d_v25["n_total"] == 30, f"{d_v25['n_ok']}/30 (90.0%)")
 
     # 5. Two-Arm Handover Dual System
     dual_file = os.path.join(EV_DIR, "ext_twoarm_handover_dual30.json")
     with open(dual_file, "r", encoding="utf-8") as f:
         d_dual = json.load(f)
     h_mean = d_dual.get("h_rel_mean", round(st.mean(r["h_rel"] for r in d_dual["rows"] if r.get("h_rel")), 4))
-    check("Handover Dual System", d_dual["n_ok"] == 30 and d_dual["n_total"] == 30, f"{d_dual['n_ok']}/30 (100.0%), mean h_rel={h_mean}m")
+    check("Handover Dual System (60000..60029)", d_dual["n_ok"] == 30 and d_dual["n_total"] == 30, f"{d_dual['n_ok']}/30 (100.0%), mean h_rel={h_mean}m")
+
+    # 5b. Two-Arm Handover Dual System (Fresh Unseen Seeds 60100..60129)
+    dual_fresh_file = os.path.join(EV_DIR, "ext_twoarm_handover_dual_fresh30.json")
+    if os.path.exists(dual_fresh_file):
+        with open(dual_fresh_file, "r", encoding="utf-8") as f:
+            d_fresh = json.load(f)
+        succ_fresh = [r for r in d_fresh["rows"] if r.get("success") and r.get("h_rel")]
+        h_fresh_mean = round(st.mean(r["h_rel"] for r in succ_fresh), 4)
+        check("Handover Dual Fresh Seeds (60100..60129)", d_fresh["n_ok"] == 28 and d_fresh["n_total"] == 30, f"{d_fresh['n_ok']}/30 (93.3%), mean h_rel={h_fresh_mean}m")
 
     # 6. Object Shape Zero-Shot Transfer
     rect_file = os.path.join(EV_DIR, "ext_shape_rect_60_best.json")
