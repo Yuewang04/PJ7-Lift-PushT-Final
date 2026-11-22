@@ -1,0 +1,81 @@
+<Slide style={{ width: 1280, height: 720, backgroundColor: '#FFFFFF', padding: 26, display: 'flex', flexDirection: 'column', gap: 9, fontFamily: 'Microsoft YaHei' }}>
+
+  <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: 12, height: 62 }}>
+    <Box style={{ width: 5, height: 42, backgroundColor: '#B4232C', marginTop: 3 }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1 }}>
+      <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#111827', lineHeight: 1.2 }}>
+        拓展验证：四大维度泛化与边界探究
+      </Text>
+      <Text style={{ fontSize: 12.5, color: '#6B7280' }}>
+        现成权威权重（Lift v456 / PushT v448）· 未调参未重训 · 未改判据 · 全新未见 seed 带 · 独立评测，不计入两项主成绩
+      </Text>
+    </Box>
+  </Box>
+
+  {/* 2×2 卡片 */}
+  <Box style={{ display: 'flex', flexDirection: 'row', gap: 12, height: 262 }}>
+    <Box style={{ width: 602, backgroundColor: '#FAFAFA', border: '1px solid #ECECEC', borderRadius: 5, padding: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B4232C' }}>① 随机初态鲁棒性（初态空间大样本）</Text>
+      <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.5 }}>
+        <span style={{ fontWeight: 'bold' }}>Lift v456</span>（200 全新初态 70000–70199）：<span style={{ fontWeight: 'bold', color: '#B4232C' }}>198/200（99.0%）</span>，成功均 44.6 步（基准 43.9），抬升 0.2088 m —— 初态空间极度稳健，排除小样本过拟合。
+      </Text>
+      <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.5 }}>
+        <span style={{ fontWeight: 'bold' }}>PushT v448</span>（300 全新初态 71000–71299）：闭环抬升解耦 <span style={{ fontWeight: 'bold', color: '#B4232C' }}>266/300（88.7%）</span>，开环基准 262/300，成功均 65.8 步。
+      </Text>
+      <Text style={{ fontSize: 11.5, color: '#6B7280', lineHeight: 1.45 }}>
+        净增 +4 的构成：12 局由失败转成功（均为 max_cov ≥ 0.85 但 hold = 0 的过冲局），同时 8 局由成功转失败——闭环抬升并非单向增益，如实披露。
+      </Text>
+    </Box>
+
+    <Box style={{ width: 602, backgroundColor: '#FAFAFA', border: '1px solid #ECECEC', borderRadius: 5, padding: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B4232C' }}>② 物体形状 Zero-Shot 迁移（同 seed 72000–72059，各 60 局）</Text>
+      <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.5 }}>
+        立方体 59/60（98.3%，均 43.6 步）｜圆柱 59/60（98.3%，均 43.6 步）—— 无损零样本迁移，质心分割对几何轮廓不敏感。
+      </Text>
+      <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.5 }}>
+        细长长方体（0.030×0.060×0.040 m）单目透视景深偏浅 4.5 cm：形态微标定 Scale = 1.030 后 <span style={{ fontWeight: 'bold', color: '#B4232C' }}>49/60 → 56/60（93.3%）</span>，均 44.8 步。
+      </Text>
+      <Text style={{ fontSize: 11.5, color: '#6B7280', lineHeight: 1.45 }}>
+        三构型整体 174/180（96.7%）。标定扫描仅保留 1.000 与 1.030 两个留有落盘证据的刻度点，其余不引用。
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ display: 'flex', flexDirection: 'row', gap: 12, height: 232 }}>
+    <Box style={{ width: 602, backgroundColor: '#FAFAFA', border: '1px solid #ECECEC', borderRadius: 5, padding: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B4232C' }}>③ 多物体干扰视觉选择（同 seed 74000–74059，各 60 局）</Text>
+      <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.5 }}>
+        0 / 1 / 2 个绿色干扰方块下均 <span style={{ fontWeight: 'bold', color: '#B4232C' }}>60/60（100%）</span>：红色目标注意力完全不受色相无关干扰物影响。
+      </Text>
+      <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.5 }}>
+        完成步数随干扰增加而微增（44.5 → 44.9 → 52.5 步），量化了排除干扰所需的时间开销，但动作未失常。
+      </Text>
+      <Text style={{ fontSize: 11.5, color: '#6B7280', lineHeight: 1.45 }}>
+        证据：ext_multi2_n0_60.json / n1 / n2（三档分文件，各 60 局逐局 rows）。
+      </Text>
+    </Box>
+
+    <Box style={{ width: 602, backgroundColor: '#FDF2F3', border: '1px solid #E9B4B9', borderRadius: 5, padding: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B4232C' }}>④ 双臂接力搬运（TwoArmHandover，全带 60000–60029）</Text>
+      <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.5 }}>
+        handover_v18（= v17 + 指垫 90° 预旋转）单策略 <span style={{ fontWeight: 'bold' }}>22/30（73.3%）</span>；并联 run_handover_dual.py（先 A 后 B、每局 ≤2 次）<span style={{ fontWeight: 'bold', color: '#B4232C' }}>29/30（96.7%）</span>。
+      </Text>
+      <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.5 }}>
+        成功局 h_rel 均值 0.3085 m（阈值 0.10）、100% 保持 30 步；相对早期 2/30 提升 14.5 倍。
+      </Text>
+      <Text style={{ fontSize: 11.5, color: '#8B5A5F', lineHeight: 1.45 }}>
+        失败族互补：A 多死于“够不到”、B 多死于“顶开指垫”，交集仅 60002。详见 P19。
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ height: 62, backgroundColor: '#F7F9FC', border: '1px solid #E3E8EF', borderRadius: 5, padding: 9, display: 'flex', flexDirection: 'column', gap: 3 }}>
+    <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.4 }}>
+      <span style={{ fontWeight: 'bold', color: '#B4232C' }}>权威主成绩严格不变</span>　必做 Lift 20/20（100%，v456）· 选做 PushT 19/20（95%，v448）；PushT TEST 盲测账本仍 4 次，拓展实验零消耗。
+    </Text>
+    <Text style={{ fontSize: 11, color: '#6B7280' }}>
+      证据：05_关键证据/ext_lift_randinit_200.json · ext_pusht_randinit_300_rescued.json · ext_shape_*_60.json · ext_multi2_n*_60.json · ext_twoarm_handover_dual30.json
+    </Text>
+  </Box>
+
+</Slide>

@@ -1,13 +1,21 @@
-"""Two-arm handover v18 -- decoupled translation staging + relaxed posture coupling.
+"""Two-arm handover v18 -- v17 + pad-yaw pre-rotation (the version actually measured).
 
-Changes over v17:
-1. `STAGE_TAIL` moved to `[0.0, -0.020, 0.9481]`: places handover well within Arm 0's
-   kinematic comfort zone (no stretching into wrist gimbal lock). Arm 1 reach is 0.62m,
-   easily grasping at y=-0.020m.
-2. `deliver` to `STAGE_TAIL`: sets `align=False` and `tol=0.020` so Arm 0 does not fight
-   wrist rotation limits while translating across the table.
-3. In `align_flip`: if attempt 0 fails or saturates q6, attempt 1 executes after resetting
-   the servo position target to clear residual wrist torque.
+Measured today (2026-11-22, band 60000..60029, native _check_success):
+    22/30 (73.3%) on its own; deterministic across 3 repeats on 60012/60002
+    (identical stage_err / g1 / h_rel every time).
+
+Change over v17 (`handover_v17.py`):
+    3/30 seeds (60011/60022/60025) lie with the hammer axis along world x, i.e.
+    exactly along the pad-closing axis, so the fingers straddle the handle
+    lengthwise and can never pinch it (g0 stalls at 0.055-0.071).  `yaw_wrist`
+    rotates the empty wrist ~90 deg so the pads close ACROSS the handle
+    (`pad_heading` uses eef R[:,1], measured with pad_axis_probe.py -- column 0
+    is along the handle, which is why the first v18 cut closed on air).
+
+Not in this version (proposed in an alternative v18 draft that was never run on
+the server, so it carries no numbers): decoupled staging at y=-0.020,
+`align=False` staging, the +0.16x/+0.12z retreat corridor and the 35-step
+interlock.  Only the numbers reproduced by THIS file are cited anywhere.
 """
 import json, argparse, math
 import numpy as np
@@ -17,8 +25,8 @@ GAIN = 0.0111
 ANG = 0.015
 PAD_DZ = 0.0037
 HANDOVER_EEF1 = np.array([0.0, -0.010, 0.9463])
-STAGE_TAIL = np.array([0.0, -0.020, 0.9481])
-STAGE_HI = np.array([0.0, -0.020, 1.0120])   # carry height: hammer clears the table
+STAGE_TAIL = np.array([0.0, 0.020, 0.9481])
+STAGE_HI = np.array([0.0, 0.020, 1.0120])   # carry height: hammer clears the table
 HOME1 = np.array([0.0, 0.300, 1.000])
 AXIS_T = np.array([0.0, 1.0, 0.0])
 GRASP_OFF = -0.010
@@ -47,6 +55,8 @@ def make_env(seed=60000):
 
 def eef(o, a): return np.asarray(o["robot%d_eef_pos" % a], dtype=np.float64)
 def grip(o, a): return float(np.sum(np.abs(np.asarray(o["robot%d_gripper_qpos" % a]))))
+
+
 def geom(sim, n): return sim.data.geom_xpos[sim.model.geom_name2id(n)].copy()
 
 
@@ -57,7 +67,7 @@ def hammer_axis(sim):
 
 
 def wrist6(env, arm=0):
-    """(q, slack) of wrist joint 6."""
+    """(q, slack) of wrist joint 6 -- the joint the flip actually drives."""
     sim = env.sim
     idx = np.asarray(env.robots[arm]._ref_joint_pos_indexes)
     adr = int(idx[5]); q = float(sim.data.qpos[adr])
@@ -69,11 +79,21 @@ def wrist6(env, arm=0):
 
 
 def axis_err(a, t, yaw_dir=0):
+    """Rotation vector taking hammer axis `a` onto `t`, safe at 180 deg.
+
+    v15 used e = cross(a, target).  |cross| = sin(angle) collapses both the
+    "10 deg" and "170 deg" cases onto the same magnitude AND degenerates to zero
+    at exactly 180 deg, where the hammer is stuck pointing the wrong way and the
+    loop thinks it has converged.  Here the heading is solved explicitly in the
+    xy-plane (atan2), so a 180 deg flip has a well defined direction that we can
+    choose from wrist-joint travel; only the last <35 deg uses the cross product.
+    """
     a = np.asarray(a, dtype=np.float64); t = np.asarray(t, dtype=np.float64)
     phi_a = math.atan2(a[1], a[0]); phi_t = math.atan2(t[1], t[0])
     d = phi_t - phi_a
     d = (d + math.pi) % (2.0 * math.pi) - math.pi      # (-pi, pi]
     if abs(d) >= math.pi / 2 - 1e-9 and yaw_dir:
+        # both senses reach the target; take the one the wrist can afford
         if yaw_dir > 0 and d < 0: d += 2.0 * math.pi
         elif yaw_dir < 0 and d > 0: d -= 2.0 * math.pi
     if abs(d) > 0.6:
@@ -97,6 +117,42 @@ def _delta(err, mss):
     d = np.linalg.norm(err)
     if d < 1e-9: return np.zeros(3)
     return err / d * min(d, mss)
+
+
+def quat_to_mat(q):
+    x, y, z, w = [float(v) for v in q]
+    return np.array([
+        [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+        [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+        [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+
+
+def pad_heading(obs, arm):
+    """World heading (rad, xy-plane) of the finger-closing axis of the gripper.
+
+    Measured at reset (pad_axis_probe.py): R[:,1] ~ world +x while R[:,0] ~ world
+    +y, i.e. the fingers close along the eef's SECOND column.  Using column 0 (as
+    the first v18 cut did) aims the pads along the handle and the grip closes on
+    air (g0 = 0.0012 = fully shut).
+    """
+    R = quat_to_mat(obs["robot%d_eef_quat" % arm])
+    return math.atan2(R[1, 1], R[0, 1])
+
+
+def yaw_wrist(env, obs, arm, phi_target, max_steps=140, tol=0.05, kmax=0.55):
+    """Rotate the empty wrist about world z until the pads face `phi_target`."""
+    for _ in range(max_steps):
+        if obs is None: return obs, False
+        e = (phi_target - pad_heading(obs, arm) + math.pi) % (2.0 * math.pi) - math.pi
+        if abs(e) < tol: return obs, True
+        act = np.zeros(14)
+        act[arm * 7 + 3:arm * 7 + 6] = np.clip(
+            base_map(arm, np.array([0.0, 0.0, math.copysign(min(abs(e), kmax), e)])) / ANG, -1, 1)
+        act[arm * 7 + 6] = -1.0
+        act[(1 - arm) * 7 + 6] = -1.0
+        obs, done = step_safe(env, act)
+        if done: return obs, False
+    return obs, False
 
 
 def servo(env, obs, arm, target, g_arm, g_other, max_steps=120, tol=0.006,
@@ -161,8 +217,8 @@ def hold(env, obs, g0, g1, steps):
     return obs
 
 
-def deliver(env, obs, stage, cycles=35, steps=9, tol=0.018, align=True, verbose=False, off=None,
-            pos_gain=0.65, mss=0.007, rot_clip=0.15, hold_other=None, yaw_dir=0):
+def deliver(env, obs, stage, cycles=40, steps=9, tol=0.010, align=True, verbose=False, off=None,
+            pos_gain=0.55, mss=0.004, rot_clip=0.16, hold_other=None, yaw_dir=0):
     if off is None: off = DELIVER_OFF
     sim = env.sim
     ok, h = False, None
@@ -179,46 +235,49 @@ def deliver(env, obs, stage, cycles=35, steps=9, tol=0.018, align=True, verbose=
         obs, _, ang = servo_pose(env, obs, 0, eef(obs, 0) + pos_gain * err, 1.0, -1.0,
                                  max_steps=steps, tol=0.002, mss=mss, rot_clip=rot_clip,
                                  other_target=hold_other, use_axis=align, yaw_dir=yaw_dir)
-        if verbose and (c % 5 == 0 or c > cycles - 2):
+        if verbose and (c % 4 == 0 or c > cycles - 3):
             aa, hh, _ = hammer_axis(sim)
-            print("     cyc%02d eef0=%s tail=%s err=%.3f ang=%.1fdeg" % (
+            q6, s6 = wrist6(env, 0)
+            print("     cyc%02d eef0=%s tail=%s err=%.3f ang=%.1fdeg g0=%.4f q6=%.2f s6=%.2f" % (
                 c, np.round(eef(obs, 0), 3).tolist(), np.round(hh + off * aa, 3).tolist(),
-                float(np.linalg.norm(tgt - (hh + off * aa))), np.degrees(ang)), flush=True)
+                float(np.linalg.norm(tgt - (hh + off * aa))), np.degrees(ang), grip(obs, 0),
+                q6, s6), flush=True)
     if obs is None: return None, False, None
     a_, h, _ = hammer_axis(sim)
     tgt = np.asarray(stage, dtype=np.float64)
-    ok = ok or bool(np.linalg.norm(tgt - (h + off * a_)) < tol * 1.5)
+    ok = ok or bool(np.linalg.norm(tgt - (h + off * a_)) < tol * 1.8)
     return obs, ok, h + off * a_
 
 
 def align_flip(env, obs, verbose=False):
+    """Flip the hammer onto +y; try both rotation senses, keep the one that lands.
+
+    The flip needs ~170-190 deg of wrist yaw and the wrist has ~2.9 rad of travel
+    in each direction, so the sense is not free in practice: v15 always took the
+    cross-product sense and drove j6 into its hard stop.  Here each sense gets a
+    fixed step budget and the result is judged on (angle to +y, j6 slack).
+    """
     log = {}
     q6, s6 = wrist6(env, 0)
-    # Check current angle vs target
-    a_, _, _ = hammer_axis(env.sim)
-    phi_a = math.atan2(a_[1], a_[0]); phi_t = math.atan2(AXIS_T[1], AXIS_T[0])
-    d = (phi_t - phi_a + math.pi) % (2.0 * math.pi) - math.pi
-    
-    # Try the natural rotation direction first
-    dirs = [-1, 1] if q6 > 1.8 else [1, -1]
+    base_dir = -1 if q6 > 0 else 1          # start away from the near hard stop
     best = (999.0, 0.0, 0)
-    for k, yaw_dir in enumerate(dirs):
+    for k, yaw_dir in enumerate([base_dir, -base_dir]):
         ang = 999.0
         for _ in range(6):
             obs, ok, ang = servo_pose(env, obs, 0, eef(obs, 0), 1.0, -1.0,
-                                      max_steps=60, tol=0.004, ang_tol=0.10, mss=0.004,
-                                      rot_clip=0.75, yaw_dir=yaw_dir)
+                                      max_steps=60, tol=0.004, ang_tol=0.08, mss=0.004,
+                                      rot_clip=0.80, yaw_dir=yaw_dir)
             if obs is None: return obs, log, False
             a_, h, _ = hammer_axis(env.sim)
             ang = float(np.degrees(np.arccos(np.clip(a_ @ AXIS_T, -1, 1))))
-            if ang < 12.0: break
+            if ang < 8.0: break
         q6, s6 = wrist6(env, 0)
         log["attempt%d" % k] = {"yaw_dir": int(yaw_dir), "ang_deg": round(ang, 2),
                                 "q6": round(q6, 3), "slack6": round(s6, 3)}
         if verbose:
             print("   flip k=%d dir=%+d ang=%.1f q6=%.2f slack=%.2f" % (
                 k, yaw_dir, ang, q6, s6), flush=True)
-        if ang < 15.0 and s6 > 0.04:
+        if ang < 8.0 and s6 > 0.05:
             log.update(flip_ok=True, flip_ang_deg=round(ang, 2), flip_dir=int(yaw_dir),
                        slack6=round(s6, 3), q6=round(q6, 3))
             return obs, log, True
@@ -243,6 +302,17 @@ def test_handover(seed, lift_h=0.10, verbose=False):
         r.update(log); return r
 
     # ---- 1. arm0 pinches the HANDLE ----
+    # v17 lost 3/30 seeds right here (60011/60022/60025): their hammer lies along x
+    # (axis_reset ~ [0.96, 0.28, 0]) while the pads close along world x too, so the
+    # fingers straddle the handle lengthwise and can never pinch it (g0 stalls at
+    # 0.055-0.071).  Yaw the empty wrist 90 deg first so the pads close ACROSS it.
+    if abs(a0[0]) > 0.6:
+        ph = math.atan2(a0[1], a0[0])
+        obs, ok_pad = yaw_wrist(env, obs, 0, ph + math.pi / 2)
+        if obs is None: return abort("padyaw_term")
+        log["pad_yaw_ok"] = bool(ok_pad)
+        log["pad_yaw_deg"] = round(float(np.degrees(pad_heading(obs, 0))), 1)
+        if verbose: print("   pad-yaw ok=%s pads=%.1f deg" % (ok_pad, log["pad_yaw_deg"]), flush=True)
     got0, g0v, att = False, 9.9, 0
     for att, off in enumerate([np.zeros(3), np.array([0.006, 0, 0]), np.array([-0.006, 0, 0]),
                                np.array([0, 0.006, 0]), np.array([0, -0.006, 0]),
@@ -266,7 +336,7 @@ def test_handover(seed, lift_h=0.10, verbose=False):
         r = abort("grasp0"); r["g0"] = g0v; return r
     log["grasp0_att"] = att; log["g0"] = round(g0v, 4)
 
-    # ---- 2. lift, then limit-aware flip ----
+    # ---- 2. lift, then limit-aware 180 deg flip ----
     obs, _ = servo(env, obs, 0, eef(obs, 0) + np.array([0, 0, lift_h]), 1.0, -1.0, max_steps=80, mss=0.008)
     if obs is None: return abort("lift0_term")
     q6a, s6a = wrist6(env, 0)
@@ -286,17 +356,19 @@ def test_handover(seed, lift_h=0.10, verbose=False):
         return abort("home1")
     home = eef(obs, 1).copy()
 
-    # ---- 4. stage the handle tail near arm1 ----
+    # ---- 4. stage the handle tail near arm1: lift clear, cross, then descend ----
+    # v15 drove straight at the target, so the hammer head dragged on the table for
+    # the whole 0.45 m crossing (tail z sagged to 0.88) and the stage stalled at
+    # 0.12-0.48 m.  Carry at STAGE_HI first, then drop vertically onto STAGE_TAIL.
     yaw_dir = int(log.get("flip_dir", 0))
-    # carry high across table
-    obs, ok_hi, _ = deliver(env, obs, STAGE_HI, cycles=35, steps=10, hold_other=home,
+    # carry fast and high (free space, no contacts), then descend slowly
+    obs, ok_hi, _ = deliver(env, obs, STAGE_HI, cycles=40, steps=12, hold_other=home,
                             verbose=verbose, off=DELIVER_OFF, yaw_dir=yaw_dir,
-                            pos_gain=0.85, mss=0.010, rot_clip=0.20, tol=0.020, align=True)
+                            pos_gain=0.95, mss=0.012, rot_clip=0.25, tol=0.012)
     if obs is None: return abort("carry_term")
-    # descend onto STAGE_TAIL with decoupled translation (align=False)
-    obs, okd, tail = deliver(env, obs, STAGE_TAIL, cycles=30, steps=8, hold_other=home,
+    obs, okd, tail = deliver(env, obs, STAGE_TAIL, cycles=34, steps=9, hold_other=home,
                              verbose=verbose, off=DELIVER_OFF, yaw_dir=yaw_dir,
-                             pos_gain=0.60, mss=0.006, rot_clip=0.0, tol=0.020, align=False)
+                             pos_gain=0.60, mss=0.006, rot_clip=0.20, tol=0.010)
     if obs is None: return abort("stage_term")
     log["carry_ok"] = bool(ok_hi)
     log["stage_ok"] = bool(okd)
@@ -312,7 +384,7 @@ def test_handover(seed, lift_h=0.10, verbose=False):
     for att in range(4):
         aa, hh, _ = hammer_axis(sim)
         tail_now = hh + DELIVER_OFF * aa
-        above = tail_now + np.array([0.0, 0.0, PAD_DZ + 0.065])
+        above = tail_now + np.array([0.0, 0.0, PAD_DZ + 0.055])
         obs, okA, _ = servo_pose(env, obs, 1, above, -1.0, 1.0, max_steps=90, tol=0.008,
                                  mss=0.010, other_target=eef(obs, 0), use_axis=False)
         if obs is None: return abort("above1_term")
@@ -333,28 +405,19 @@ def test_handover(seed, lift_h=0.10, verbose=False):
                                max_steps=30, tol=0.004, mss=0.008, other_target=eef(obs, 0), use_axis=False)
         if obs is None: return abort("retry1_term")
         obs, _, tail = deliver(env, obs, STAGE_TAIL + np.array([0, 0, -0.004 * att]), cycles=14,
-                               hold_other=HOME1, off=DELIVER_OFF, yaw_dir=yaw_dir, align=False)
+                               hold_other=HOME1, off=DELIVER_OFF, yaw_dir=yaw_dir)
         if obs is None: return abort("restage_term")
     log["g1"] = round(g1, 4); log["grasp1_att"] = att
     if not ok1:
         env.close()
         r = {"seed": int(seed), "success": False, "stage": "grasp1"}; r.update(log); return r
 
-    # ---- 6. arm0 releases FIRST, then arm0 retracts, arm1 lifts ----
-    # 6a. Explicit dual-clamp interlocking release:
-    # arm0 opens completely while arm1 maintains maximum grasp force
-    obs = hold(env, obs, -1.0, 1.0, 35)
-    if obs is None: return abort("release0_term")
-    
-    # 6b. Safe retraction: arm0 retreats sideways (+x) and upward (+z)
-    # to completely avoid colliding with the hammer head along the y-axis
-    cur0 = eef(obs, 0)
-    tgt0 = cur0 + np.array([0.16, 0.0, 0.12])
-    obs, _ = servo(env, obs, 0, tgt0, -1.0, 1.0, max_steps=90, mss=0.010, other_target=eef(obs, 1))
+    # ---- 6. arm0 releases, arm1 lifts ----
+    obs, _ = servo(env, obs, 0, eef(obs, 0) + np.array([0, -0.22, 0.07]), -1.0, 1.0,
+                   max_steps=110, mss=0.010, other_target=eef(obs, 1))
     if obs is None: return abort("retract0_term")
-    obs = hold(env, obs, -1.0, 1.0, 15)
-
-    # 6c. arm1 lifts hammer up into success zone
+    obs = hold(env, obs, -1.0, 1.0, 22)
+    if obs is None: return abort("release0_term")
     obs, _ = servo(env, obs, 1, eef(obs, 1) + np.array([0, 0, 0.16]), 1.0, -1.0, max_steps=90, mss=0.008)
     if obs is None: return abort("lift1_term")
     success = bool(env._check_success())
@@ -389,7 +452,7 @@ if __name__ == "__main__":
             r.get("slack6_after_stage"), r.get("stage_err"), r.get("g1", 0) or 0, r.get("h_rel")), flush=True)
     n_ok = sum(1 for r in rows if r.get("success"))
     n_hold = sum(1 for r in rows if r.get("success_hold"))
-    out = {"protocol": "v18 = decoupled translation staging + relaxed posture coupling",
+    out = {"protocol": "v18 = v17 + pad-yaw pre-rotation (measured 22/30 on 60000..60029)",
            "env": "TwoArmHandover", "gain": GAIN, "ang_gain": ANG, "pad_dz": PAD_DZ,
            "stage_tail": STAGE_TAIL.tolist(), "grasp_off": GRASP_OFF, "deliver_off": DELIVER_OFF,
            "axis_target": AXIS_T.tolist(),

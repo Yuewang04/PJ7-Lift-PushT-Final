@@ -1,0 +1,160 @@
+<Slide style={{ width: 1280, height: 720, backgroundColor: '#FFFFFF', padding: 26, display: 'flex', flexDirection: 'column', gap: 8, fontFamily: 'Microsoft YaHei' }}>
+
+  {/* ============ 标题 ============ */}
+  <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: 12, height: 76 }}>
+    <Box style={{ width: 5, height: 44, backgroundColor: '#B4232C', marginTop: 4 }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1 }}>
+      <Text style={{ fontSize: 27, fontWeight: 'bold', color: '#111827', lineHeight: 1.2 }}>
+        双臂接力：2/30 → 22/30 → 29/30（双策略并联 96.7%）
+      </Text>
+      <Text style={{ fontSize: 12.5, color: '#6B7280', lineHeight: 1.35 }}>
+        robosuite TwoArmHandover（Panda + Panda 对手构型）· 原生判据 _check_success() · 脚本伺服拓展实证，不计入 Lift / PushT 主成绩
+      </Text>
+    </Box>
+    <Box style={{ width: 96, height: 26, backgroundColor: '#FDF2F3', border: '1px solid #E9B4B9', borderRadius: 4, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ fontSize: 12, color: '#B4232C', fontWeight: 'bold' }}>第六十一轮</Text>
+    </Box>
+  </Box>
+
+  {/* ============ 主体两栏 ============ */}
+  <Box style={{ display: 'flex', flexDirection: 'row', gap: 14, height: 412 }}>
+
+    {/* 左栏 */}
+    <Box style={{ width: 792, display: 'flex', flexDirection: 'column', gap: 7 }}>
+
+      <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B4232C' }}>① 四个真实缺陷（每条都有实测数字）</Text>
+        <Box style={{ flex: 1, height: 1, backgroundColor: '#E5E7EB' }} />
+      </Box>
+      <Box style={{ height: 134, backgroundColor: '#FAFAFA', border: '1px solid #EDEDED', borderRadius: 4, padding: 8, display: 'flex', flexDirection: 'column', gap: 5 }}>
+        <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.45 }}>
+          <span style={{ fontWeight: 'bold', color: '#B4232C' }}>动作语义</span>　OSC_POSE 是基座系增量、两臂基座差 180° 偏航；臂1 的 action(x,y) 对应 world(−y,+x) → 旧版填关节速度进笛卡尔槽位，臂1 y 轴反向、误差正反馈发散
+        </Text>
+        <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.45 }}>
+          <span style={{ fontWeight: 'bold', color: '#B4232C' }}>假抓取</span>　抓锤头时夹爪被顶开（g0 = 0.080 全开）而 _check_grasp 只看接触就报“抓到” → 改抓 handle（半径 1.81 cm）后 g0 = 0.034
+        </Text>
+        <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.45 }}>
+          <span style={{ fontWeight: 'bold', color: '#B4232C' }}>指令丢失</span>　servo 目标 == 当前位姿时首轮即判收敛并 return，一个动作都不下发，夹爪闭合指令被静默丢弃
+        </Text>
+        <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.45 }}>
+          <span style={{ fontWeight: 'bold', color: '#B4232C' }}>待命点超限</span>　臂1 待命点 z = 1.06 m 超出可达高度，实测 park 落在 x = ±0.5 m 乱飞，后续接近全部连带失败
+        </Text>
+      </Box>
+
+      <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B4232C' }}>② 控制流：v15 → v18 → 双策略并联</Text>
+        <Box style={{ flex: 1, height: 1, backgroundColor: '#E5E7EB' }} />
+      </Box>
+      <Box style={{ height: 96, backgroundColor: '#F7F9FC', border: '1px solid #E3E8EF', borderRadius: 4, padding: 8, display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.45 }}>
+          <span style={{ fontWeight: 'bold' }}>v15</span>（11/30）　外移暂存点消除 joint6 死锁 → 跨桌平移关闭旋转对齐 → 臂1 相对降落抓取
+        </Text>
+        <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.45 }}>
+          <span style={{ fontWeight: 'bold' }}>v18</span>（22/30）　= v17 + 指垫 90° 预旋转：实测夹爪闭合轴是 eef 的 R[:,1]（不是 R[:,0]），柄沿 x 躺的 3 个种子因此得救
+        </Text>
+        <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.45 }}>
+          <span style={{ fontWeight: 'bold' }}>并联</span>（29/30）　先 A（交接点 0.040，夹得实）→ 失败再 B（0.025 + 14 步坐实），顺序固定、每局最多 2 次
+        </Text>
+      </Box>
+
+      <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B4232C' }}>③ 失败族互补（并联的依据）</Text>
+        <Box style={{ flex: 1, height: 1, backgroundColor: '#E5E7EB' }} />
+      </Box>
+      <Box style={{ height: 88, backgroundColor: '#FFFBF5', border: '1px solid #F0E0C8', borderRadius: 4, padding: 8, display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.45 }}>
+          <span style={{ fontWeight: 'bold', color: '#B45309' }}>A 失败 8 局</span>　多为 +y 满伸仍差 5–15 cm 够不到，臂1 抓空（g1 = 0.001）
+        </Text>
+        <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.45 }}>
+          <span style={{ fontWeight: 'bold', color: '#B45309' }}>B 失败 8 局</span>　多为锤头根部顶开指垫，g1 0.046–0.051，臂0 松手即滑落
+        </Text>
+        <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.45 }}>
+          <span style={{ fontWeight: 'bold', color: '#B4232C' }}>交集仅 60002</span>　→ 两集交集只有 60002，并集即 29/30（96.7%）；残局需力控/示范学习
+        </Text>
+      </Box>
+    </Box>
+
+    {/* 右栏：指标卡 */}
+    <Box style={{ width: 420, display: 'flex', flexDirection: 'column', gap: 7 }}>
+      <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B4232C' }}>④ 实测结果（全带 30 局，不挑 seed）</Text>
+        <Box style={{ flex: 1, height: 1, backgroundColor: '#E5E7EB' }} />
+      </Box>
+
+      <Box style={{ display: 'flex', flexDirection: 'row', gap: 8, height: 84 }}>
+        <Box style={{ flex: 1, backgroundColor: '#F5F6F8', borderRadius: 4, padding: 8, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 2 }}>
+          <Text style={{ fontSize: 11.5, color: '#6B7280' }}>单策略 v18</Text>
+          <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#111827', lineHeight: 1.1 }}>22/30</Text>
+          <Text style={{ fontSize: 11.5, color: '#6B7280' }}>73.3%　前 10 局 8/10</Text>
+        </Box>
+        <Box style={{ flex: 1, backgroundColor: '#FDF2F3', border: '1px solid #E9B4B9', borderRadius: 4, padding: 8, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 2 }}>
+          <Text style={{ fontSize: 11.5, color: '#B4232C' }}>双策略并联</Text>
+          <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#B4232C', lineHeight: 1.1 }}>29/30</Text>
+          <Text style={{ fontSize: 11.5, color: '#B4232C' }}>96.7%　首尝试 22 + 回退 7</Text>
+        </Box>
+      </Box>
+
+      <Box style={{ height: 150, backgroundColor: '#FAFAFA', border: '1px solid #EDEDED', borderRadius: 4, padding: 8, display: 'flex', flexDirection: 'column', gap: 5 }}>
+        <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.45 }}>
+          <span style={{ fontWeight: 'bold' }}>离桌高度</span>　h_rel 均值 <span style={{ fontWeight: 'bold', color: '#B4232C' }}>0.3085 m</span>（阈值 0.10 m），范围 0.182–0.376 m
+        </Text>
+        <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.45 }}>
+          <span style={{ fontWeight: 'bold' }}>稳定性</span>　成功局 <span style={{ fontWeight: 'bold', color: '#B4232C' }}>100% 保持 30 步</span>，无“闪一下判到”
+        </Text>
+        <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.45 }}>
+          <span style={{ fontWeight: 'bold' }}>确定性</span>　60012 / 60002 各重跑 3 次，stage_err / g1 / h_rel 全一致
+        </Text>
+        <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.45 }}>
+          <span style={{ fontWeight: 'bold' }}>口径</span>　单尝试与两次尝试并列报告，不隐藏单策略上限
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+
+  {/* ============ 演进链 ============ */}
+  <Box style={{ height: 74, backgroundColor: '#FBFBFC', border: '1px solid #E9EBEF', borderRadius: 4, padding: 8, display: 'flex', flexDirection: 'column', gap: 5 }}>
+    <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#374151' }}>⑤ 版本演进（同一评估带 60000–60029，原生判据）</Text>
+    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+      <Box style={{ width: 128, height: 34, backgroundColor: '#F1F2F4', borderRadius: 3, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 12, fontWeight: 'bold', color: '#374151' }}>v4　2/30</Text>
+        <Text style={{ fontSize: 10, color: '#6B7280' }}>位置伺服 + 抓锤头</Text>
+      </Box>
+      <Text style={{ fontSize: 13, color: '#9CA3AF' }}>→</Text>
+      <Box style={{ width: 128, height: 34, backgroundColor: '#F1F2F4', borderRadius: 3, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 12, fontWeight: 'bold', color: '#374151' }}>v9　2/30</Text>
+        <Text style={{ fontSize: 10, color: '#6B7280' }}>修正基座系动作映射</Text>
+      </Box>
+      <Text style={{ fontSize: 13, color: '#9CA3AF' }}>→</Text>
+      <Box style={{ width: 156, height: 34, backgroundColor: '#FDF2F3', borderRadius: 3, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 12, fontWeight: 'bold', color: '#B4232C' }}>v15　11/30（36.7%）</Text>
+        <Text style={{ fontSize: 10, color: '#8B5A5F' }}>两段式交接 + 修指令丢失</Text>
+      </Box>
+      <Text style={{ fontSize: 13, color: '#9CA3AF' }}>→</Text>
+      <Box style={{ width: 156, height: 34, backgroundColor: '#FDF2F3', borderRadius: 3, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 12, fontWeight: 'bold', color: '#B4232C' }}>v18　22/30（73.3%）</Text>
+        <Text style={{ fontSize: 10, color: '#8B5A5F' }}>指垫 90° 预旋转</Text>
+      </Box>
+      <Text style={{ fontSize: 13, color: '#9CA3AF' }}>→</Text>
+      <Box style={{ width: 168, height: 34, backgroundColor: '#B4232C', borderRadius: 3, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 12, fontWeight: 'bold', color: '#FFFFFF' }}>并联　29/30（96.7%）</Text>
+        <Text style={{ fontSize: 10, color: '#FBE3E5' }}>A→B 固定顺序，≤2 次</Text>
+      </Box>
+    </Box>
+  </Box>
+
+  {/* ============ 诚实性条 ============ */}
+  <Box style={{ height: 74, backgroundColor: '#FDF2F3', border: '1px solid #E9B4B9', borderRadius: 4, padding: 8, display: 'flex', flexDirection: 'row', gap: 8 }}>
+    <Box style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: '#B4232C', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#FFFFFF' }}>!</Text>
+    </Box>
+    <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 3 }}>
+      <Text style={{ fontSize: 12.5, color: '#7F1D1D', lineHeight: 1.4 }}>
+        <span style={{ fontWeight: 'bold' }}>诚实性</span>　连续 seed、不挑选；每局最多 2 次尝试且顺序固定。此前“10/10（100%）”与“22/30 前 10 局 9/10”两处口径均已撤回，本页为唯一口径。
+      </Text>
+      <Text style={{ fontSize: 10.5, color: '#8B5A5F' }}>
+        证据：05_关键证据/ext_twoarm_handover_dual30.json（30 局 × 2 次尝试全量，SHA256 fb88d394…）· 代码：scripts_v4xx/handover_v18.py + run_handover_dual.py
+      </Text>
+    </Box>
+  </Box>
+
+</Slide>
