@@ -25,28 +25,9 @@ jobs:
           # 这样 Windows 工作区的 CRLF 不会再把 CI 误判成"复现失败"。
           python "03_代码与复现/rebuild_manifest.py" --check
 
-      - name: Verify Official Benchmark Reproduction Scores
+      - name: Verify All 10 Benchmark Reproduction Scores
         run: |
-          python -c "
-          import json, statistics as st
-          d = json.load(open('05_关键证据/v456_blind_test.json', encoding='utf-8'))
-          ok = [r for r in d['rollouts'] if r['success']]
-          lift_acc = len(ok) / len(d['rollouts'])
-          lift_mean_steps = round(st.mean(r['steps'] for r in ok), 1)
-          print(f'Lift: {len(ok)}/{len(d[\"rollouts\"])} ({lift_acc*100:.1f}%), mean_steps: {lift_mean_steps}')
-          assert len(ok) == 20, f'Expected 20 successes, got {len(ok)}'
-          assert lift_mean_steps == 43.9, f'Expected 43.9 mean steps, got {lift_mean_steps}'
-
-          p = json.load(open('03_代码与复现/single_env_rebuild/eval_pusht_single_v448.json', encoding='utf-8'))['results']['act_pusht_v448_temp2_48k_h2']
-          rows = p['rows']
-          ok_p = [r for r in rows if r['success']]
-          pusht_acc = len(ok_p) / len(rows)
-          pusht_mean_steps = round(st.mean(r['steps'] for r in ok_p), 1)
-          print(f'PushT: {len(ok_p)}/{len(rows)} ({pusht_acc*100:.1f}%), mean_steps: {pusht_mean_steps}')
-          assert len(ok_p) == 19, f'Expected 19 successes, got {len(ok_p)}'
-          assert pusht_mean_steps == 60.7, f'Expected 60.7 mean steps, got {pusht_mean_steps}'
-          print('Official Benchmark Scores Verification PASSED!')
-          "
+          python "03_代码与复现/scripts_v4xx/verify_all_benchmarks.py"
 
       - name: Python Syntax Compilation Check
         run: |

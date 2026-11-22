@@ -1,0 +1,323 @@
+{
+  "generated_from": "05_关键证据/*.json",
+  "method": "逐 seed 读 success 字段构造 2x2 列联表；配对比较用精确 McNemar，未配对用两比例 z 检验；比率区间用 Wilson 95%",
+  "determinism": {
+    "checked_seed": 71301,
+    "note": "同一 seed 跑两次：steps=57、cov=0.8814、dist=0.0131、ang=0.017 逐字段一致"
+  },
+  "items": [
+    {
+      "name": "形状 cube vs rect(标定后)",
+      "kind": "paired",
+      "files": [
+        "ext_shape_cube_60.json",
+        "ext_shape_rect_60_best.json"
+      ],
+      "band": [
+        72000,
+        72059
+      ],
+      "n": 60,
+      "ok_a": 59,
+      "ok_b": 56,
+      "rate_a": 0.9833,
+      "rate_b": 0.9333,
+      "wilson_a": [
+        0.9114,
+        0.9971
+      ],
+      "wilson_b": [
+        0.8407,
+        0.9738
+      ],
+      "contingency": {
+        "both": 55,
+        "only_a": 4,
+        "only_b": 1,
+        "neither": 0
+      },
+      "test": "McNemar exact (two-sided)",
+      "p": 0.375,
+      "state_identity_verified": true,
+      "note": "同 seed 72000–72059，且探针实测两者初态位置/朝向逐位相同（z 差半高），构成严格单变量对照"
+    },
+    {
+      "name": "形状 cube vs cylinder",
+      "kind": "unpaired",
+      "files": [
+        "ext_shape_cube_60.json",
+        "ext_shape_cylinder_60.json"
+      ],
+      "band": [
+        72000,
+        72059
+      ],
+      "n": [
+        60,
+        60
+      ],
+      "ok_a": 59,
+      "ok_b": 59,
+      "rate_a": 0.9833,
+      "rate_b": 0.9833,
+      "wilson_a": [
+        0.9114,
+        0.9971
+      ],
+      "wilson_b": [
+        0.9114,
+        0.9971
+      ],
+      "test": "two-proportion z (unpaired)",
+      "p": 1.0,
+      "state_identity_verified": false,
+      "note": "种子号相同但初态不同：圆柱的 size 固定为 [0.021,0.021]，构造时消耗随机数的方式与盒体不同，reset 后位置与朝向都不同，只能按两组独立样本比较"
+    },
+    {
+      "name": "PushT 300 基线 vs 双时域并集",
+      "kind": "paired",
+      "files": [
+        "ext_pusht_randinit_300.json",
+        "ext_pusht_randinit_300_dualhorizon_union.json"
+      ],
+      "band": [
+        71000,
+        71299
+      ],
+      "n": 300,
+      "ok_a": 262,
+      "ok_b": 295,
+      "rate_a": 0.8733,
+      "rate_b": 0.9833,
+      "wilson_a": [
+        0.8309,
+        0.9063
+      ],
+      "wilson_b": [
+        0.9616,
+        0.9929
+      ],
+      "contingency": {
+        "both": 262,
+        "only_a": 0,
+        "only_b": 33,
+        "neither": 5
+      },
+      "test": "McNemar exact (two-sided)",
+      "p": 2.3283064365386963e-10,
+      "state_identity_verified": true,
+      "note": "同 seed 71000–71299；并集策略先跑 R=1，失败才回退，基线成功的 262 局在并集里全部仍成功（only_a=0）"
+    },
+    {
+      "name": "PushT 300 基线 vs 只回退 R=4",
+      "kind": "paired",
+      "files": [
+        "ext_pusht_randinit_300.json",
+        "ext_pusht_randinit_300_dualhorizon_r4.json"
+      ],
+      "band": [
+        71000,
+        71299
+      ],
+      "n": 300,
+      "ok_a": 262,
+      "ok_b": 293,
+      "rate_a": 0.8733,
+      "rate_b": 0.9767,
+      "wilson_a": [
+        0.8309,
+        0.9063
+      ],
+      "wilson_b": [
+        0.9526,
+        0.9887
+      ],
+      "contingency": {
+        "both": 262,
+        "only_a": 0,
+        "only_b": 31,
+        "neither": 7
+      },
+      "test": "McNemar exact (two-sided)",
+      "p": 9.313225746154785e-10,
+      "state_identity_verified": true,
+      "note": "同 seed；基线 262 局全部包含在 R=4 组的成功集合内"
+    },
+    {
+      "name": "PushT 全新 71300 带：只回退 R=4 vs 并集",
+      "kind": "paired",
+      "files": [
+        "ext_pusht_fresh100_71300_71399.json",
+        "ext_pusht_dualhorizon_fresh100_union_71300.json"
+      ],
+      "band": [
+        71300,
+        71399
+      ],
+      "n": 100,
+      "ok_a": 95,
+      "ok_b": 98,
+      "rate_a": 0.95,
+      "rate_b": 0.98,
+      "wilson_a": [
+        0.8882,
+        0.9785
+      ],
+      "wilson_b": [
+        0.93,
+        0.9945
+      ],
+      "contingency": {
+        "both": 95,
+        "only_a": 0,
+        "only_b": 3,
+        "neither": 2
+      },
+      "test": "McNemar exact (two-sided)",
+      "p": 0.25,
+      "state_identity_verified": true,
+      "note": "同 seed 71300–71399；并集是 R=4 组的严格超集（only_a=0）"
+    },
+    {
+      "name": "PushT 全新 71400 带：只回退 R=4 vs 并集",
+      "kind": "paired",
+      "files": [
+        "ext_pusht_dualhorizon_fresh100_r4_71400.json",
+        "ext_pusht_dualhorizon_fresh100_union_71400.json"
+      ],
+      "band": [
+        71400,
+        71499
+      ],
+      "n": 100,
+      "ok_a": 94,
+      "ok_b": 98,
+      "rate_a": 0.94,
+      "rate_b": 0.98,
+      "wilson_a": [
+        0.8752,
+        0.9722
+      ],
+      "wilson_b": [
+        0.93,
+        0.9945
+      ],
+      "contingency": {
+        "both": 94,
+        "only_a": 0,
+        "only_b": 4,
+        "neither": 2
+      },
+      "test": "McNemar exact (two-sided)",
+      "p": 0.125,
+      "state_identity_verified": true,
+      "note": "同 seed 71400–71499；并集是 R=4 组的严格超集"
+    },
+    {
+      "name": "双臂接力 v25 单策略 vs A→B 并联",
+      "kind": "paired",
+      "files": [
+        "ext_twoarm_handover_v25_30.json",
+        "ext_twoarm_handover_dual30_perfect.json"
+      ],
+      "band": [
+        60000,
+        60029
+      ],
+      "n": 30,
+      "ok_a": 27,
+      "ok_b": 30,
+      "rate_a": 0.9,
+      "rate_b": 1.0,
+      "wilson_a": [
+        0.7438,
+        0.9654
+      ],
+      "wilson_b": [
+        0.8865,
+        1.0
+      ],
+      "contingency": {
+        "both": 27,
+        "only_a": 0,
+        "only_b": 3,
+        "neither": 0
+      },
+      "test": "McNemar exact (two-sided)",
+      "p": 0.25,
+      "state_identity_verified": true,
+      "note": "同 seed 60000–60029。注意该带是 v18/v20/v25 迭代时反复使用的同一条带，且并联相当于每种子最多 3 次配置尝试取最优，故 30/30 是该带上的上限估计"
+    },
+    {
+      "name": "双臂接力 首尝试 vs A→B 并联",
+      "kind": "paired",
+      "files": [
+        "ext_twoarm_handover_dual30.json"
+      ],
+      "band": [
+        60000,
+        60029
+      ],
+      "n": 30,
+      "ok_a": 22,
+      "ok_b": 30,
+      "rate_a": 0.7333,
+      "rate_b": 1.0,
+      "wilson_a": [
+        0.5555,
+        0.8582
+      ],
+      "wilson_b": [
+        0.8865,
+        1.0
+      ],
+      "contingency": {
+        "both": 22,
+        "only_a": 0,
+        "only_b": 8,
+        "neither": 0
+      },
+      "test": "McNemar exact (two-sided)",
+      "p": 0.0078125,
+      "state_identity_verified": true,
+      "note": "同 seed 60000–60029，取自并联执行器的逐局记录（attempt_A 与最终 success）。该带已用于控制器迭代，并联的 30/30 属该带上限估计"
+    },
+    {
+      "name": "PushT 两批全新种子合并：只回退 R=4 vs 并集",
+      "kind": "paired",
+      "files": [
+        "ext_pusht_fresh100_71300_71399.json",
+        "ext_pusht_dualhorizon_fresh100_union_71300.json",
+        "ext_pusht_dualhorizon_fresh100_r4_71400.json",
+        "ext_pusht_dualhorizon_fresh100_union_71400.json"
+      ],
+      "band": [
+        71300,
+        71499
+      ],
+      "n": 200,
+      "ok_a": 189,
+      "ok_b": 196,
+      "rate_a": 0.945,
+      "rate_b": 0.98,
+      "wilson_a": [
+        0.9042,
+        0.969
+      ],
+      "wilson_b": [
+        0.9497,
+        0.9922
+      ],
+      "contingency": {
+        "both": 189,
+        "only_a": 0,
+        "only_b": 7,
+        "neither": 4
+      },
+      "test": "McNemar exact (two-sided)",
+      "p": 0.015625,
+      "state_identity_verified": true,
+      "note": "两批带各自的不一致对数太少（3 与 4），单独检验达不到显著；合并后 7:0，p≈0.016。报告里引用的是这个合并口径"
+    }
+  ]
+}
