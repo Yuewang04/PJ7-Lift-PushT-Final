@@ -41,6 +41,12 @@ def assertions() -> list[tuple[str, str, object, object]]:
         ("T06", "PushT TEST 局数", pt_res["n_total"], 20),
         ("T06", "PushT TEST 成功局数", pt_res["n_ok"], 19),
     ]
+    # v480 数据层方案新带证伪(第七十六轮): winner 28 < 锚 29, 支撑"不消耗TEST"
+    v480repl = load("05_关键证据/ext_v480_fresh_band_replication.json")
+    out += [
+        ("T06", "v480 新带 EDGE_s2222 成功数（证伪）", v480repl["fresh_band"]["EDGE_s2222"]["n_ok"], 28),
+        ("T06", "v480 新带 ANCHOR_v448 成功数（对照）", v480repl["fresh_band"]["ANCHOR_v448"]["n_ok"], 29),
+    ]
 
     lift_rand = load("05_关键证据/ext_lift_randinit_200.json")["summaries"]
     out += [

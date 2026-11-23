@@ -152,7 +152,7 @@ for i, s in enumerate([
 
 # ---------- 页脚 ----------
 txt(0.5, 0.028,
-    "成绩口径零改动 · 全部证据可点开 · CI 每次 push 自动核验 20 项任务 + 23 个权威数字",
+    "成绩口径零改动 · 全部证据可点开 · CI 每次 push 自动核验 20 项任务 + 25 个权威数字",
     10, MUTED, ha="center")
 
 out = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
