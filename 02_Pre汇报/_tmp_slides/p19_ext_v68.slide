@@ -1,0 +1,81 @@
+<Slide style={{ width: 1280, height: 720, backgroundColor: '#FFFFFF', padding: 24, display: 'flex', flexDirection: 'column', gap: 8, fontFamily: 'Microsoft YaHei' }}>
+
+  <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: 12, height: 58 }}>
+    <Box style={{ width: 5, height: 40, backgroundColor: '#B4232C', marginTop: 3 }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', gap: 3, flex: 1 }}>
+      <Text style={{ fontSize: 25, fontWeight: 'bold', color: '#111827', lineHeight: 1.2 }}>
+        拓展验证：四大维度泛化与边界探究
+      </Text>
+      <Text style={{ fontSize: 12, color: '#6B7280' }}>
+        现成权威权重（Lift v456 / PushT v448）· 未调参未重训 · 未改判据 · 全新未见 seed 带 · 独立评测，不计入两项主成绩
+      </Text>
+    </Box>
+  </Box>
+
+  {/* 2×2 卡片 */}
+  <Box style={{ display: 'flex', flexDirection: 'row', gap: 11, height: 250 }}>
+    <Box style={{ width: 603, backgroundColor: '#FAFAFA', border: '1px solid #ECECEC', borderRadius: 5, padding: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B4232C' }}>① 随机初态鲁棒性（初态空间大样本）</Text>
+      <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.5 }}>
+        <span style={{ fontWeight: 'bold' }}>Lift v456</span>（200 全新初态 70000–70199）：<span style={{ fontWeight: 'bold', color: '#B4232C' }}>198/200（99.0%）</span>，成功均 44.6 步（基准 43.9），抬升 0.2088 m —— 初态空间极度稳健，排除小样本过拟合。
+      </Text>
+      <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.5 }}>
+        <span style={{ fontWeight: 'bold' }}>PushT v448</span>（两批全新初态 71300–71499，各 100 局）：R=1 失败依次回退 R=3、R=4，两批各 98/100，合计 <span style={{ fontWeight: 'bold', color: '#B4232C' }}>196/200（98.0%）</span>；只回退 R=4 的对照为 189/200，逐种子配对并集只赢不输（7:0）。
+      </Text>
+      <Text style={{ fontSize: 11, color: '#6B7280', lineHeight: 1.4 }}>
+        控制机理：单步高频重规划导致终端抖动极限环；长动作块时域滤波提供连贯推击动量。300 带上事后挑档位得到的 293/300 属同带拟合，只作机制说明不作成绩。
+      </Text>
+    </Box>
+
+    <Box style={{ width: 603, backgroundColor: '#FAFAFA', border: '1px solid #ECECEC', borderRadius: 5, padding: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B4232C' }}>② 物体形状泛化：数据层混合重训（位姿锁定·三形状各三带配对）</Text>
+      <Text style={{ fontSize: 12, color: '#1F2937', lineHeight: 1.45 }}>
+        <span style={{ fontWeight: 'bold' }}>cylinder 是短板</span>：推理侧门控全部无效 → 采 30 条圆柱教师示范，与 cube 混合微调（warm-start v456，3000 步）。<span style={{ fontWeight: 'bold', color: '#B4232C' }}>cylinder 三带 69/90 → 90/90（100%）</span>：全新盲测带 72400 由 21 升 30/30，8 个失败局全部救回（原 max_lift=0 的提前抬升抓空）。
+      </Text>
+      <Text style={{ fontSize: 12, color: '#1F2937', lineHeight: 1.45 }}>
+        三形状合计 <span style={{ fontWeight: 'bold', color: '#B4232C' }}>242/270 → 268/270（99.3%）</span>：cube 88/90、cylinder 90/90、rect 90/90，单个 checkpoint。<span style={{ fontWeight: 'bold' }}>关键负结果</span>：再加 rect 数据反而使 cube 崩至 13/30（6000 步仅回到 25/30）→ 同为长方体的 cube 与 rect 表征竞争，故取 cube+cylinder 方案。
+      </Text>
+      <Text style={{ fontSize: 10.5, color: '#6B7280', lineHeight: 1.35 }}>
+        口径分形状：cube/cylinder 用 gripfb、rect 用 antistall25（历史标准），不得说成单一口径；证据 ext_v482_shape_generality_paired.json（SHA d93534dc…）。
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ display: 'flex', flexDirection: 'row', gap: 11, height: 224 }}>
+    <Box style={{ width: 603, backgroundColor: '#FAFAFA', border: '1px solid #ECECEC', borderRadius: 5, padding: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B4232C' }}>③ 多物体干扰视觉选择（同 seed 74000–74059，各 60 局）</Text>
+      <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.5 }}>
+        0 / 1 / 2 个绿色干扰方块下均 <span style={{ fontWeight: 'bold', color: '#B4232C' }}>60/60（100%）</span>：红色目标注意力完全不受色相无关干扰物影响。
+      </Text>
+      <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.5 }}>
+        完成步数随干扰增加而微增（44.5 → 44.9 → 52.5 步），量化了排除干扰所需的时间开销，但动作未失常。属天花板效应，未观察到退化。
+      </Text>
+      <Text style={{ fontSize: 11, color: '#6B7280', lineHeight: 1.4 }}>
+        证据：ext_multi2_n0_60.json / n1 / n2（三档分文件，各 60 局逐局 rows）。
+      </Text>
+    </Box>
+
+    <Box style={{ width: 603, backgroundColor: '#FDF2F3', border: '1px solid #E9B4B9', borderRadius: 5, padding: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 14, fontWeight: 'bold', color: '#B4232C' }}>④ 双臂接力搬运（TwoArmHandover）</Text>
+      <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.5 }}>
+        <span style={{ fontWeight: 'bold' }}>原带 60000–60029 端到端 30/30（上限）</span>：v18 首尝试 22 + v25 回退补 8，成功局 100% 保持 30 步、h_rel 0.3094 m。
+      </Text>
+      <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.5 }}>
+        <span style={{ fontWeight: 'bold' }}>全新带 60100–60129 为 28/30（93.3%，泛化口径）</span>；两批 60 局并联 58/60。30/30 仅该带上限，<span style={{ color: '#B45309' }}>不宣称泛化 100%</span>。
+      </Text>
+      <Text style={{ fontSize: 11, color: '#8B5A5F', lineHeight: 1.4 }}>
+        证据：dual30_e2e.json（SHA 9737c8bb…）、newband_60100.json（SHA 78f5e6bc…）；详见下一页完整机制与控制流。
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ height: 92, backgroundColor: '#F7F9FC', border: '1px solid #E3E8EF', borderRadius: 5, padding: 9, display: 'flex', flexDirection: 'column', gap: 4 }}>
+    <Text style={{ fontSize: 12.5, color: '#1F2937', lineHeight: 1.4 }}>
+      <span style={{ fontWeight: 'bold', color: '#B4232C' }}>权威主成绩严格不变</span>　必做 Lift 20/20（100%，v456）· 选做 PushT 19/20（95%，v448，预注册盲测）。双时域回退在固定带重测 20/20 属该带第 5 次使用、规则事后定、<span style={{ fontWeight: 'bold' }}>不计入主成绩</span>；PushT TEST 正式盲测账本 4 次，拓展实验零消耗。
+    </Text>
+    <Text style={{ fontSize: 11, color: '#6B7280', lineHeight: 1.35 }}>
+      证据：05_关键证据/ext_lift_randinit_200.json · ext_pusht_randinit_300_dualhorizon_r4.json · ext_pusht_dualhorizon_fresh100_union_*.json · ext_v482_shape_generality_paired.json · ext_multi2_n*_60.json · ext_twoarm_handover_dual30_e2e.json
+    </Text>
+  </Box>
+
+</Slide>

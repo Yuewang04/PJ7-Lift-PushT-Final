@@ -50,3 +50,37 @@
 === boot pid=33832 ts=2026-11-22 20:45:00.114 cwd=D:\机器学习\PJ7_Final_Clean\02_Pre汇报 argv=C:\Users\22245\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl PJ7_v3_Pre_答辩版_15p.pptx --dsl-file _tmp_slides/p18_ext.slide --page-index 18 ===
 [2026-11-22 20:45:00.112] [INFO ] [pid=33832] [server-url] baseUrl=http://127.0.0.1:39099 source=env
 [2026-11-22 20:45:00.151] [INFO ] [pid=33832] [slide-version] fileId=73F697AC version=0 filePath=D:\机器学习\PJ7_Final_Clean\02_Pre汇报\PJ7_v3_Pre_答辩版_15p.pptx
+=== boot pid=19932 ts=2026-11-23 14:18:18.173 cwd=D:\机器学习\PJ7_Final_Clean\02_Pre汇报 argv=C:\Users\22245\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl PJ7_v3_Pre_答辩版_15p.pptx --dsl-file _tmp_slides/p20_handover_v66.slide --page-index 19 ===
+[2026-11-23 14:18:18.171] [INFO ] [pid=19932] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:18:18.235] [ERROR] [pid=19932] [http] editorStatus http 404 url=http://127.0.0.1:39099/localapi/editor/status req={"file_path":"D:\\机器学习\\PJ7_Final_Clean\\02_Pre汇报\\PJ7_v3_Pre_答辩版_15p.pptx"} resp={"code":-1,"message":"no editor open for file_path=D:\\机器学习\\PJ7_Final_Clean\\02_Pre汇报\\PJ7_v3_Pre_答辩版_15p.pptx"} ms=46
+[2026-11-23 14:18:18.238] [WARN ] [pid=19932] [slide-version] no editor for filePath=D:\机器学习\PJ7_Final_Clean\02_Pre汇报\PJ7_v3_Pre_答辩版_15p.pptx, trigger reopen
+[2026-11-23 14:18:18.261] [ERROR] [pid=19932] [http] editorStatus http 404 url=http://127.0.0.1:39099/localapi/editor/status req={"file_path":"D:\\机器学习\\PJ7_Final_Clean\\02_Pre汇报\\PJ7_v3_Pre_答辩版_15p.pptx"} resp={"code":-1,"message":"no editor open for file_path=D:\\机器学习\\PJ7_Final_Clean\\02_Pre汇报\\PJ7_v3_Pre_答辩版_15p.pptx"} ms=20
+[2026-11-23 14:18:18.264] [INFO ] [pid=19932] [open-file] open send url=http://127.0.0.1:39099/localapi/open filePath=D:\机器学习\PJ7_Final_Clean\02_Pre汇报\PJ7_v3_Pre_答辩版_15p.pptx
+[2026-11-23 14:18:18.420] [INFO ] [pid=19932] [open-file] open ok fileId=181EC07B fileType=slide filePath=D:\机器学习\PJ7_Final_Clean\02_Pre汇报\PJ7_v3_Pre_答辩版_15p.pptx ms=154
+[2026-11-23 14:18:18.433] [INFO ] [pid=19932] [slide-version] fileId=181EC07B version=0 filePath=D:\机器学习\PJ7_Final_Clean\02_Pre汇报\PJ7_v3_Pre_答辩版_15p.pptx
+=== boot pid=20132 ts=2026-11-23 14:18:27.786 cwd=D:\机器学习\PJ7_Final_Clean\02_Pre汇报 argv=C:\Users\22245\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl PJ7_v3_Pre_答辩版_15p.pptx --dsl-file _tmp_slides/p20_handover_v66.slide --page-index 19 ===
+[2026-11-23 14:18:27.784] [INFO ] [pid=20132] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:18:27.834] [INFO ] [pid=20132] [slide-version] fileId=181EC07B version=0 filePath=D:\机器学习\PJ7_Final_Clean\02_Pre汇报\PJ7_v3_Pre_答辩版_15p.pptx
+=== boot pid=22240 ts=2026-11-23 14:19:00.754 cwd=D:\机器学习\PJ7_Final_Clean\02_Pre汇报 argv=C:\Users\22245\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js screenshot PJ7_v3_Pre_答辩版_15p.pptx --page-index 19 --out C:/Users/22245/AppData/Local/Temp/p20_check.png ===
+[2026-11-23 14:19:00.751] [INFO ] [pid=22240] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:19:00.812] [INFO ] [pid=22240] [slide-version] fileId=181EC07B version=1 filePath=D:\机器学习\PJ7_Final_Clean\02_Pre汇报\PJ7_v3_Pre_答辩版_15p.pptx
+=== boot pid=40120 ts=2026-11-23 14:20:05.811 cwd=D:\机器学习\PJ7_Final_Clean\02_Pre汇报 argv=C:\Users\22245\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl PJ7_v3_Pre_答辩版_15p.pptx --dsl-file _tmp_slides/p19_ext_v66.slide --page-index 18 ===
+[2026-11-23 14:20:05.807] [INFO ] [pid=40120] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:20:05.959] [INFO ] [pid=40120] [slide-version] fileId=181EC07B version=1 filePath=D:\机器学习\PJ7_Final_Clean\02_Pre汇报\PJ7_v3_Pre_答辩版_15p.pptx
+=== boot pid=39172 ts=2026-11-23 14:20:17.340 cwd=D:\机器学习\PJ7_Final_Clean\02_Pre汇报 argv=C:\Users\22245\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js screenshot PJ7_v3_Pre_答辩版_15p.pptx --page-index 18 --out C:/Users/22245/AppData/Local/Temp/p19_check.png ===
+[2026-11-23 14:20:17.337] [INFO ] [pid=39172] [server-url] baseUrl=http://127.0.0.1:39099 source=env
+[2026-11-23 14:20:17.387] [INFO ] [pid=39172] [slide-version] fileId=181EC07B version=2 filePath=D:\机器学习\PJ7_Final_Clean\02_Pre汇报\PJ7_v3_Pre_答辩版_15p.pptx
+=== boot pid=15584 ts=2026-11-23 21:55:26.318 cwd=D:\机器学习\PJ7_Final_Clean\02_Pre汇报 argv=C:\Users\22245\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl PJ7_v3_Pre_答辩版_15p.pptx --dsl-file _tmp_slides/p19_ext_v68.slide --page-index 18 ===
+[2026-11-23 21:55:26.316] [INFO ] [pid=15584] [server-url] baseUrl=http://127.0.0.1:39100 source=env
+[2026-11-23 21:55:26.422] [ERROR] [pid=15584] [http] editorStatus http 404 url=http://127.0.0.1:39100/localapi/editor/status req={"file_path":"D:\\机器学习\\PJ7_Final_Clean\\02_Pre汇报\\PJ7_v3_Pre_答辩版_15p.pptx"} resp={"code":-1,"message":"no editor open for file_path=D:\\机器学习\\PJ7_Final_Clean\\02_Pre汇报\\PJ7_v3_Pre_答辩版_15p.pptx"} ms=91
+[2026-11-23 21:55:26.426] [WARN ] [pid=15584] [slide-version] no editor for filePath=D:\机器学习\PJ7_Final_Clean\02_Pre汇报\PJ7_v3_Pre_答辩版_15p.pptx, trigger reopen
+[2026-11-23 21:55:26.438] [ERROR] [pid=15584] [http] editorStatus http 404 url=http://127.0.0.1:39100/localapi/editor/status req={"file_path":"D:\\机器学习\\PJ7_Final_Clean\\02_Pre汇报\\PJ7_v3_Pre_答辩版_15p.pptx"} resp={"code":-1,"message":"no editor open for file_path=D:\\机器学习\\PJ7_Final_Clean\\02_Pre汇报\\PJ7_v3_Pre_答辩版_15p.pptx"} ms=9
+[2026-11-23 21:55:26.441] [INFO ] [pid=15584] [open-file] open send url=http://127.0.0.1:39100/localapi/open filePath=D:\机器学习\PJ7_Final_Clean\02_Pre汇报\PJ7_v3_Pre_答辩版_15p.pptx
+[2026-11-23 21:55:26.582] [INFO ] [pid=15584] [open-file] open ok fileId=6232850E fileType=slide filePath=D:\机器学习\PJ7_Final_Clean\02_Pre汇报\PJ7_v3_Pre_答辩版_15p.pptx ms=139
+[2026-11-23 21:55:26.591] [INFO ] [pid=15584] [slide-version] fileId=6232850E version=0 filePath=D:\机器学习\PJ7_Final_Clean\02_Pre汇报\PJ7_v3_Pre_答辩版_15p.pptx
+=== boot pid=30544 ts=2026-11-23 21:56:58.937 cwd=D:\机器学习\PJ7_Final_Clean\02_Pre汇报 argv=C:\Users\22245\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js upsert-dsl PJ7_v3_Pre_答辩版_15p.pptx --dsl-file _tmp_slides/p19_ext_v68.slide --page-index 18 ===
+[2026-11-23 21:56:58.935] [INFO ] [pid=30544] [server-url] baseUrl=http://127.0.0.1:39100 source=env
+[2026-11-23 21:56:58.971] [INFO ] [pid=30544] [slide-version] fileId=6232850E version=0 filePath=D:\机器学习\PJ7_Final_Clean\02_Pre汇报\PJ7_v3_Pre_答辩版_15p.pptx
+=== boot pid=8064 ts=2026-11-23 21:57:14.864 cwd=D:\机器学习\PJ7_Final_Clean\02_Pre汇报 argv=C:\Users\22245\.workbuddy\binaries\node\versions\22.22.2-6\node_modules\@tencent\slidep\dist\index.js screenshot PJ7_v3_Pre_答辩版_15p.pptx --page-index 18 --out D:/机器学习/_audit_1123/p19_v68_check.png ===
+[2026-11-23 21:57:14.862] [INFO ] [pid=8064] [server-url] baseUrl=http://127.0.0.1:39100 source=env
+[2026-11-23 21:57:14.911] [INFO ] [pid=8064] [slide-version] fileId=6232850E version=1 filePath=D:\机器学习\PJ7_Final_Clean\02_Pre汇报\PJ7_v3_Pre_答辩版_15p.pptx
