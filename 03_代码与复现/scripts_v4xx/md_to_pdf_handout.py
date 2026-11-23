@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -58,41 +59,58 @@ ul, ol { padding-left: 16pt; margin: 4pt 0; }
 strong { color: #0D1117; }
 sub { color: #6E7781; font-size: 7.5pt; }
 
-/* 总览的 6 张表按出现顺序固定列宽，避免窄列把中文逐字拆行 */
+/* 正文插图（交付看板）：宽度撑满、避免跨页断裂 */
+img { width: 100%; border-radius: 3pt; margin: 6pt 0 8pt; }
+img.hero { width: 100%; border-radius: 3pt; margin-bottom: 8pt; }
+
+/* 总览的表格按出现顺序固定列宽，避免窄列把中文逐字拆行。
+   顺序：1 计分板 / 2 成色分层 / 3 第11页 / 4 第12页 / 5 第13页 / 6 拓展 / 7 黄灯 */
 table:nth-of-type(1) th:nth-child(1), table:nth-of-type(1) td:nth-child(1) { width: 23%; }
 table:nth-of-type(1) th:nth-child(n+2), table:nth-of-type(1) td:nth-child(n+2) { width: 9%; }
 table:nth-of-type(1) th:last-child, table:nth-of-type(1) td:last-child { width: 50%; }
 
-table:nth-of-type(2) th:nth-child(1), table:nth-of-type(2) td:nth-child(1) { width: 7%; }
-table:nth-of-type(2) th:nth-child(2), table:nth-of-type(2) td:nth-child(2) { width: 22%; }
-table:nth-of-type(2) th:nth-child(3), table:nth-of-type(2) td:nth-child(3) { width: 34%; }
-table:nth-of-type(2) th:nth-child(4), table:nth-of-type(2) td:nth-child(4) { width: 14%; }
-table:nth-of-type(2) th:last-child, table:nth-of-type(2) td:last-child { width: 23%; }
+table:nth-of-type(2) th:nth-child(1), table:nth-of-type(2) td:nth-child(1) { width: 15%; }
+table:nth-of-type(2) th:nth-child(2), table:nth-of-type(2) td:nth-child(2) { width: 20%; }
+table:nth-of-type(2) th:last-child, table:nth-of-type(2) td:last-child { width: 65%; }
 
-table:nth-of-type(3) th:nth-child(1), table:nth-of-type(3) td:nth-child(1) { width: 8%; }
-table:nth-of-type(3) th:nth-child(2), table:nth-of-type(3) td:nth-child(2) { width: 28%; }
-table:nth-of-type(3) th:nth-child(3), table:nth-of-type(3) td:nth-child(3) { width: 58%; }
-table:nth-of-type(3) th:last-child, table:nth-of-type(3) td:last-child { width: 6%; }
+table:nth-of-type(3) th:nth-child(1), table:nth-of-type(3) td:nth-child(1) { width: 7%; }
+table:nth-of-type(3) th:nth-child(2), table:nth-of-type(3) td:nth-child(2) { width: 22%; }
+table:nth-of-type(3) th:nth-child(3), table:nth-of-type(3) td:nth-child(3) { width: 34%; }
+table:nth-of-type(3) th:nth-child(4), table:nth-of-type(3) td:nth-child(4) { width: 14%; }
+table:nth-of-type(3) th:last-child, table:nth-of-type(3) td:last-child { width: 23%; }
 
 table:nth-of-type(4) th:nth-child(1), table:nth-of-type(4) td:nth-child(1) { width: 8%; }
-table:nth-of-type(4) th:nth-child(2), table:nth-of-type(4) td:nth-child(2) { width: 27%; }
-table:nth-of-type(4) th:nth-child(3), table:nth-of-type(4) td:nth-child(3) { width: 10%; }
-table:nth-of-type(4) th:last-child, table:nth-of-type(4) td:last-child { width: 55%; }
+table:nth-of-type(4) th:nth-child(2), table:nth-of-type(4) td:nth-child(2) { width: 28%; }
+table:nth-of-type(4) th:nth-child(3), table:nth-of-type(4) td:nth-child(3) { width: 58%; }
+table:nth-of-type(4) th:last-child, table:nth-of-type(4) td:last-child { width: 6%; }
 
-table:nth-of-type(5) th:nth-child(1), table:nth-of-type(5) td:nth-child(1) { width: 6%; }
-table:nth-of-type(5) th:nth-child(2), table:nth-of-type(5) td:nth-child(2) { width: 14%; }
-table:nth-of-type(5) th:nth-child(3), table:nth-of-type(5) td:nth-child(3) { width: 28%; }
-table:nth-of-type(5) th:nth-child(4), table:nth-of-type(5) td:nth-child(4) { width: 29%; }
-table:nth-of-type(5) th:last-child, table:nth-of-type(5) td:last-child { width: 23%; }
+table:nth-of-type(5) th:nth-child(1), table:nth-of-type(5) td:nth-child(1) { width: 8%; }
+table:nth-of-type(5) th:nth-child(2), table:nth-of-type(5) td:nth-child(2) { width: 27%; }
+table:nth-of-type(5) th:nth-child(3), table:nth-of-type(5) td:nth-child(3) { width: 10%; }
+table:nth-of-type(5) th:last-child, table:nth-of-type(5) td:last-child { width: 55%; }
 
-table:nth-of-type(6) th:nth-child(1), table:nth-of-type(6) td:nth-child(1) { width: 22%; }
-table:nth-of-type(6) th:last-child, table:nth-of-type(6) td:last-child { width: 78%; }
+table:nth-of-type(6) th:nth-child(1), table:nth-of-type(6) td:nth-child(1) { width: 6%; }
+table:nth-of-type(6) th:nth-child(2), table:nth-of-type(6) td:nth-child(2) { width: 14%; }
+table:nth-of-type(6) th:nth-child(3), table:nth-of-type(6) td:nth-child(3) { width: 28%; }
+table:nth-of-type(6) th:nth-child(4), table:nth-of-type(6) td:nth-child(4) { width: 29%; }
+table:nth-of-type(6) th:last-child, table:nth-of-type(6) td:last-child { width: 23%; }
+
+table:nth-of-type(7) th:nth-child(1), table:nth-of-type(7) td:nth-child(1) { width: 22%; }
+table:nth-of-type(7) th:last-child, table:nth-of-type(7) td:last-child { width: 78%; }
 """
 
 
 def convert(md_path: str, pdf_path: str, banner: str | None = None) -> str:
     src = pathlib.Path(md_path).read_text(encoding="utf-8")
     body = markdown.markdown(src, extensions=["tables", "fenced_code", "sane_lists", "nl2br"])
+    # 正文里的相对路径图片（如交付看板）改成绝对 file URI，否则临时 HTML 里加载不到
+    md_dir = pathlib.Path(md_path).resolve().parent
+
+    def _abs_img(m):
+        p = (md_dir / m.group(1)).resolve()
+        return 'src="' + p.as_uri() + '"' if p.exists() else m.group(0)
+
+    body = re.sub(r'src="([^"]+\.(?:png|jpg|jpeg|gif))"', _abs_img, body, flags=re.I)
     hero = ""
     if banner and os.path.exists(banner):
         hero = ('<img class="hero" src="'

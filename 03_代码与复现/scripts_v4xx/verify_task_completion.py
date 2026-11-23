@@ -107,7 +107,9 @@ TASKS = [
     ("T11", "第 12 页", "成功 / 失败案例分析并说明适用条件", "done", [
         "01_课程设计报告/PJ7_第六十九轮探索_多物体干扰的边界与失败机制.md"]),
     ("T12", "第 13 页", "可运行、可追溯的代码与 README", "done", [
-        "README.md", "reproduce.sh", "reproduce.bat"]),
+        "README.md", "reproduce.sh", "reproduce.bat",
+        "assets/delivery_dashboard.png",
+        "03_代码与复现/scripts_v4xx/make_delivery_dashboard.py"]),
     ("T13", "第 13 页", "PJ 报告：任务 / 数据 / 方法 / 结果 / 分析 / 说明", "done", [
         "01_课程设计报告/PJ7_课程设计报告_提交版.docx"]),
     ("T14", "第 13 页", "三项说明：成员贡献 / AI 使用 / 引用来源", "partial", [
