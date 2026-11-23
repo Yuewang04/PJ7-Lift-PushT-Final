@@ -132,7 +132,8 @@ TASKS = [
         "05_关键证据/ext_v485_shape_incremental.json"]),
     ("T19", "老师鼓励拓展③", "多物体干扰视觉选择", "done", [
         "05_关键证据/ext_v483_multi_hard.json",
-        "05_关键证据/ext_v486_red_disambig.json"]),
+        "05_关键证据/ext_v486_red_disambig.json",
+        "05_关键证据/ext_v487_v488_near_honest_negative.json"]),
     ("T20", "老师鼓励拓展④", "双臂接力搬运", "done", [
         "05_关键证据/ext_twoarm_handover_dual30_e2e.json",
         "05_关键证据/ext_twoarm_handover_dual30_newband_60100.json"]),
