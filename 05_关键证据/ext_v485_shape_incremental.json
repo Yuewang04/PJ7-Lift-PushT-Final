@@ -1,0 +1,912 @@
+{
+ "experiment": "v485 形状增量重训：cube 示范 50→80 条，在全新带 72600-72629 上配对复验",
+ "date": "2026-11-23",
+ "question": "v482 在 cube 带 72400 上有 2 局失败（72407/72411），补 30 条 cube 示范能否把 cube 补到满分？会给其他形状带来什么代价？",
+ "design": {
+  "pool_old": "cube50 + cylinder30 = 80 条（v482 用）",
+  "pool_new": "cube50 + cube_extra30 + cylinder30 = 110 条",
+  "cube_extra_seeds": "8500-8529（与历史采集 8000-8099 / 9000-9029 不相交）",
+  "pool_sha256": "74c8a281592f21e47e8553036bcb7bca01849f850bdcfbba9d227210feb25098",
+  "train": "warm-start v482, lr 1e-4, 3000 步, batch 32, CPU, seed 3333",
+  "ckpt_sha256": "cf2622c5ccd4b27e0406b32d209bed8881c1f9d5b5ca54f7c0e166cc49a70f8c",
+  "eval_band": "72600-72629（全新，未参与任何训练或调参）",
+  "protocol": "cube/cylinder 用 gripfb；rect 用 antistall25（stall_wait=25），与历史分形状口径一致"
+ },
+ "results": {
+  "v482": {
+   "cube": {
+    "n_success": 29,
+    "n_episodes": 30,
+    "rate": 0.9667,
+    "fail_seeds": [
+     72624
+    ],
+    "per_seed": [
+     [
+      72600,
+      true
+     ],
+     [
+      72601,
+      true
+     ],
+     [
+      72602,
+      true
+     ],
+     [
+      72603,
+      true
+     ],
+     [
+      72604,
+      true
+     ],
+     [
+      72605,
+      true
+     ],
+     [
+      72606,
+      true
+     ],
+     [
+      72607,
+      true
+     ],
+     [
+      72608,
+      true
+     ],
+     [
+      72609,
+      true
+     ],
+     [
+      72610,
+      true
+     ],
+     [
+      72611,
+      true
+     ],
+     [
+      72612,
+      true
+     ],
+     [
+      72613,
+      true
+     ],
+     [
+      72614,
+      true
+     ],
+     [
+      72615,
+      true
+     ],
+     [
+      72616,
+      true
+     ],
+     [
+      72617,
+      true
+     ],
+     [
+      72618,
+      true
+     ],
+     [
+      72619,
+      true
+     ],
+     [
+      72620,
+      true
+     ],
+     [
+      72621,
+      true
+     ],
+     [
+      72622,
+      true
+     ],
+     [
+      72623,
+      true
+     ],
+     [
+      72624,
+      false
+     ],
+     [
+      72625,
+      true
+     ],
+     [
+      72626,
+      true
+     ],
+     [
+      72627,
+      true
+     ],
+     [
+      72628,
+      true
+     ],
+     [
+      72629,
+      true
+     ]
+    ]
+   },
+   "cylinder": {
+    "n_success": 30,
+    "n_episodes": 30,
+    "rate": 1.0,
+    "fail_seeds": [],
+    "per_seed": [
+     [
+      72600,
+      true
+     ],
+     [
+      72601,
+      true
+     ],
+     [
+      72602,
+      true
+     ],
+     [
+      72603,
+      true
+     ],
+     [
+      72604,
+      true
+     ],
+     [
+      72605,
+      true
+     ],
+     [
+      72606,
+      true
+     ],
+     [
+      72607,
+      true
+     ],
+     [
+      72608,
+      true
+     ],
+     [
+      72609,
+      true
+     ],
+     [
+      72610,
+      true
+     ],
+     [
+      72611,
+      true
+     ],
+     [
+      72612,
+      true
+     ],
+     [
+      72613,
+      true
+     ],
+     [
+      72614,
+      true
+     ],
+     [
+      72615,
+      true
+     ],
+     [
+      72616,
+      true
+     ],
+     [
+      72617,
+      true
+     ],
+     [
+      72618,
+      true
+     ],
+     [
+      72619,
+      true
+     ],
+     [
+      72620,
+      true
+     ],
+     [
+      72621,
+      true
+     ],
+     [
+      72622,
+      true
+     ],
+     [
+      72623,
+      true
+     ],
+     [
+      72624,
+      true
+     ],
+     [
+      72625,
+      true
+     ],
+     [
+      72626,
+      true
+     ],
+     [
+      72627,
+      true
+     ],
+     [
+      72628,
+      true
+     ],
+     [
+      72629,
+      true
+     ]
+    ]
+   },
+   "rect": {
+    "n_success": 29,
+    "n_episodes": 30,
+    "rate": 0.9667,
+    "fail_seeds": [
+     72600
+    ],
+    "per_seed": [
+     [
+      72600,
+      false
+     ],
+     [
+      72601,
+      true
+     ],
+     [
+      72602,
+      true
+     ],
+     [
+      72603,
+      true
+     ],
+     [
+      72604,
+      true
+     ],
+     [
+      72605,
+      true
+     ],
+     [
+      72606,
+      true
+     ],
+     [
+      72607,
+      true
+     ],
+     [
+      72608,
+      true
+     ],
+     [
+      72609,
+      true
+     ],
+     [
+      72610,
+      true
+     ],
+     [
+      72611,
+      true
+     ],
+     [
+      72612,
+      true
+     ],
+     [
+      72613,
+      true
+     ],
+     [
+      72614,
+      true
+     ],
+     [
+      72615,
+      true
+     ],
+     [
+      72616,
+      true
+     ],
+     [
+      72617,
+      true
+     ],
+     [
+      72618,
+      true
+     ],
+     [
+      72619,
+      true
+     ],
+     [
+      72620,
+      true
+     ],
+     [
+      72621,
+      true
+     ],
+     [
+      72622,
+      true
+     ],
+     [
+      72623,
+      true
+     ],
+     [
+      72624,
+      true
+     ],
+     [
+      72625,
+      true
+     ],
+     [
+      72626,
+      true
+     ],
+     [
+      72627,
+      true
+     ],
+     [
+      72628,
+      true
+     ],
+     [
+      72629,
+      true
+     ]
+    ]
+   },
+   "total": {
+    "n_success": 88,
+    "n_episodes": 90,
+    "rate": 0.9778
+   }
+  },
+  "v485": {
+   "cube": {
+    "n_success": 30,
+    "n_episodes": 30,
+    "rate": 1.0,
+    "fail_seeds": [],
+    "per_seed": [
+     [
+      72600,
+      true
+     ],
+     [
+      72601,
+      true
+     ],
+     [
+      72602,
+      true
+     ],
+     [
+      72603,
+      true
+     ],
+     [
+      72604,
+      true
+     ],
+     [
+      72605,
+      true
+     ],
+     [
+      72606,
+      true
+     ],
+     [
+      72607,
+      true
+     ],
+     [
+      72608,
+      true
+     ],
+     [
+      72609,
+      true
+     ],
+     [
+      72610,
+      true
+     ],
+     [
+      72611,
+      true
+     ],
+     [
+      72612,
+      true
+     ],
+     [
+      72613,
+      true
+     ],
+     [
+      72614,
+      true
+     ],
+     [
+      72615,
+      true
+     ],
+     [
+      72616,
+      true
+     ],
+     [
+      72617,
+      true
+     ],
+     [
+      72618,
+      true
+     ],
+     [
+      72619,
+      true
+     ],
+     [
+      72620,
+      true
+     ],
+     [
+      72621,
+      true
+     ],
+     [
+      72622,
+      true
+     ],
+     [
+      72623,
+      true
+     ],
+     [
+      72624,
+      true
+     ],
+     [
+      72625,
+      true
+     ],
+     [
+      72626,
+      true
+     ],
+     [
+      72627,
+      true
+     ],
+     [
+      72628,
+      true
+     ],
+     [
+      72629,
+      true
+     ]
+    ]
+   },
+   "cylinder": {
+    "n_success": 30,
+    "n_episodes": 30,
+    "rate": 1.0,
+    "fail_seeds": [],
+    "per_seed": [
+     [
+      72600,
+      true
+     ],
+     [
+      72601,
+      true
+     ],
+     [
+      72602,
+      true
+     ],
+     [
+      72603,
+      true
+     ],
+     [
+      72604,
+      true
+     ],
+     [
+      72605,
+      true
+     ],
+     [
+      72606,
+      true
+     ],
+     [
+      72607,
+      true
+     ],
+     [
+      72608,
+      true
+     ],
+     [
+      72609,
+      true
+     ],
+     [
+      72610,
+      true
+     ],
+     [
+      72611,
+      true
+     ],
+     [
+      72612,
+      true
+     ],
+     [
+      72613,
+      true
+     ],
+     [
+      72614,
+      true
+     ],
+     [
+      72615,
+      true
+     ],
+     [
+      72616,
+      true
+     ],
+     [
+      72617,
+      true
+     ],
+     [
+      72618,
+      true
+     ],
+     [
+      72619,
+      true
+     ],
+     [
+      72620,
+      true
+     ],
+     [
+      72621,
+      true
+     ],
+     [
+      72622,
+      true
+     ],
+     [
+      72623,
+      true
+     ],
+     [
+      72624,
+      true
+     ],
+     [
+      72625,
+      true
+     ],
+     [
+      72626,
+      true
+     ],
+     [
+      72627,
+      true
+     ],
+     [
+      72628,
+      true
+     ],
+     [
+      72629,
+      true
+     ]
+    ]
+   },
+   "rect": {
+    "n_success": 21,
+    "n_episodes": 30,
+    "rate": 0.7,
+    "fail_seeds": [
+     72600,
+     72612,
+     72613,
+     72614,
+     72616,
+     72619,
+     72625,
+     72628,
+     72629
+    ],
+    "per_seed": [
+     [
+      72600,
+      false
+     ],
+     [
+      72601,
+      true
+     ],
+     [
+      72602,
+      true
+     ],
+     [
+      72603,
+      true
+     ],
+     [
+      72604,
+      true
+     ],
+     [
+      72605,
+      true
+     ],
+     [
+      72606,
+      true
+     ],
+     [
+      72607,
+      true
+     ],
+     [
+      72608,
+      true
+     ],
+     [
+      72609,
+      true
+     ],
+     [
+      72610,
+      true
+     ],
+     [
+      72611,
+      true
+     ],
+     [
+      72612,
+      false
+     ],
+     [
+      72613,
+      false
+     ],
+     [
+      72614,
+      false
+     ],
+     [
+      72615,
+      true
+     ],
+     [
+      72616,
+      false
+     ],
+     [
+      72617,
+      true
+     ],
+     [
+      72618,
+      true
+     ],
+     [
+      72619,
+      false
+     ],
+     [
+      72620,
+      true
+     ],
+     [
+      72621,
+      true
+     ],
+     [
+      72622,
+      true
+     ],
+     [
+      72623,
+      true
+     ],
+     [
+      72624,
+      true
+     ],
+     [
+      72625,
+      false
+     ],
+     [
+      72626,
+      true
+     ],
+     [
+      72627,
+      true
+     ],
+     [
+      72628,
+      false
+     ],
+     [
+      72629,
+      false
+     ]
+    ]
+   },
+   "total": {
+    "n_success": 81,
+    "n_episodes": 90,
+    "rate": 0.9
+   }
+  }
+ },
+ "mechanism_rect_fail": {
+  "n_fail": 9,
+  "all_max_lift_zero": false,
+  "all_gripper_closed_to_limit": true,
+  "final_grasp_dist_range": [
+   0.574,
+   0.86
+  ],
+  "grip_fb_trigger_step_range": [
+   17,
+   24
+  ],
+  "note": "9 个失败局中 8 局 max_lift 恰为 0.0、1 局 0.0143（均未成功抬升），夹爪全部闭合到 0.001，末端最终停在距目标 0.57-0.86 m 处——策略在接近阶段就把末端送去了错误位置、抓的是空气，与 v483 三形状混合时 cube 崩掉的签名一致",
+  "raw": [
+   {
+    "seed": 72600,
+    "max_lift": 0.0,
+    "final_gripper_width": 0.001,
+    "final_grasp_dist": 0.6029,
+    "grip_fb_trigger_step": 21,
+    "anti_stall_steps": 205
+   },
+   {
+    "seed": 72612,
+    "max_lift": 0.0,
+    "final_gripper_width": 0.001,
+    "final_grasp_dist": 0.8604,
+    "grip_fb_trigger_step": 17,
+    "anti_stall_steps": 209
+   },
+   {
+    "seed": 72613,
+    "max_lift": 0.0,
+    "final_gripper_width": 0.001,
+    "final_grasp_dist": 0.5904,
+    "grip_fb_trigger_step": 20,
+    "anti_stall_steps": 206
+   },
+   {
+    "seed": 72614,
+    "max_lift": 0.0,
+    "final_gripper_width": 0.001,
+    "final_grasp_dist": 0.8108,
+    "grip_fb_trigger_step": 18,
+    "anti_stall_steps": 208
+   },
+   {
+    "seed": 72616,
+    "max_lift": 0.0,
+    "final_gripper_width": 0.001,
+    "final_grasp_dist": 0.5797,
+    "grip_fb_trigger_step": 20,
+    "anti_stall_steps": 206
+   },
+   {
+    "seed": 72619,
+    "max_lift": 0.0,
+    "final_gripper_width": 0.001,
+    "final_grasp_dist": 0.5739,
+    "grip_fb_trigger_step": 22,
+    "anti_stall_steps": 204
+   },
+   {
+    "seed": 72625,
+    "max_lift": 0.0,
+    "final_gripper_width": 0.001,
+    "final_grasp_dist": 0.6049,
+    "grip_fb_trigger_step": 21,
+    "anti_stall_steps": 205
+   },
+   {
+    "seed": 72628,
+    "max_lift": 0.0,
+    "final_gripper_width": 0.001,
+    "final_grasp_dist": 0.8154,
+    "grip_fb_trigger_step": 17,
+    "anti_stall_steps": 209
+   },
+   {
+    "seed": 72629,
+    "max_lift": 0.0143,
+    "final_gripper_width": 0.001,
+    "final_grasp_dist": 0.6592,
+    "grip_fb_trigger_step": 24,
+    "anti_stall_steps": 202
+   }
+  ],
+  "max_lift_values": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0143
+  ]
+ }
+}

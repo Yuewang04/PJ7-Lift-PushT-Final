@@ -1,0 +1,814 @@
+{
+ "experiment": "双臂接力 v26：三档抓取点（near 0.025 / mid 0.032 / far 0.040）+ stage_err>0.10 拉回重试",
+ "date": "2026-11-23",
+ "question": "让单策略自己按臂1 可达性在 near/mid/far 三档间选择，能否把首尝试率与总分推过 A→B 并联的 58/60？",
+ "protocol": "v26 = v25 + 第三档 mid(off=0.032) + 暂存点 stage_err>0.10 时拉回重试；每条带 30 局，逐 seed 顺序尝试 near→mid→far，成功即停",
+ "ckpt": "无（脚本控制器，不涉及学习权重）",
+ "baseline_reference": {
+  "note": "以下为第六十四轮既有结果，本轮未重跑",
+  "v18_single": "43/60（旧带未拆分，新带 21/30）",
+  "v25_single": "51/60（旧带 27/30、新带 24/30）",
+  "dual_AB": "58/60（旧带 30/30、新带 28/30）"
+ },
+ "results": {
+  "oldband": {
+   "tag": "oldband",
+   "band": "60000–60029",
+   "n_success": 27,
+   "n_episodes": 30,
+   "rate": 0.9,
+   "first_attempt_success": 18,
+   "winner_profiles": {
+    "near": 18,
+    "mid": 6,
+    "far": 3
+   },
+   "retry_triggered": 11,
+   "pullback_executed": 8,
+   "fail_seeds": [
+    60004,
+    60012,
+    60024
+   ],
+   "fail_detail": [
+    {
+     "seed": 60004,
+     "stage": "grasp1",
+     "stage_err": 0.1682,
+     "pullback": true,
+     "retry": true,
+     "align_ok": false,
+     "profile": "far",
+     "g1": 0.001,
+     "grasp1_att": 3
+    },
+    {
+     "seed": 60012,
+     "stage": "grasp1",
+     "stage_err": 0.2177,
+     "pullback": true,
+     "retry": true,
+     "align_ok": false,
+     "profile": "far",
+     "g1": 0.001,
+     "grasp1_att": 3
+    },
+    {
+     "seed": 60024,
+     "stage": "grasp1",
+     "stage_err": 0.0103,
+     "pullback": true,
+     "retry": true,
+     "align_ok": true,
+     "profile": "far",
+     "g1": 0.028,
+     "grasp1_att": 3
+    }
+   ],
+   "rows": [
+    {
+     "seed": 60000,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0453,
+     "profile": "near",
+     "stage_retry": true,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0507
+    },
+    {
+     "seed": 60001,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0088,
+     "profile": "mid",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0305
+    },
+    {
+     "seed": 60002,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0207,
+     "profile": "far",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0508
+    },
+    {
+     "seed": 60003,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.012,
+     "profile": "near",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": true,
+     "g1": 0.0371
+    },
+    {
+     "seed": 60004,
+     "success": false,
+     "stage": "grasp1",
+     "stage_err": 0.1682,
+     "profile": "far",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": false,
+     "g1": 0.001
+    },
+    {
+     "seed": 60005,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0066,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.036
+    },
+    {
+     "seed": 60006,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0301,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0431
+    },
+    {
+     "seed": 60007,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0442,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0325
+    },
+    {
+     "seed": 60008,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0297,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0516
+    },
+    {
+     "seed": 60009,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0084,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0323
+    },
+    {
+     "seed": 60010,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0569,
+     "profile": "near",
+     "stage_retry": true,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0495
+    },
+    {
+     "seed": 60011,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0085,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0307
+    },
+    {
+     "seed": 60012,
+     "success": false,
+     "stage": "grasp1",
+     "stage_err": 0.2177,
+     "profile": "far",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": false,
+     "g1": 0.001
+    },
+    {
+     "seed": 60013,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0111,
+     "profile": "mid",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": true,
+     "g1": 0.0335
+    },
+    {
+     "seed": 60014,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.018,
+     "profile": "mid",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": false,
+     "g1": 0.0401
+    },
+    {
+     "seed": 60015,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0073,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0325
+    },
+    {
+     "seed": 60016,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0046,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0368
+    },
+    {
+     "seed": 60017,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0381,
+     "profile": "mid",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0475
+    },
+    {
+     "seed": 60018,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0117,
+     "profile": "near",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": true,
+     "g1": 0.0321
+    },
+    {
+     "seed": 60019,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0158,
+     "profile": "far",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0397
+    },
+    {
+     "seed": 60020,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0118,
+     "profile": "mid",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0276
+    },
+    {
+     "seed": 60021,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0115,
+     "profile": "near",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": true,
+     "g1": 0.0431
+    },
+    {
+     "seed": 60022,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0492,
+     "profile": "near",
+     "stage_retry": true,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0445
+    },
+    {
+     "seed": 60023,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0443,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0321
+    },
+    {
+     "seed": 60024,
+     "success": false,
+     "stage": "grasp1",
+     "stage_err": 0.0103,
+     "profile": "far",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": true,
+     "g1": 0.028
+    },
+    {
+     "seed": 60025,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0191,
+     "profile": "mid",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0496
+    },
+    {
+     "seed": 60026,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0212,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0423
+    },
+    {
+     "seed": 60027,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0078,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0326
+    },
+    {
+     "seed": 60028,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0159,
+     "profile": "far",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0316
+    },
+    {
+     "seed": 60029,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0075,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0375
+    }
+   ]
+  },
+  "newband": {
+   "tag": "newband",
+   "band": "60100–60129",
+   "n_success": 26,
+   "n_episodes": 30,
+   "rate": 0.8667,
+   "first_attempt_success": 18,
+   "winner_profiles": {
+    "mid": 6,
+    "near": 18,
+    "far": 2
+   },
+   "retry_triggered": 16,
+   "pullback_executed": 11,
+   "fail_seeds": [
+    60109,
+    60121,
+    60122,
+    60123
+   ],
+   "fail_detail": [
+    {
+     "seed": 60109,
+     "stage": "grasp1",
+     "stage_err": 0.1796,
+     "pullback": true,
+     "retry": true,
+     "align_ok": false,
+     "profile": "far",
+     "g1": 0.0012,
+     "grasp1_att": 3
+    },
+    {
+     "seed": 60121,
+     "stage": "grasp1",
+     "stage_err": 0.2375,
+     "pullback": true,
+     "retry": true,
+     "align_ok": false,
+     "profile": "far",
+     "g1": 0.001,
+     "grasp1_att": 3
+    },
+    {
+     "seed": 60122,
+     "stage": "grasp1",
+     "stage_err": 0.9319,
+     "pullback": true,
+     "retry": true,
+     "align_ok": true,
+     "profile": "far",
+     "g1": 0.001,
+     "grasp1_att": 3
+    },
+    {
+     "seed": 60123,
+     "stage": "grasp1",
+     "stage_err": 0.0959,
+     "pullback": true,
+     "retry": true,
+     "align_ok": true,
+     "profile": "far",
+     "g1": 0.001,
+     "grasp1_att": 3
+    }
+   ],
+   "rows": [
+    {
+     "seed": 60100,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0101,
+     "profile": "mid",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": true,
+     "g1": 0.0382
+    },
+    {
+     "seed": 60101,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0731,
+     "profile": "near",
+     "stage_retry": true,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0421
+    },
+    {
+     "seed": 60102,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0107,
+     "profile": "near",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": true,
+     "g1": 0.0322
+    },
+    {
+     "seed": 60103,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0319,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0398
+    },
+    {
+     "seed": 60104,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.011,
+     "profile": "mid",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": true,
+     "g1": 0.03
+    },
+    {
+     "seed": 60105,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0863,
+     "profile": "near",
+     "stage_retry": true,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0309
+    },
+    {
+     "seed": 60106,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0525,
+     "profile": "near",
+     "stage_retry": true,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.048
+    },
+    {
+     "seed": 60107,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0346,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0547
+    },
+    {
+     "seed": 60108,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0085,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.04
+    },
+    {
+     "seed": 60109,
+     "success": false,
+     "stage": "grasp1",
+     "stage_err": 0.1796,
+     "profile": "far",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": false,
+     "g1": 0.0012
+    },
+    {
+     "seed": 60110,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0075,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0471
+    },
+    {
+     "seed": 60111,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0379,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0406
+    },
+    {
+     "seed": 60112,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0114,
+     "profile": "mid",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": true,
+     "g1": 0.0435
+    },
+    {
+     "seed": 60113,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0188,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0517
+    },
+    {
+     "seed": 60114,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0064,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0324
+    },
+    {
+     "seed": 60115,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0115,
+     "profile": "far",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": true,
+     "g1": 0.0433
+    },
+    {
+     "seed": 60116,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0124,
+     "profile": "far",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0541
+    },
+    {
+     "seed": 60117,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0227,
+     "profile": "mid",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": false,
+     "g1": 0.0398
+    },
+    {
+     "seed": 60118,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0848,
+     "profile": "near",
+     "stage_retry": true,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0317
+    },
+    {
+     "seed": 60119,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0107,
+     "profile": "near",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": true,
+     "g1": 0.0366
+    },
+    {
+     "seed": 60120,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0089,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0342
+    },
+    {
+     "seed": 60121,
+     "success": false,
+     "stage": "grasp1",
+     "stage_err": 0.2375,
+     "profile": "far",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": false,
+     "g1": 0.001
+    },
+    {
+     "seed": 60122,
+     "success": false,
+     "stage": "grasp1",
+     "stage_err": 0.9319,
+     "profile": "far",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": true,
+     "g1": 0.001
+    },
+    {
+     "seed": 60123,
+     "success": false,
+     "stage": "grasp1",
+     "stage_err": 0.0959,
+     "profile": "far",
+     "stage_retry": true,
+     "stage_pullback": true,
+     "align_ok": true,
+     "g1": 0.001
+    },
+    {
+     "seed": 60124,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0044,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.047
+    },
+    {
+     "seed": 60125,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0088,
+     "profile": "mid",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.037
+    },
+    {
+     "seed": 60126,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0071,
+     "profile": "mid",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0349
+    },
+    {
+     "seed": 60127,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0259,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0405
+    },
+    {
+     "seed": 60128,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0365,
+     "profile": "near",
+     "stage_retry": true,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0371
+    },
+    {
+     "seed": 60129,
+     "success": true,
+     "stage": "done",
+     "stage_err": 0.0448,
+     "profile": "near",
+     "stage_retry": null,
+     "stage_pullback": null,
+     "align_ok": true,
+     "g1": 0.0364
+    }
+   ]
+  },
+  "total": {
+   "n_success": 53,
+   "n_episodes": 60,
+   "rate": 0.8833,
+   "first_attempt": 36
+  }
+ },
+ "verdict": {
+  "adopted": false,
+  "reason": "53/60 低于 A→B 并联 58/60；首尝试 36/60 低于 v25 的 43/60-44/60 区间（旧 22、新 21）",
+  "mid_profile_gain": "新带 6 局由 near 失败转 mid 成功，mid 档本身有效",
+  "pullback_harm": "stage_err>0.10 触发 27 次（旧 11 / 新 16），多数落在原本能成功的局上，导致 near 首尝试成功从 21–22/30 掉到 18/30，并新增 60109、60121 两局失败",
+  "geometric_limit": "60122 stage_err=0.9319 m 属臂1 几何不可达，任何档位参数无法修复"
+ }
+}

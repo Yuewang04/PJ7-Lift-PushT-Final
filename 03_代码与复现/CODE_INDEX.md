@@ -1,4 +1,23 @@
 
+## ⚠️ 最终口径覆盖声明（2026-11-23 · 第六十九–七十一轮：新增 8 个脚本，两负一正三组实验）
+
+> **① 本轮新增脚本**（全部在 `03_代码与复现/scripts_v4xx/`，远端 `scripts_v454/` 或根目录同名）
+>
+> | 脚本 | 作用 | 结论 |
+> |---|---|---|
+> | `ext_lift_multi_env2.py` | 干扰物可配置环境：`--layout row/near`、`--n-distract N`、`--n-red K`，支持贴近环带与同色红块 | 支撑第六十九轮 |
+> | `ext_eval_lift_multi2.py` | 五组单变量干扰评测入口（逐 seed 位图 + 汇总） | 第六十九轮主脚本 |
+> | `diag_multi_fail.py` | 失败局逐帧诊断：夹爪首次闭合步、末端–目标距离、最大抬升 | 把 0/60 拆成两种失败 |
+> | `make_fig_multi.py` / `make_fig_v485.py` | 报告配图生成（`assets/fig_multi_*.png`、`fig_v485_tradeoff.png`） | 纯绘图 |
+> | `build_multi_evidence.py` / `build_v485_evidence.py` / `build_v26_evidence.py` | 证据 JSON 汇总（含 McNemar 精确配对检验） | 生成 `05_关键证据/` 三份 JSON |
+> | `handover_v26.py` + `run_v26.sh` | 双臂第三档 `mid=0.032` + `stage_err>0.10` 拉回重试，两带各 30 局并行跑 | **诚实阴性**：53/60 < 并联 58/60 |
+> | `collect_shape_demos.py` / `merge_shape_pool3.py` / `finetune_mixcyl.py` | 形状数据层重训三件套（第六十八轮引入，第七十轮复用采 cube 30 条） | v482 采纳、v485 不采纳 |
+>
+> **② 现行数字**：干扰 **远距 60/60 / 贴近 48/60 / 同色 0/60**（第六十九轮）；形状 **268/270 不变**（第七十轮 v485 净亏 7 局，不采用）；双臂 **58/60**（第七十一轮 v26 仅 53/60，不采用）；主成绩 Lift **20/20**、PushT **19/20** 不变。
+> **③ 证据**：`ext_v483_multi_hard.json`（SHA `83bde171…`）、`ext_v485_shape_incremental.json`（SHA `01523785…`）、`ext_handover_v26_dual30.json`（SHA `16b05703…`）。下方第六十四轮及更早块为历史记录，一律以本声明为准。
+
+---
+
 ## ⚠️ 最终口径覆盖声明（2026-11-23 01:45 · 第六十四轮：双臂接力全新 30 种子泛化复核与两批 60 局全域闭环）
 
 > **① 双臂接力全新 30 种子盲测泛化复核（60100–60129）**：
