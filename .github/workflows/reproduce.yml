@@ -33,6 +33,10 @@ jobs:
         run: |
           python "03_代码与复现/single_env_rebuild/verify_seed_pairing.py"
 
+      - name: Verify All 20 Assigned Tasks (evidence files and headline numbers)
+        run: |
+          python "03_代码与复现/scripts_v4xx/verify_task_completion.py"
+
       - name: Python Syntax Compilation Check
         run: |
           python -c "
