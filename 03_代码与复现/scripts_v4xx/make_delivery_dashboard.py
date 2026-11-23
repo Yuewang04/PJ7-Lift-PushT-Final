@@ -128,6 +128,9 @@ for i, (tag, desc, col) in enumerate(seed_lines):
 # ---------- 底部：诚信清单 ----------
 box(0.02, 0.060, 0.96, 0.220, WHITE, ec=LINE)
 txt(0.040, 0.253, "诚信清单 · 哪些能直接引用 / 哪些必须带前缀 / 哪些已撤回", 14, NAVY, "bold")
+box(0.60, 0.238, 0.375, 0.036, GREEN, ec=GREEN, r=0.006)
+txt(0.787, 0.256, "本轮新突破  同色干扰 0/60 → 58/60（v486 视觉消歧）",
+    10, WHITE, "bold", ha="center")
 
 box(0.040, 0.080, 0.445, 0.150, "#FDECEC", ec="#E8AAAA", r=0.008, lw=0.6)
 txt(0.056, 0.212, "已撤回 · 禁止作为成绩引用", 11, RED, "bold")
@@ -149,7 +152,7 @@ for i, s in enumerate([
 
 # ---------- 页脚 ----------
 txt(0.5, 0.028,
-    "成绩口径零改动 · 全部证据可点开 · CI 每次 push 自动核验 20 项任务 + 22 个权威数字",
+    "成绩口径零改动 · 全部证据可点开 · CI 每次 push 自动核验 20 项任务 + 23 个权威数字",
     10, MUTED, ha="center")
 
 out = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(

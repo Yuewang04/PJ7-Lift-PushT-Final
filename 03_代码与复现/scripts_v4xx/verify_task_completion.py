@@ -69,7 +69,10 @@ def assertions() -> list[tuple[str, str, object, object]]:
     multi = load("05_关键证据/ext_v483_multi_hard.json")
     by_tag = {g["tag"]: g for g in multi["groups"]}
     for tag, expected in (("row_n2", 60), ("row_n3", 60), ("near_n3", 48), ("row_n2_red1", 0)):
-        out.append(("T19", f"干扰组 {tag} 成功数", by_tag[tag]["n_success"], expected))
+        out.append(("T19", f"干扰组 {tag} 成功数（原始）", by_tag[tag]["n_success"], expected))
+    # 第七十四轮 v486：同色组加入视觉消歧后的并列分支，原始 0/60 仍保留在上方断言
+    v486 = load("05_关键证据/ext_v486_red_disambig.json")
+    out.append(("T19", "同色组 v486 消歧后成功数", v486["result"]["n_success"], 58))
 
     dual = load("05_关键证据/ext_twoarm_handover_dual30_e2e.json")
     fresh = load("05_关键证据/ext_twoarm_handover_dual30_newband_60100.json")
@@ -128,7 +131,8 @@ TASKS = [
         "05_关键证据/ext_v482_shape_generality_paired.json",
         "05_关键证据/ext_v485_shape_incremental.json"]),
     ("T19", "老师鼓励拓展③", "多物体干扰视觉选择", "done", [
-        "05_关键证据/ext_v483_multi_hard.json"]),
+        "05_关键证据/ext_v483_multi_hard.json",
+        "05_关键证据/ext_v486_red_disambig.json"]),
     ("T20", "老师鼓励拓展④", "双臂接力搬运", "done", [
         "05_关键证据/ext_twoarm_handover_dual30_e2e.json",
         "05_关键证据/ext_twoarm_handover_dual30_newband_60100.json"]),

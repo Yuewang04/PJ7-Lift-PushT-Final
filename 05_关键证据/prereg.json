@@ -1,0 +1,33 @@
+{
+  "experiment": "v486_red_disambig",
+  "question": "同色红块干扰 0/60 能否用纯视觉连通域消歧救回",
+  "hypothesis": "segment_cube 取所有红像素质心, 同色时目标点落在两红块之间(空气)导致 33 局视觉劫持+27 局语义犹豫; 改用'离画面中心最近的红连通域质心'可恢复目标定位",
+  "method": {
+    "segment": "红色 mask 与 common.segment_cube 逐像素相同(r>55 & r>g+25 & r>b+15 & g<170)",
+    "connected_components": "scipy.ndimage.label 4-连通; 丢弃 area<3",
+    "pick_rule": "候选连通域中, 质心到画面中心(42,42)像素距离最小者为目标; 质心与面积照常送入 raw_p0 + cal3 修正",
+    "single_blob": "只有 1 个连通域时退化为原逻辑",
+    "no_privileged_state": true,
+    "note": "仅改视觉目标点估计; 相机几何常量 CM_POS/CAM_R/CAM_F 为静态先验, 不读 cube_pos"
+  },
+  "frozen": {
+    "ckpt": "03_act/act_lift_v456_cam16k_s1111.pt",
+    "judge": "Lift v456 判据: lift>=0.10m & grasp<=0.10m & hold>=10 & 250 steps",
+    "seed_band": [74100, 74159],
+    "n_episodes": 60,
+    "layout": "row",
+    "n_distract": 2,
+    "n_red": 1,
+    "replan": 16,
+    "device": "cpu"
+  },
+  "baseline": "final_submission/05_关键证据/ext_v483_multi_hard.json 的 row_n2_red1 组 = 0/60",
+  "statistics": "逐 seed 配对 McNemar 精确检验(双侧); 主指标成功率",
+  "decision": {"pass": "成功率显著高于 0/60(p<0.05)且不改变任何主成绩", "fail": "如实发布阴性结果"},
+  "boundaries": [
+    "本实验为拓展三(多物体干扰)的推理侧修复尝试, 不计入 Lift/PushT 主成绩",
+    "不消耗任何 TEST 盲测额度; 种子带 74100-74159 与原干扰实验相同(配对)",
+    "GPU 上用户的 tfus 医学影像训练绝不触碰; 本实验纯 CPU 评测"
+  ],
+  "timestamp": "2026-11-24T03:55:00+08:00"
+}
