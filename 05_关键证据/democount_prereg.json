@@ -1,0 +1,194 @@
+{
+  "experiment": "democount_20v50_freshband",
+  "version": "v1",
+  "timestamp": "2026-11-24T13:55:00+08:00",
+  "author_role": "组员独立复现（非主迭代线）",
+  "question": "示范条数 20 vs 50 对 Lift 闭环成功率有没有影响；影响是否取决于状态表示的信息量",
+  "hypothesis": "当状态表示里已含精确位置信号时 20 条即饱和；当位置需从单目图像估计时，估计噪声使模型需要更多示范，50 条显著优于 20 条",
+  "design": {
+    "task": "robosuite 1.5.2 Lift / Panda / OSC_POSE / agentview 84x84x3",
+    "factors": {
+      "state_mode": [
+        "aug（19 维 = 16 维本体 + 夹爪→方块相对向量，特权，仅机制对照）",
+        "call（19 维 = 16 维本体 + 单目面积-深度定标相对向量，可部署）"
+      ],
+      "n_demo": [
+        20,
+        50
+      ],
+      "train_seed": [
+        1111,
+        2222,
+        3333
+      ]
+    },
+    "cells_frozen_now": [
+      {
+        "mode": "aug",
+        "n_demo": 20,
+        "train_seed": 1111
+      },
+      {
+        "mode": "aug",
+        "n_demo": 20,
+        "train_seed": 2222
+      },
+      {
+        "mode": "aug",
+        "n_demo": 50,
+        "train_seed": 1111
+      },
+      {
+        "mode": "aug",
+        "n_demo": 50,
+        "train_seed": 2222
+      },
+      {
+        "mode": "aug",
+        "n_demo": 50,
+        "train_seed": 3333
+      },
+      {
+        "mode": "call",
+        "n_demo": 20,
+        "train_seed": 1111
+      },
+      {
+        "mode": "call",
+        "n_demo": 50,
+        "train_seed": 1111
+      }
+    ],
+    "cells_to_train_after_freeze": [
+      {
+        "mode": "call",
+        "n_demo": 20,
+        "train_seed": 2222
+      },
+      {
+        "mode": "call",
+        "n_demo": 20,
+        "train_seed": 3333
+      },
+      {
+        "mode": "call",
+        "n_demo": 50,
+        "train_seed": 2222
+      },
+      {
+        "mode": "call",
+        "n_demo": 50,
+        "train_seed": 3333
+      }
+    ],
+    "training": {
+      "script": "03_代码与复现/scripts/02_train_act.py",
+      "demos_aug": "02_demos/lift_demos.hdf5 (obs/state_aug，60 条)",
+      "demos_call": "02_demos/lift_demos_cal.hdf5 (obs/state_call，60 条)",
+      "demo_seeds": [
+        5000,
+        5059
+      ],
+      "demo_episodes": 60,
+      "demo_frames": 3435,
+      "steps": 16000,
+      "batch": 32,
+      "lr": 0.0003,
+      "kl_weight": 0.01,
+      "chunk_len": 32,
+      "img_aug": true,
+      "n20_note": "20 条档取同一批示范的前 20 条（seed 5000-5019），不重新采集",
+      "params": 7559623,
+      "demo_used": {
+        "n50": "前 50 条 seed 5000-5049，2850 帧",
+        "n20": "前 20 条 seed 5000-5019，1144 帧"
+      }
+    },
+    "evaluation": {
+      "script": "03_代码与复现/scripts/03_eval_act.py",
+      "seeds": [
+        9500,
+        9519
+      ],
+      "n_episodes_per_cell": 20,
+      "replan_every": 1,
+      "max_steps": 250,
+      "judge": "lift>=0.10m AND grasp_dist<=0.10m AND hold>=10 控制步",
+      "device": "cuda:0",
+      "mujoco_gl": "glfw"
+    }
+  },
+  "seed_band_declaration": {
+    "band": [
+      9500,
+      9519
+    ],
+    "first_use": true,
+    "evidence": "全仓库 Markdown/JSON 检索无 9500-9599 作为种子带的记录；已占用的 Lift 带为 9000-9049 / 9140-9171 / 9180-9211 / 9220-9251 / 9300-9339 / 9400-9499",
+    "test_set_consumption": "不消耗 Lift 主成绩带 9000-9019；本实验全部结果不计入 20/20 主成绩"
+  },
+  "statistics": {
+    "primary": "同测试带逐 seed 配对的 McNemar 精确检验（双侧）",
+    "effect_report": "成功率 + Wilson 95% CI + 配对不一致对数",
+    "alpha": 0.05,
+    "multi_seed": "同一 cell 跨训练种子的极差单独报告，不并入显著性检验"
+  },
+  "decision_rule": {
+    "support": "配对检验 p<0.05，且 50 条成功率 > 20 条成功率，方向在两种状态表示上给出可解释的差异",
+    "null": "p>=0.05 记为无差异，如实报告为阴性或已饱和",
+    "no_posthoc_change": "本文件冻结后，不改判据、不改种子带、不改 cell 列表；任何追加分析另立 prereg"
+  },
+  "boundaries": [
+    "aug 分支使用特权信息，只用于回答示范数量的影响，不作为可部署成绩",
+    "call 分支可部署，但只在本实验内与 aug 分支对照，不替换主成绩 v456/v448",
+    "每组 20 局，Wilson 区间较宽，结论限定为固定带上的观察值",
+    "训练脚本与评测脚本均为提交包内原脚本，只通过环境变量 MUJOCO_GL 覆盖渲染后端"
+  ],
+  "checkpoints_sha256": [
+    {
+      "file": "act_aug_n20_seed1111_ia.pt",
+      "sha256": "2c6b509073628874b47e8a667a7ed6efb2bfe72d199827f6b8688d0a2efc192c"
+    },
+    {
+      "file": "act_aug_n20_seed2222_ia.pt",
+      "sha256": "3b640bfa885914e5b8f271f9fe5f350068255549c0aab07eb5ce8932a02cf792"
+    },
+    {
+      "file": "act_aug_n50_seed1111_ia.pt",
+      "sha256": "827af9752e0f4c22e76dc7744635cea1517608b1808e2f55f5825f61f63df176"
+    },
+    {
+      "file": "act_aug_n50_seed2222_ia.pt",
+      "sha256": "15a21b3d78a54c00c4ff99113bbee04266d7c7adf90fd97354a30423204e1caf"
+    },
+    {
+      "file": "act_aug_n50_seed3333_ia.pt",
+      "sha256": "4d1968b5b1700dcdca3a58bd4e2bbf330b47f6fd47203a787662e2c751891491"
+    },
+    {
+      "file": "act_call_n20_seed1111_ia.pt",
+      "sha256": "5caf2b86bfadc046a0c94d2ea2797ced573df3ac5b084abd751a9559e2ba4fd3"
+    },
+    {
+      "file": "act_call_n50_seed1111_ia.pt",
+      "sha256": "c7d1d521f956cc2197ccbee0dca4ac6659091ecb7ab48ec43ccde76725694cb2"
+    },
+    {
+      "file": "act_call_n20_seed2222_ia.pt",
+      "sha256": "2089c67d8a02d3861495eb20796ad3569f8799df8a487c90a5c977e07d95c5ed"
+    },
+    {
+      "file": "act_call_n20_seed3333_ia.pt",
+      "sha256": "436a711657f7daa223ee16aa27c909c98e74600ac253709f5a2ea05c9629a836"
+    },
+    {
+      "file": "act_call_n50_seed2222_ia.pt",
+      "sha256": "13db2f7d9eec1f90c7a3c3aae6d4431a0a51158ef4ddda50c8184af118ad3355"
+    },
+    {
+      "file": "act_call_n50_seed3333_ia.pt",
+      "sha256": "9809eea40db0fb383a3854fe49afe95370d3cba0f028f901340c5acabd9b1ca1"
+    }
+  ],
+  "checkpoints_note": "前 7 个权重在冻结时已存在；后 4 个权重在冻结之后训练产生，配置完全按 cells_to_train_after_freeze 执行，未做任何超参改动。"
+}

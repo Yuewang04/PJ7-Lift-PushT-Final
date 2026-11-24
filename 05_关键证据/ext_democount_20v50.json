@@ -1,0 +1,1038 @@
+{
+  "experiment": "democount_20v50",
+  "date": "2026-11-24",
+  "generated_by": "build_democount_evidence.py",
+  "eval_seeds": [
+    9500,
+    9501,
+    9502,
+    9503,
+    9504,
+    9505,
+    9506,
+    9507,
+    9508,
+    9509,
+    9510,
+    9511,
+    9512,
+    9513,
+    9514,
+    9515,
+    9516,
+    9517,
+    9518,
+    9519
+  ],
+  "n_groups": 11,
+  "runs": [
+    {
+      "band": "9500-9519",
+      "mode": "aug",
+      "n_demo": 20,
+      "train_seed": 1111,
+      "k": 19,
+      "n": 20,
+      "rate": 0.95,
+      "wilson95": [
+        0.7639,
+        0.9911
+      ],
+      "steps_mean": 53.47,
+      "steps_median": 45,
+      "failures": {
+        "抬升不足": 1
+      },
+      "per_seed": {
+        "9500": true,
+        "9501": true,
+        "9502": true,
+        "9503": true,
+        "9504": true,
+        "9505": true,
+        "9506": true,
+        "9507": true,
+        "9508": true,
+        "9509": true,
+        "9510": true,
+        "9511": true,
+        "9512": true,
+        "9513": true,
+        "9514": false,
+        "9515": true,
+        "9516": true,
+        "9517": true,
+        "9518": true,
+        "9519": true
+      },
+      "source_file": "eval_dc_aug_n20_s1111.json"
+    },
+    {
+      "band": "9500-9519",
+      "mode": "aug",
+      "n_demo": 20,
+      "train_seed": 2222,
+      "k": 20,
+      "n": 20,
+      "rate": 1.0,
+      "wilson95": [
+        0.8389,
+        1.0
+      ],
+      "steps_mean": 53.15,
+      "steps_median": 45,
+      "failures": {},
+      "per_seed": {
+        "9500": true,
+        "9501": true,
+        "9502": true,
+        "9503": true,
+        "9504": true,
+        "9505": true,
+        "9506": true,
+        "9507": true,
+        "9508": true,
+        "9509": true,
+        "9510": true,
+        "9511": true,
+        "9512": true,
+        "9513": true,
+        "9514": true,
+        "9515": true,
+        "9516": true,
+        "9517": true,
+        "9518": true,
+        "9519": true
+      },
+      "source_file": "eval_dc_aug_n20_s2222.json"
+    },
+    {
+      "band": "9500-9519",
+      "mode": "aug",
+      "n_demo": 50,
+      "train_seed": 1111,
+      "k": 19,
+      "n": 20,
+      "rate": 0.95,
+      "wilson95": [
+        0.7639,
+        0.9911
+      ],
+      "steps_mean": 47.05,
+      "steps_median": 45,
+      "failures": {
+        "抓空/未抓取": 1
+      },
+      "per_seed": {
+        "9500": true,
+        "9501": true,
+        "9502": true,
+        "9503": true,
+        "9504": true,
+        "9505": true,
+        "9506": true,
+        "9507": true,
+        "9508": true,
+        "9509": true,
+        "9510": false,
+        "9511": true,
+        "9512": true,
+        "9513": true,
+        "9514": true,
+        "9515": true,
+        "9516": true,
+        "9517": true,
+        "9518": true,
+        "9519": true
+      },
+      "source_file": "eval_dc_aug_n50_s1111.json"
+    },
+    {
+      "band": "9500-9519",
+      "mode": "aug",
+      "n_demo": 50,
+      "train_seed": 2222,
+      "k": 11,
+      "n": 20,
+      "rate": 0.55,
+      "wilson95": [
+        0.3421,
+        0.7418
+      ],
+      "steps_mean": 89.64,
+      "steps_median": 59,
+      "failures": {
+        "抓空/未抓取": 5,
+        "未抬起": 4
+      },
+      "per_seed": {
+        "9500": true,
+        "9501": false,
+        "9502": true,
+        "9503": true,
+        "9504": true,
+        "9505": true,
+        "9506": false,
+        "9507": true,
+        "9508": true,
+        "9509": false,
+        "9510": false,
+        "9511": false,
+        "9512": false,
+        "9513": false,
+        "9514": true,
+        "9515": false,
+        "9516": true,
+        "9517": true,
+        "9518": false,
+        "9519": true
+      },
+      "source_file": "eval_dc_aug_n50_s2222.json"
+    },
+    {
+      "band": "9500-9519",
+      "mode": "aug",
+      "n_demo": 50,
+      "train_seed": 3333,
+      "k": 20,
+      "n": 20,
+      "rate": 1.0,
+      "wilson95": [
+        0.8389,
+        1.0
+      ],
+      "steps_mean": 47.6,
+      "steps_median": 44,
+      "failures": {},
+      "per_seed": {
+        "9500": true,
+        "9501": true,
+        "9502": true,
+        "9503": true,
+        "9504": true,
+        "9505": true,
+        "9506": true,
+        "9507": true,
+        "9508": true,
+        "9509": true,
+        "9510": true,
+        "9511": true,
+        "9512": true,
+        "9513": true,
+        "9514": true,
+        "9515": true,
+        "9516": true,
+        "9517": true,
+        "9518": true,
+        "9519": true
+      },
+      "source_file": "eval_dc_aug_n50_s3333.json"
+    },
+    {
+      "band": "9500-9519",
+      "mode": "call",
+      "n_demo": 20,
+      "train_seed": 1111,
+      "k": 9,
+      "n": 20,
+      "rate": 0.45,
+      "wilson95": [
+        0.2582,
+        0.6579
+      ],
+      "steps_mean": 51.78,
+      "steps_median": 45,
+      "failures": {
+        "抓空/未抓取": 1,
+        "抬升不足": 1,
+        "未抬起": 9
+      },
+      "per_seed": {
+        "9500": false,
+        "9501": false,
+        "9502": true,
+        "9503": true,
+        "9504": false,
+        "9505": true,
+        "9506": true,
+        "9507": true,
+        "9508": true,
+        "9509": false,
+        "9510": false,
+        "9511": false,
+        "9512": false,
+        "9513": true,
+        "9514": true,
+        "9515": false,
+        "9516": false,
+        "9517": false,
+        "9518": false,
+        "9519": true
+      },
+      "source_file": "eval_dc_call_n20_s1111.json"
+    },
+    {
+      "band": "9500-9519",
+      "mode": "call",
+      "n_demo": 20,
+      "train_seed": 2222,
+      "k": 12,
+      "n": 20,
+      "rate": 0.6,
+      "wilson95": [
+        0.3866,
+        0.7812
+      ],
+      "steps_mean": 51.08,
+      "steps_median": 47,
+      "failures": {
+        "抓空/未抓取": 3,
+        "未抬起": 5
+      },
+      "per_seed": {
+        "9500": true,
+        "9501": false,
+        "9502": true,
+        "9503": false,
+        "9504": true,
+        "9505": true,
+        "9506": true,
+        "9507": true,
+        "9508": true,
+        "9509": false,
+        "9510": false,
+        "9511": false,
+        "9512": false,
+        "9513": true,
+        "9514": true,
+        "9515": true,
+        "9516": true,
+        "9517": true,
+        "9518": false,
+        "9519": false
+      },
+      "source_file": "eval_dc_call_n20_s2222.json"
+    },
+    {
+      "band": "9500-9519",
+      "mode": "call",
+      "n_demo": 20,
+      "train_seed": 3333,
+      "k": 11,
+      "n": 20,
+      "rate": 0.55,
+      "wilson95": [
+        0.3421,
+        0.7418
+      ],
+      "steps_mean": 60.64,
+      "steps_median": 46,
+      "failures": {
+        "抓空/未抓取": 2,
+        "未抬起": 7
+      },
+      "per_seed": {
+        "9500": true,
+        "9501": true,
+        "9502": true,
+        "9503": false,
+        "9504": true,
+        "9505": true,
+        "9506": true,
+        "9507": true,
+        "9508": true,
+        "9509": false,
+        "9510": false,
+        "9511": false,
+        "9512": false,
+        "9513": false,
+        "9514": true,
+        "9515": true,
+        "9516": false,
+        "9517": true,
+        "9518": false,
+        "9519": false
+      },
+      "source_file": "eval_dc_call_n20_s3333.json"
+    },
+    {
+      "band": "9500-9519",
+      "mode": "call",
+      "n_demo": 50,
+      "train_seed": 1111,
+      "k": 17,
+      "n": 20,
+      "rate": 0.85,
+      "wilson95": [
+        0.6396,
+        0.9476
+      ],
+      "steps_mean": 42.59,
+      "steps_median": 43,
+      "failures": {
+        "未抬起": 3
+      },
+      "per_seed": {
+        "9500": true,
+        "9501": true,
+        "9502": true,
+        "9503": true,
+        "9504": true,
+        "9505": true,
+        "9506": true,
+        "9507": true,
+        "9508": true,
+        "9509": true,
+        "9510": true,
+        "9511": true,
+        "9512": true,
+        "9513": false,
+        "9514": false,
+        "9515": false,
+        "9516": true,
+        "9517": true,
+        "9518": true,
+        "9519": true
+      },
+      "source_file": "eval_dc_call_n50_s1111.json"
+    },
+    {
+      "band": "9500-9519",
+      "mode": "call",
+      "n_demo": 50,
+      "train_seed": 2222,
+      "k": 17,
+      "n": 20,
+      "rate": 0.85,
+      "wilson95": [
+        0.6396,
+        0.9476
+      ],
+      "steps_mean": 44.88,
+      "steps_median": 45,
+      "failures": {
+        "未抬起": 3
+      },
+      "per_seed": {
+        "9500": true,
+        "9501": true,
+        "9502": true,
+        "9503": true,
+        "9504": true,
+        "9505": true,
+        "9506": true,
+        "9507": true,
+        "9508": true,
+        "9509": false,
+        "9510": false,
+        "9511": true,
+        "9512": false,
+        "9513": true,
+        "9514": true,
+        "9515": true,
+        "9516": true,
+        "9517": true,
+        "9518": true,
+        "9519": true
+      },
+      "source_file": "eval_dc_call_n50_s2222.json"
+    },
+    {
+      "band": "9500-9519",
+      "mode": "call",
+      "n_demo": 50,
+      "train_seed": 3333,
+      "k": 12,
+      "n": 20,
+      "rate": 0.6,
+      "wilson95": [
+        0.3866,
+        0.7812
+      ],
+      "steps_mean": 43.67,
+      "steps_median": 44,
+      "failures": {
+        "抓空/未抓取": 1,
+        "未抬起": 7
+      },
+      "per_seed": {
+        "9500": true,
+        "9501": true,
+        "9502": true,
+        "9503": true,
+        "9504": false,
+        "9505": true,
+        "9506": false,
+        "9507": true,
+        "9508": true,
+        "9509": false,
+        "9510": false,
+        "9511": false,
+        "9512": false,
+        "9513": false,
+        "9514": true,
+        "9515": false,
+        "9516": true,
+        "9517": true,
+        "9518": true,
+        "9519": true
+      },
+      "source_file": "eval_dc_call_n50_s3333.json"
+    }
+  ],
+  "paired_tests": [
+    {
+      "band": "9500-9519",
+      "mode": "aug",
+      "train_seed": 1111,
+      "n_pairs": 20,
+      "table": {
+        "both_ok": 18,
+        "only_n20": 1,
+        "only_n50": 1,
+        "both_fail": 0
+      },
+      "discordant": 2,
+      "p_exact_two_sided": 1.0
+    },
+    {
+      "band": "9500-9519",
+      "mode": "aug",
+      "train_seed": 2222,
+      "n_pairs": 20,
+      "table": {
+        "both_ok": 11,
+        "only_n20": 9,
+        "only_n50": 0,
+        "both_fail": 0
+      },
+      "discordant": 9,
+      "p_exact_two_sided": 0.003906
+    },
+    {
+      "band": "9500-9519",
+      "mode": "call",
+      "train_seed": 1111,
+      "n_pairs": 20,
+      "table": {
+        "both_ok": 7,
+        "only_n20": 2,
+        "only_n50": 10,
+        "both_fail": 1
+      },
+      "discordant": 12,
+      "p_exact_two_sided": 0.038574
+    },
+    {
+      "band": "9500-9519",
+      "mode": "call",
+      "train_seed": 2222,
+      "n_pairs": 20,
+      "table": {
+        "both_ok": 12,
+        "only_n20": 0,
+        "only_n50": 5,
+        "both_fail": 3
+      },
+      "discordant": 5,
+      "p_exact_two_sided": 0.0625
+    },
+    {
+      "band": "9500-9519",
+      "mode": "call",
+      "train_seed": 3333,
+      "n_pairs": 20,
+      "table": {
+        "both_ok": 8,
+        "only_n20": 3,
+        "only_n50": 4,
+        "both_fail": 5
+      },
+      "discordant": 7,
+      "p_exact_two_sided": 1.0
+    }
+  ],
+  "seed_variance": {
+    "aug_n20": {
+      "rates": {
+        "1111": 0.95,
+        "2222": 1.0
+      },
+      "range_pp": 5.0
+    },
+    "aug_n50": {
+      "rates": {
+        "1111": 0.95,
+        "2222": 0.55,
+        "3333": 1.0
+      },
+      "range_pp": 45.0
+    },
+    "call_n20": {
+      "rates": {
+        "1111": 0.45,
+        "2222": 0.6,
+        "3333": 0.55
+      },
+      "range_pp": 15.0
+    },
+    "call_n50": {
+      "rates": {
+        "1111": 0.85,
+        "2222": 0.85,
+        "3333": 0.6
+      },
+      "range_pp": 25.0
+    }
+  },
+  "band_sensitivity": [
+    {
+      "mode": "aug",
+      "n_demo": 20,
+      "train_seed": 1111,
+      "band_9000_9019": 20,
+      "band_9500_9519": 19,
+      "n": 20,
+      "delta": -1
+    },
+    {
+      "mode": "aug",
+      "n_demo": 20,
+      "train_seed": 2222,
+      "band_9000_9019": 19,
+      "band_9500_9519": 20,
+      "n": 20,
+      "delta": 1
+    },
+    {
+      "mode": "aug",
+      "n_demo": 50,
+      "train_seed": 1111,
+      "band_9000_9019": 19,
+      "band_9500_9519": 19,
+      "n": 20,
+      "delta": 0
+    },
+    {
+      "mode": "aug",
+      "n_demo": 50,
+      "train_seed": 2222,
+      "band_9000_9019": 13,
+      "band_9500_9519": 11,
+      "n": 20,
+      "delta": -2
+    },
+    {
+      "mode": "aug",
+      "n_demo": 50,
+      "train_seed": 3333,
+      "band_9000_9019": 20,
+      "band_9500_9519": 20,
+      "n": 20,
+      "delta": 0
+    },
+    {
+      "mode": "call",
+      "n_demo": 20,
+      "train_seed": 1111,
+      "band_9000_9019": 9,
+      "band_9500_9519": 9,
+      "n": 20,
+      "delta": 0
+    },
+    {
+      "mode": "call",
+      "n_demo": 50,
+      "train_seed": 1111,
+      "band_9000_9019": 17,
+      "band_9500_9519": 17,
+      "n": 20,
+      "delta": 0
+    }
+  ],
+  "protocol": {
+    "task": "robosuite 1.5.2 Lift / Panda / OSC_POSE / agentview 84x84x3",
+    "training": {
+      "script": "03_代码与复现/scripts/02_train_act.py",
+      "demos_aug": "02_demos/lift_demos.hdf5 (obs/state_aug，60 条)",
+      "demos_call": "02_demos/lift_demos_cal.hdf5 (obs/state_call，60 条)",
+      "demo_seeds": [
+        5000,
+        5059
+      ],
+      "demo_episodes": 60,
+      "demo_frames": 3435,
+      "steps": 16000,
+      "batch": 32,
+      "lr": 0.0003,
+      "kl_weight": 0.01,
+      "chunk_len": 32,
+      "img_aug": true,
+      "n20_note": "20 条档取同一批示范的前 20 条（seed 5000-5019），不重新采集",
+      "params": 7559623,
+      "demo_used": {
+        "n50": "前 50 条 seed 5000-5049，2850 帧",
+        "n20": "前 20 条 seed 5000-5019，1144 帧"
+      }
+    },
+    "evaluation": {
+      "script": "03_代码与复现/scripts/03_eval_act.py",
+      "seeds": [
+        9500,
+        9519
+      ],
+      "n_episodes_per_cell": 20,
+      "replan_every": 1,
+      "max_steps": 250,
+      "judge": "lift>=0.10m AND grasp_dist<=0.10m AND hold>=10 控制步",
+      "device": "cuda:0",
+      "mujoco_gl": "glfw"
+    },
+    "statistics": {
+      "primary": "同测试带逐 seed 配对的 McNemar 精确检验（双侧）",
+      "effect_report": "成功率 + Wilson 95% CI + 配对不一致对数",
+      "alpha": 0.05,
+      "multi_seed": "同一 cell 跨训练种子的极差单独报告，不并入显著性检验"
+    },
+    "decision_rule": {
+      "support": "配对检验 p<0.05，且 50 条成功率 > 20 条成功率，方向在两种状态表示上给出可解释的差异",
+      "null": "p>=0.05 记为无差异，如实报告为阴性或已饱和",
+      "no_posthoc_change": "本文件冻结后，不改判据、不改种子带、不改 cell 列表；任何追加分析另立 prereg"
+    }
+  },
+  "protocol_source": "democount_prereg.json",
+  "prereg_timestamp": "2026-11-24T13:55:00+08:00",
+  "note": "aug 分支含特权位置信号，仅作机制对照；call 分支为可部署分支。本表不计入 Lift/PushT 主成绩。",
+  "runs_legacy_band_9000": [
+    {
+      "band": "9000-9019",
+      "mode": "aug",
+      "n_demo": 20,
+      "train_seed": 1111,
+      "k": 20,
+      "n": 20,
+      "rate": 1.0,
+      "wilson95": [
+        0.8389,
+        1.0
+      ],
+      "steps_mean": 50.15,
+      "steps_median": 45,
+      "failures": {},
+      "per_seed": {
+        "9000": true,
+        "9001": true,
+        "9002": true,
+        "9003": true,
+        "9004": true,
+        "9005": true,
+        "9006": true,
+        "9007": true,
+        "9008": true,
+        "9009": true,
+        "9010": true,
+        "9011": true,
+        "9012": true,
+        "9013": true,
+        "9014": true,
+        "9015": true,
+        "9016": true,
+        "9017": true,
+        "9018": true,
+        "9019": true
+      },
+      "source_file": "eval_aug_n20_s1111.json"
+    },
+    {
+      "band": "9000-9019",
+      "mode": "aug",
+      "n_demo": 20,
+      "train_seed": 2222,
+      "k": 19,
+      "n": 20,
+      "rate": 0.95,
+      "wilson95": [
+        0.7639,
+        0.9911
+      ],
+      "steps_mean": 59.89,
+      "steps_median": 45,
+      "failures": {
+        "抓空/未抓取": 1
+      },
+      "per_seed": {
+        "9000": true,
+        "9001": true,
+        "9002": true,
+        "9003": false,
+        "9004": true,
+        "9005": true,
+        "9006": true,
+        "9007": true,
+        "9008": true,
+        "9009": true,
+        "9010": true,
+        "9011": true,
+        "9012": true,
+        "9013": true,
+        "9014": true,
+        "9015": true,
+        "9016": true,
+        "9017": true,
+        "9018": true,
+        "9019": true
+      },
+      "source_file": "eval_aug_n20_s2222.json"
+    },
+    {
+      "band": "9000-9019",
+      "mode": "aug",
+      "n_demo": 50,
+      "train_seed": 1111,
+      "k": 19,
+      "n": 20,
+      "rate": 0.95,
+      "wilson95": [
+        0.7639,
+        0.9911
+      ],
+      "steps_mean": 46.32,
+      "steps_median": 44,
+      "failures": {
+        "抓空/未抓取": 1
+      },
+      "per_seed": {
+        "9000": true,
+        "9001": true,
+        "9002": true,
+        "9003": false,
+        "9004": true,
+        "9005": true,
+        "9006": true,
+        "9007": true,
+        "9008": true,
+        "9009": true,
+        "9010": true,
+        "9011": true,
+        "9012": true,
+        "9013": true,
+        "9014": true,
+        "9015": true,
+        "9016": true,
+        "9017": true,
+        "9018": true,
+        "9019": true
+      },
+      "source_file": "eval_aug_n50_s1111.json"
+    },
+    {
+      "band": "9000-9019",
+      "mode": "aug",
+      "n_demo": 50,
+      "train_seed": 2222,
+      "k": 13,
+      "n": 20,
+      "rate": 0.65,
+      "wilson95": [
+        0.4329,
+        0.8188
+      ],
+      "steps_mean": 104.92,
+      "steps_median": 77,
+      "failures": {
+        "抓空/未抓取": 3,
+        "未抬起": 4
+      },
+      "per_seed": {
+        "9000": true,
+        "9001": true,
+        "9002": true,
+        "9003": false,
+        "9004": true,
+        "9005": false,
+        "9006": true,
+        "9007": true,
+        "9008": false,
+        "9009": true,
+        "9010": false,
+        "9011": false,
+        "9012": false,
+        "9013": true,
+        "9014": true,
+        "9015": true,
+        "9016": true,
+        "9017": true,
+        "9018": true,
+        "9019": false
+      },
+      "source_file": "eval_aug_n50_s2222.json"
+    },
+    {
+      "band": "9000-9019",
+      "mode": "aug",
+      "n_demo": 50,
+      "train_seed": 3333,
+      "k": 20,
+      "n": 20,
+      "rate": 1.0,
+      "wilson95": [
+        0.8389,
+        1.0
+      ],
+      "steps_mean": 53.15,
+      "steps_median": 45,
+      "failures": {},
+      "per_seed": {
+        "9000": true,
+        "9001": true,
+        "9002": true,
+        "9003": true,
+        "9004": true,
+        "9005": true,
+        "9006": true,
+        "9007": true,
+        "9008": true,
+        "9009": true,
+        "9010": true,
+        "9011": true,
+        "9012": true,
+        "9013": true,
+        "9014": true,
+        "9015": true,
+        "9016": true,
+        "9017": true,
+        "9018": true,
+        "9019": true
+      },
+      "source_file": "eval_aug_n50_s3333.json"
+    },
+    {
+      "band": "9000-9019",
+      "mode": "call",
+      "n_demo": 20,
+      "train_seed": 1111,
+      "k": 9,
+      "n": 20,
+      "rate": 0.45,
+      "wilson95": [
+        0.2582,
+        0.6579
+      ],
+      "steps_mean": 67.56,
+      "steps_median": 43,
+      "failures": {
+        "抓空/未抓取": 1,
+        "抬升不足": 1,
+        "未抬起": 9
+      },
+      "per_seed": {
+        "9000": true,
+        "9001": false,
+        "9002": true,
+        "9003": true,
+        "9004": true,
+        "9005": false,
+        "9006": true,
+        "9007": true,
+        "9008": false,
+        "9009": true,
+        "9010": false,
+        "9011": true,
+        "9012": false,
+        "9013": true,
+        "9014": false,
+        "9015": false,
+        "9016": false,
+        "9017": false,
+        "9018": false,
+        "9019": false
+      },
+      "source_file": "eval_call_n20_s1111.json"
+    },
+    {
+      "band": "9000-9019",
+      "mode": "call",
+      "n_demo": 50,
+      "train_seed": 1111,
+      "k": 17,
+      "n": 20,
+      "rate": 0.85,
+      "wilson95": [
+        0.6396,
+        0.9476
+      ],
+      "steps_mean": 42.59,
+      "steps_median": 42,
+      "failures": {
+        "未抬起": 3
+      },
+      "per_seed": {
+        "9000": true,
+        "9001": true,
+        "9002": true,
+        "9003": true,
+        "9004": true,
+        "9005": true,
+        "9006": true,
+        "9007": true,
+        "9008": true,
+        "9009": true,
+        "9010": true,
+        "9011": false,
+        "9012": true,
+        "9013": true,
+        "9014": true,
+        "9015": false,
+        "9016": true,
+        "9017": false,
+        "9018": true,
+        "9019": true
+      },
+      "source_file": "eval_call_n50_s1111.json"
+    }
+  ],
+  "paired_tests_legacy_band_9000": [
+    {
+      "band": "9000-9019",
+      "mode": "aug",
+      "train_seed": 1111,
+      "n_pairs": 20,
+      "table": {
+        "both_ok": 19,
+        "only_n20": 1,
+        "only_n50": 0,
+        "both_fail": 0
+      },
+      "discordant": 1,
+      "p_exact_two_sided": 1.0
+    },
+    {
+      "band": "9000-9019",
+      "mode": "aug",
+      "train_seed": 2222,
+      "n_pairs": 20,
+      "table": {
+        "both_ok": 13,
+        "only_n20": 6,
+        "only_n50": 0,
+        "both_fail": 1
+      },
+      "discordant": 6,
+      "p_exact_two_sided": 0.03125
+    },
+    {
+      "band": "9000-9019",
+      "mode": "call",
+      "train_seed": 1111,
+      "n_pairs": 20,
+      "table": {
+        "both_ok": 8,
+        "only_n20": 1,
+        "only_n50": 9,
+        "both_fail": 2
+      },
+      "discordant": 10,
+      "p_exact_two_sided": 0.021484
+    }
+  ]
+}

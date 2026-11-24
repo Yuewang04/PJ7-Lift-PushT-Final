@@ -1,0 +1,19 @@
+{
+  "torch": "2.4.1+cu124",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "vram_gb": 8.0,
+  "mujoco": "3.3.7",
+  "robosuite": "1.5.2",
+  "obs_shapes": {
+    "agentview_image": [
+      84,
+      84,
+      3
+    ]
+  },
+  "state_dim": 3,
+  "step_ok": true,
+  "img_dtype": "uint8",
+  "img_nonzero": 0.0
+}
