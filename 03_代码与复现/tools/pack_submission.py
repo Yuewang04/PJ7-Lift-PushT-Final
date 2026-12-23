@@ -6,7 +6,7 @@ Enforces Fudan ICE50015.02 final project requirements:
   2. 02_模型权重/            (4 frozen flagship .pt checkpoints + SHA256 ledger)
   3. 03_成员报告/            (5 individual reports: 姓名_学号_期末报告.pdf/.docx)
   4. 04_实验结果与可视化/    (E1-E17 & E8d JSON evidence + 29 pub_figs + 19 MP4s <= 500 MB eLearning cap)
-  5. 05_Pre材料/             (final locked PPTX + PDF + 8-min defense script)
+  5. 05_Pre材料/             (final locked PPTX with per-slide speaker notes)
 
 Usage:
   python 03_代码与复现/tools/pack_submission.py --dry-run
@@ -57,9 +57,17 @@ def collect_plan(reports_dir: Path | None) -> tuple[list[tuple[Path, str]], dict
     code_root = REPO / "03_代码与复现"
     for f in _iter_files(code_root, skip_parts=SKIP_DIRS | {"checkpoints"}):
         items.append((f, f"01_代码与README/03_代码与复现/{f.relative_to(code_root).as_posix()}"))
+    # 关键证据 JSON 副本随 01 代码目录一起提交，解压后可直接运行 reproduce.py --mode audit
+    for f in sorted((REPO / "05_关键证据").iterdir()):
+        if f.is_file() and f.suffix.lower() in {".json", ".md"}:
+            items.append((f, f"01_代码与README/05_关键证据/{f.name}"))
 
-    # 2. Frozen model weights
+    # 2. Frozen model weights (also fallback to sibling 02_模型权重/ when running inside unzipped eLearning bundle)
     ckpt_dir = code_root / "checkpoints"
+    if not ckpt_dir.is_dir():
+        _bundle_ckpt = REPO.parent / "02_模型权重"
+        if _bundle_ckpt.is_dir():
+            ckpt_dir = _bundle_ckpt
     ckpts = sorted(ckpt_dir.glob("*.pt"))
     for f in ckpts:
         items.append((f, f"02_模型权重/{f.name}"))
@@ -80,17 +88,27 @@ def collect_plan(reports_dir: Path | None) -> tuple[list[tuple[Path, str]], dict
     for f in sorted(ev_dir.iterdir()):
         if f.is_file() and f.suffix.lower() in {".json", ".md"}:
             items.append((f, f"04_实验结果与可视化/关键证据_JSON/{f.name}"))
-    for f in sorted((REPO / "assets" / "pub_figs").glob("*.png")):
+    pub_figs_dir = REPO / "assets" / "pub_figs"
+    if not pub_figs_dir.is_dir():
+        pub_figs_dir = REPO.parent / "04_实验结果与可视化" / "出版级图表_450DPI"
+    for f in sorted(pub_figs_dir.glob("*.png")):
         items.append((f, f"04_实验结果与可视化/出版级图表_450DPI/{f.name}"))
-    for f in sorted((REPO / "02_Pre汇报" / "demo_videos").glob("*.mp4")):
-        items.append((f, f"04_实验结果与可视化/闭环演示视频_1200x900/{f.name}"))
+    videos_dir = REPO / "02_Pre汇报" / "demo_videos"
+    if not videos_dir.is_dir():
+        videos_dir = REPO.parent / "04_实验结果与可视化" / "闭环演示视频_1440x880"
+    for f in sorted(videos_dir.glob("*.mp4")):
+        items.append((f, f"04_实验结果与可视化/闭环演示视频_1440x880/{f.name}"))
     console = REPO / "02_Pre汇报" / "PJ7_交互式实验与答辩控制台.html"
+    if not console.is_file():
+        console = REPO.parent / "04_实验结果与可视化" / "PJ7_交互式实验与答辩控制台.html"
     if console.is_file():
         items.append((console, f"04_实验结果与可视化/{console.name}"))
 
     # 5. Pre materials (locked upon submission)
-    for name in ["PJ7_期末答辩汇报.pptx", "PJ7_期末答辩汇报.pdf", "PJ7_答辩讲稿_8分钟.md"]:
+    for name in ["PJ7_期末答辩汇报.pptx"]:
         f = REPO / "02_Pre汇报" / name
+        if not f.is_file():
+            f = REPO.parent / "05_Pre材料" / name
         if f.is_file():
             items.append((f, f"05_Pre材料/{name}"))
 
@@ -117,20 +135,28 @@ def _weights_readme(ckpts: list[Path]) -> str:
     for p in ckpts:
         h = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
         lines.append(f"| `{p.name}` | {p.stat().st_size / 1e6:.2f} | `{h}` |")
+    lines += [
+        "",
+        "## 权重覆盖范围与无需权重的方法",
+        "",
+        "- 上表 4 个冻结权重对应主线结果：Lift 固定测试集（20/20，`lift_v456_dualcam_16k.pt`）、四色 CoordConv-ACT（552/600 = 92.0%，`lift_coordconv_v3_s1111_12k.pt`）、PushT 固定测试集（19/20，`pusht_v448_temporal_h2_48k.pt`）与 PushT 单回合零重置视觉刹车（178/200 = 89.0%，`pusht_vis_brake_net.pt`）。",
+        "- **无需权重的方法**：双臂接力 E8d 为零神经权重的纯几何控制（双视角 RGB-D 点云定姿与空中木柄跟踪），不依赖任何 `.pt` 文件，对应脚本为 `01_代码与README/03_代码与复现/reference_experiments/run_e8d_twoarm_depth_servo.py`。",
+        "- E1–E17 其余拓展实验的权重未随包，可按 `01_代码与README/03_代码与复现/reference_experiments/` 中对应脚本从头训练复现。",
+    ]
     return "\n".join(lines) + "\n"
 
 
 def rewrite_console_for_bundle(html: str) -> str:
     """Remap offline HTML console paths for the unzipped eLearning 5-folder layout (MP4-only, well under 500 MB)."""
     html = html.replace("../assets/pub_figs/", "出版级图表_450DPI/")
-    html = html.replace("demo_videos/", "闭环演示视频_1200x900/")
-    html = html.replace('href="PJ7_期末答辩汇报.pdf"', 'href="../05_Pre材料/PJ7_期末答辩汇报.pdf"')
+    html = html.replace("demo_videos/", "闭环演示视频_1440x880/")
+    html = html.replace('href="PJ7_期末答辩汇报.pptx"', 'href="../05_Pre材料/PJ7_期末答辩汇报.pptx"')
     html = html.replace('const GIF_PREFIX = "../assets/rollouts/";', 'const GIF_PREFIX = "";')
     # Strip excluded GIF tags (omitted intentionally to keep visual bundle compact and well below 500 MB) and default to MP4
     html = re.sub(r'\s*<img class="m-gif"[^>]*/>\s*', "\n          ", html)
     html = html.replace(
-        '<video class="m-mp4" src="闭环演示视频_1200x900/',
-        '<video class="m-mp4" style="display:inline-block;max-width:100%;border-radius:6px;" src="闭环演示视频_1200x900/',
+        '<video class="m-mp4" src="闭环演示视频_1440x880/',
+        '<video class="m-mp4" style="display:inline-block;max-width:100%;border-radius:6px;" src="闭环演示视频_1440x880/',
     )
     html = html.replace('style="display:none;max-width:100%;border-radius:6px;" ', "")
     html = re.sub(r'\s*<button class="pill-btn active" id="btn-gif"[^>]*>.*?</button>', "", html)
@@ -143,13 +169,13 @@ def _submission_root_readme(st: dict) -> str:
     return (
         "# 复旦大学《机器学习》期末大作业提交包（第 15 组 · PJ7）\n\n"
         "## 目录结构\n"
-        "- `01_代码与README/`：完整自包含代码包、复现脚本、47 项离线单元测试与合规说明。\n"
-        "- `02_模型权重/`：4 个核心冻结 `.pt` 权重与 `WEIGHTS_README.md` 校验台账。\n"
+        "- `01_代码与README/`：完整自包含代码包、复现脚本、47 项离线单元测试、合规说明，以及一份 `05_关键证据/` 证据 JSON 副本（供解压后直接运行 `reproduce.py --mode audit`）。\n"
+        "- `02_模型权重/`：4 个核心冻结 `.pt` 权重与 `WEIGHTS_README.md` 校验台账（含无需权重方法说明）。\n"
         "- `03_成员报告/`：5 位成员独立期末报告（`姓名_学号_期末报告.pdf/.docx`）。\n"
         f"- `04_实验结果与可视化/`：E1–E17 & E8d 权威 JSON、29 幅 450 DPI 大字版图表、19 支 `1440×880` Retina MP4 与可直接双击打开的离线控制台（可视化合计 **{st['visual_mb']:.2f} MB / 500.00 MB**）。\n"
-        "- `05_Pre材料/`：最终锁定版 32 页答辩 PPTX、带 32 条书签 PDF 与 8 分钟讲稿（eLearning 规定提交后不接受修改）。\n\n"
+        "- `05_Pre材料/`：最终答辩 PPTX（16 页，含逐页讲稿备注；eLearning 规定提交后不接受修改）。\n\n"
         "## 离线复现说明\n"
-        "若需在解压目录内运行 `01_代码与README/reproduce.py`，请将 `02_模型权重/*.pt` 复制到 `01_代码与README/03_代码与复现/checkpoints/`，并将 `04_实验结果与可视化/关键证据_JSON/` 复制为 `01_代码与README/05_关键证据/`；或直接克隆随附 GitHub 仓库一键运行 `python reproduce.py --mode audit`。\n"
+        "解压后可直接在 `01_代码与README/` 下运行 `python reproduce.py --mode audit`：代码会自动从同级 `02_模型权重/` 读取 4 个冻结权重（`pj7/config.py` 中的路径回退），证据 JSON 已随 `01_代码与README/05_关键证据/` 附带，无需手动复制。\n"
     )
 
 

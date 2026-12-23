@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build flagship 32-slide large-font projection PPTX (15 main + 17 appendix) and export native PDF with 32 bookmarks."""
+"""LEGACY（已停用）: build the old 32-slide large-font projection PPTX (15 main + 17 appendix) and export PDF with 32 bookmarks.
+
+当前最终答辩材料为 `02_Pre汇报/PJ7_期末答辩汇报.pptx`（16 页，含逐页讲稿备注）。
+本脚本仅留档用于复现旧版 32 页草稿，输出文件名带 `_旧版32页` 后缀，不会覆盖最终版。"""
 from __future__ import annotations
 
 import io
@@ -21,8 +24,8 @@ FIGS = REPO / "assets" / "pub_figs"
 SCENES = REPO / "assets" / "clean_scenes"
 VIDEOS = REPO / "02_Pre汇报" / "demo_videos"
 POSTERS = REPO / "assets" / "rollouts" / "posters"
-OUT_PPTX = REPO / "02_Pre汇报" / "PJ7_期末答辩汇报.pptx"
-OUT_PDF = REPO / "02_Pre汇报" / "PJ7_期末答辩汇报.pdf"
+OUT_PPTX = REPO / "02_Pre汇报" / "PJ7_期末答辩汇报_旧版32页.pptx"
+OUT_PDF = REPO / "02_Pre汇报" / "PJ7_期末答辩汇报_旧版32页.pdf"
 
 # Swiss Gallery · Warm Alabaster Editorial Palette
 NAVY = RGBColor(0x1A, 0x1B, 0x1E)       # Obsidian Editorial Ink

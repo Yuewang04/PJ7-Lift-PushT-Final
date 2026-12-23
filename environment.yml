@@ -25,3 +25,5 @@ dependencies:
       - python-docx>=1.1.0
       - imageio>=2.31.0
       - pytest>=7.4.0
+      # 可选依赖：仅单目深度（Depth-Anything-V2）对照实验需要
+      # - transformers>=4.40.0

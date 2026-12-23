@@ -13,8 +13,8 @@
     2. 二进制扩展名 -> 原字节直接哈希（不做任何改写）。
 
 用法:
-    python 03_代码与复现/rebuild_manifest.py            # 重建
-    python 03_代码与复现/rebuild_manifest.py --check     # 只校验，不写盘
+    python 03_代码与复现/pj7/rebuild_manifest.py            # 重建
+    python 03_代码与复现/pj7/rebuild_manifest.py --check     # 只校验，不写盘
 """
 from __future__ import annotations
 

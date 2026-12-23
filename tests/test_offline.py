@@ -453,6 +453,24 @@ def test_e11_edge_deployment_evidence_integrity():
     assert s["fp32_full"]["pusht_20"]["n_ok"] == 19 and s["strip_int8"]["pusht_20"]["n_ok"] == 15
 
 
+def _resolve_console_html() -> Path:
+    p = REPO / "02_Pre汇报" / "PJ7_交互式实验与答辩控制台.html"
+    if not p.is_file():
+        b = REPO.parent / "04_实验结果与可视化" / "PJ7_交互式实验与答辩控制台.html"
+        if b.is_file():
+            return b
+    return p
+
+
+def _resolve_pptx_file() -> Path:
+    p = REPO / "02_Pre汇报" / "PJ7_期末答辩汇报.pptx"
+    if not p.is_file():
+        b = REPO.parent / "05_Pre材料" / "PJ7_期末答辩汇报.pptx"
+        if b.is_file():
+            return b
+    return p
+
+
 def test_console_links_resolve_and_no_stale_pages_workflow():
     import re
 
@@ -460,7 +478,7 @@ def test_console_links_resolve_and_no_stale_pages_workflow():
     assert not (REPO / ".github" / "workflows" / "pages.yml").exists()
     assert not (REPO / "index.html").exists()
     assert not (REPO / ".nojekyll").exists()
-    for html_path in (REPO / "02_Pre汇报" / "PJ7_交互式实验与答辩控制台.html",):
+    for html_path in (_resolve_console_html(),):
         assert html_path.is_file(), f"Missing generated HTML: {html_path}"
         txt = html_path.read_text(encoding="utf-8")
         assert "注意力转移" not in txt, f"Stale overclaim wording found in {html_path.name}"
@@ -475,11 +493,11 @@ def test_console_links_resolve_and_no_stale_pages_workflow():
         assert 'id="svg-wave3"' in txt and 'id="wave3-playground"' in txt and "runLiveDemo('wave3')" in txt
         assert "30.82" in txt and "17.53" in txt and "Q17." in txt
 
-    pptx_path = REPO / "02_Pre汇报" / "PJ7_期末答辩汇报.pptx"
+    pptx_path = _resolve_pptx_file()
     assert pptx_path.is_file() and pptx_path.stat().st_size < 50_000_000, (
         f"PPTX exceeds 50MB GitHub warning threshold: {pptx_path.stat().st_size / 1e6:.2f} MB"
     )
-    for doc_rel in ("README.md", "03_代码与复现/README.md", "02_Pre汇报/PJ7_答辩讲稿_8分钟.md", "03_代码与复现/tools/pack_submission.py"):
+    for doc_rel in ("README.md", "03_代码与复现/README.md", "03_代码与复现/tools/pack_submission.py"):
         doc_txt = (REPO / doc_rel).read_text(encoding="utf-8")
         for stale in ("E1–E14", "E1-E14", "16 支", "43 项", "35 项 GitHub"):
             assert stale not in doc_txt, f"Stale count {stale!r} leaked in {doc_rel}"
@@ -498,12 +516,12 @@ def test_pack_submission_budget_and_console_bundle_links():
     assert st["visual_bytes"] <= mod.VISUAL_LIMIT_BYTES
     arc_set = {arc for _, arc in items}
 
-    raw_html = (REPO / "02_Pre汇报" / "PJ7_交互式实验与答辩控制台.html").read_text(encoding="utf-8")
+    raw_html = _resolve_console_html().read_text(encoding="utf-8")
     bundled = mod.rewrite_console_for_bundle(raw_html)
     assert "../assets/" not in bundled and "demo_videos/" not in bundled
-    assert 'href="../05_Pre材料/PJ7_期末答辩汇报.pdf"' in bundled
+    assert 'href="../05_Pre材料/PJ7_期末答辩汇报.pptx"' in bundled
     assert 'const FIG_PREFIX = "出版级图表_450DPI/";' in bundled
-    assert 'const VIDEO_PREFIX = "闭环演示视频_1200x900/";' in bundled
+    assert 'const VIDEO_PREFIX = "闭环演示视频_1440x880/";' in bundled
     for attr in re.findall(r'(?:src|href)="([^"]+)"', bundled):
         if attr.startswith(("http://", "https://", "#", "mailto:", "javascript:")) or "${" in attr:
             continue
@@ -522,7 +540,7 @@ def test_reproduce_e11_smoke_and_console_ledger():
     spec.loader.exec_module(mod)
     mod.run_e11_smoke()
 
-    for html_path in (REPO / "02_Pre汇报" / "PJ7_交互式实验与答辩控制台.html",):
+    for html_path in (_resolve_console_html(),):
         txt = html_path.read_text(encoding="utf-8")
         assert '"e10_rgbd250":' in txt and '"e11_fp16_60":' in txt and '"e12c_cmd350":' in txt
         assert '"e13c_sym350":' in txt and '"e14b_pusht200":' in txt and '"e8d_twoarm60":' in txt

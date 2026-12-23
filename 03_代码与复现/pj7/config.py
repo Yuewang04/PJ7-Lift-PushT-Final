@@ -8,6 +8,11 @@ CODE_DIR = PKG_DIR.parent
 REPO_ROOT = CODE_DIR.parent
 ASSETS_DIR = PKG_DIR / "assets"
 CKPT_DIR = CODE_DIR / "checkpoints"
+if not CKPT_DIR.is_dir():
+    # 提交包解压后的目录布局：02_模型权重/ 与 01_代码与README/ 同级
+    _bundle_ckpt_dir = REPO_ROOT.parent / "02_模型权重"
+    if _bundle_ckpt_dir.is_dir():
+        CKPT_DIR = _bundle_ckpt_dir
 EVIDENCE_DIR = REPO_ROOT / "05_关键证据"
 
 # Authoritative checkpoints bundled in the repository

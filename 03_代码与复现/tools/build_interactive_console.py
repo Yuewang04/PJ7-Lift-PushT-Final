@@ -564,7 +564,7 @@ def build_console():
   <p>统一 robosuite 1.5.2 + MuJoCo 3.3.7 物理仿真栈 · 19 支统一 2× Retina (1440×880) 无遮挡闭环动画 · {n_figs} 幅 450 DPI 科研图 · E1–E17 &amp; E8d 全量交互式实测分析台</p>
   <div class="hero-actions">
     <a class="hero-btn primary" href="https://github.com/Yuewang04/PJ7-Lift-PushT-Final" target="_blank" rel="noopener">GitHub 代码与权重</a>
-    <a class="hero-btn" href="{pdf_href}" target="_blank" rel="noopener">32 页答辩 PDF</a>
+    <a class="hero-btn" href="{pdf_href}" target="_blank" rel="noopener">答辩 PPT（16 页）</a>
     <button class="hero-btn" id="btn-bib" onclick="copyBibtex()">📋 复制 BibTeX 引用</button>
     <span class="hero-chip">E1–E16 Zero Pretrain · E17 Declared</span>
     <span class="hero-chip">ZeroOracleEnvProxy</span>
@@ -1504,7 +1504,7 @@ renderArch(DATA.arch7);
 </html>
 """
 
-    OUT_HTML.write_text(_render_html("../", "demo_videos/", "PJ7_期末答辩汇报.pdf", False), encoding="utf-8")
+    OUT_HTML.write_text(_render_html("../", "demo_videos/", "PJ7_期末答辩汇报.pptx", False), encoding="utf-8")
     print("[SUCCESS] Generated offline defense console ->", OUT_HTML)
 
 

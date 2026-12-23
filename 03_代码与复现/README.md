@@ -1,6 +1,6 @@
 # 03 · 代码结构与端到端复现说明
 
-本目录包含 **完全自包含、全仓零服务器硬编码路径** 的机器人模仿学习代码包、四个权威冻结权重、`E5–E17 & E8d` 扩展对照脚本以及图文/PPT/离线控制台一键构建工具链。
+本目录包含 **完全自包含、全仓零服务器硬编码路径** 的机器人模仿学习代码包、四个权威冻结权重、`E5–E17 & E8d` 扩展对照脚本，以及图表/旧版答辩 PPT/离线控制台构建工具和最终提交打包脚本。
 
 ## 目录结构
 
@@ -27,12 +27,12 @@
 │   ├── pusht_v448_temporal_h2_48k.pt     # PushT 固定测试集 19/20 (95%)
 │   └── pusht_vis_brake_net.pt            # PushT 单回合零重置视觉刹车 (89%)
 ├── reference_experiments/        # E5–E17 & E8d 扩展对照与强创新参考脚本（全量可导入、零硬编码）
-└── tools/                        # 图表、闭环 GIF/MP4 动画、PPTX/PDF 与离线 HTML5 控制台生成器
+└── tools/                        # 图表、闭环动画、旧版答辩 PPT、离线控制台与提交打包工具
     ├── render_rollout_media.py   # 2× Retina 高清闭环动画 (MP4/GIF/Poster) 与 1250px 场景图
     ├── render_innovations.py     # XAI 显著性注意力归因、突发扰动恢复与 450 DPI 连续帧图谱
     ├── compose_e13_e14_e8d_videos.py / compose_e15_e16_e17_videos.py  # 强创新 1440×880 MP4/WebP 合成器
     ├── build_figures.py          # 从 05_关键证据/*.json 生成 29 幅 450 DPI 期刊级组图 (fig0–fig26)
-    ├── build_slides.py           # 生成内嵌高清视频的 32 页答辩 PPTX（15 正文 + 17 备用页）并导出 32 条书签
+    ├── build_slides.py           # [旧版，已停用] 旧 32 页答辩 PPTX/PDF 生成器（仅留档；最终版为 02_Pre汇报/PJ7_期末答辩汇报.pptx，16 页）
     ├── build_interactive_console.py # 生成 02_Pre汇报/PJ7_交互式实验与答辩控制台.html（离线交互控制台）
     └── pack_submission.py        # 一键预检并打包符合 eLearning 500 MB 可视化上限的 `第15组_期末pj.zip`
 ```
