@@ -1,0 +1,1141 @@
+{
+  "visual_model": {
+    "Wrist0ZoomNet_62000_62449": {
+      "val_pos_mae_mm": 7.16,
+      "val_ang_mae_deg": 3.59,
+      "n_samples": 900
+    }
+  },
+  "eval_60100_60129_unseen30": {
+    "active_viskin_near_1att": {
+      "mode": "active_viskin_near_1att",
+      "n_ok": 6,
+      "n_total": 30,
+      "success_rate": 0.2,
+      "elapsed_sec": 583.48,
+      "rows": [
+        {
+          "seed": 60100,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": -0.8088,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60101,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.122,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60102,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1301,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60103,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": -0.8005,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60104,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1149,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60105,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.0014,
+          "h_rel": -0.8073,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60106,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": -0.8007,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60107,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1279,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60108,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.0011,
+          "h_rel": 0.0127,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60109,
+          "profile": "near",
+          "success": false,
+          "abort": "done",
+          "g1": 0.0353,
+          "h_rel": 0.3393,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60110,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0364,
+          "h_rel": 0.3413,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60111,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1618,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60112,
+          "profile": "near",
+          "success": false,
+          "abort": "done",
+          "g1": 0.0274,
+          "h_rel": -0.8008,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60113,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.3356,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60114,
+          "profile": "near",
+          "success": false,
+          "abort": "done",
+          "g1": 0.0244,
+          "h_rel": -0.8006,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60115,
+          "profile": "near",
+          "success": false,
+          "abort": "done",
+          "g1": 0.0436,
+          "h_rel": NaN,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60116,
+          "profile": "near",
+          "success": false,
+          "abort": "done",
+          "g1": 0.0233,
+          "h_rel": -0.7999,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60117,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1753,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60118,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.2393,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60119,
+          "profile": "near",
+          "success": false,
+          "abort": "stage_lost",
+          "g1": 0.0,
+          "h_rel": -0.5115,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60120,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1045,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60121,
+          "profile": "near",
+          "success": false,
+          "abort": "realign_lost",
+          "g1": 0.0,
+          "h_rel": -0.0943,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60122,
+          "profile": "near",
+          "success": false,
+          "abort": "realign_lost",
+          "g1": 0.0,
+          "h_rel": -0.8084,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60123,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1541,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60124,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0394,
+          "h_rel": 0.3108,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60125,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0366,
+          "h_rel": 0.3137,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60126,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.031,
+          "h_rel": 0.2827,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60127,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1404,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60128,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.023,
+          "h_rel": 0.3534,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60129,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0369,
+          "h_rel": 0.3238,
+          "arm1_handle": true
+        }
+      ]
+    },
+    "active_viskin_dual_2att": {
+      "mode": "active_viskin_dual_2att",
+      "n_ok": 10,
+      "n_total": 30,
+      "success_rate": 0.3333,
+      "elapsed_sec": 1132.72,
+      "rows": [
+        {
+          "seed": 60100,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": -0.5219,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60101,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.0551,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60102,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.0951,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60103,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1851,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60104,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": -0.8001,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60105,
+          "profile": "far",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0361,
+          "h_rel": 0.3079,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60106,
+          "profile": "far",
+          "success": false,
+          "abort": "done",
+          "g1": 0.0192,
+          "h_rel": -0.8007,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60107,
+          "profile": "far",
+          "success": false,
+          "abort": "done",
+          "g1": 0.0225,
+          "h_rel": -0.8141,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60108,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.3978,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60109,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.2024,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60110,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0364,
+          "h_rel": 0.3413,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60111,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.0012,
+          "h_rel": 0.193,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60112,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.2325,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60113,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": -0.0404,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60114,
+          "profile": "far",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0338,
+          "h_rel": 0.3333,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60115,
+          "profile": "far",
+          "success": false,
+          "abort": "done",
+          "g1": 0.031,
+          "h_rel": -0.8004,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60116,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": NaN,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60117,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.3117,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60118,
+          "profile": "far",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0329,
+          "h_rel": 0.2937,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60119,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1808,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60120,
+          "profile": "far",
+          "success": true,
+          "abort": "done",
+          "g1": 0.036,
+          "h_rel": 0.2988,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60121,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": -0.797,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60122,
+          "profile": "far",
+          "success": false,
+          "abort": "carry_lost",
+          "g1": 0.0,
+          "h_rel": -0.0005,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60123,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.0074,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60124,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0394,
+          "h_rel": 0.3108,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60125,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0366,
+          "h_rel": 0.3137,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60126,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.031,
+          "h_rel": 0.2827,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60127,
+          "profile": "far",
+          "success": false,
+          "abort": "realign_lost",
+          "g1": 0.0,
+          "h_rel": -0.8085,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60128,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.023,
+          "h_rel": 0.3534,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60129,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0369,
+          "h_rel": 0.3238,
+          "arm1_handle": true
+        }
+      ]
+    }
+  },
+  "eval_60000_60029_base30": {
+    "active_viskin_near_1att": {
+      "mode": "active_viskin_near_1att",
+      "n_ok": 5,
+      "n_total": 30,
+      "success_rate": 0.1667,
+      "elapsed_sec": 672.99,
+      "rows": [
+        {
+          "seed": 60000,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": -0.8009,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60001,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0321,
+          "h_rel": 0.3255,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60002,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": -0.7982,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60003,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.0026,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60004,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.2816,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60005,
+          "profile": "near",
+          "success": false,
+          "abort": "done",
+          "g1": 0.0409,
+          "h_rel": -0.8004,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60006,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1774,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60007,
+          "profile": "near",
+          "success": false,
+          "abort": "done",
+          "g1": 0.0242,
+          "h_rel": -0.8078,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60008,
+          "profile": "near",
+          "success": false,
+          "abort": "realign_lost",
+          "g1": 0.0,
+          "h_rel": NaN,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60009,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.0014,
+          "h_rel": 0.0001,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60010,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.0011,
+          "h_rel": 0.1578,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60011,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.0012,
+          "h_rel": 0.0073,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60012,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.2005,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60013,
+          "profile": "near",
+          "success": false,
+          "abort": "realign_lost",
+          "g1": 0.0,
+          "h_rel": -0.0682,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60014,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.0967,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60015,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0333,
+          "h_rel": 0.3318,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60016,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.3836,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60017,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.0381,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60018,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": -0.8002,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60019,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.2405,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60020,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1213,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60021,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.0662,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60022,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.4292,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60023,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0332,
+          "h_rel": 0.28,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60024,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.3563,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60025,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.3738,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60026,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1813,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60027,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0368,
+          "h_rel": 0.3069,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60028,
+          "profile": "near",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.2459,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60029,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0394,
+          "h_rel": 0.3025,
+          "arm1_handle": true
+        }
+      ]
+    },
+    "active_viskin_dual_2att": {
+      "mode": "active_viskin_dual_2att",
+      "n_ok": 7,
+      "n_total": 30,
+      "success_rate": 0.2333,
+      "elapsed_sec": 1332.27,
+      "rows": [
+        {
+          "seed": 60000,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.2142,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60001,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0321,
+          "h_rel": 0.3255,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60002,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.0483,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60003,
+          "profile": "far",
+          "success": false,
+          "abort": "stage_lost",
+          "g1": 0.0,
+          "h_rel": -0.8073,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60004,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.285,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60005,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1739,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60006,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.0011,
+          "h_rel": 0.183,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60007,
+          "profile": "far",
+          "success": true,
+          "abort": "done",
+          "g1": 0.034,
+          "h_rel": 0.3063,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60008,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1348,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60009,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": -0.8003,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60010,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1646,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60011,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.0011,
+          "h_rel": 0.1629,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60012,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.0473,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60013,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.3557,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60014,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.3675,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60015,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0333,
+          "h_rel": 0.3318,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60016,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.0221,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60017,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.204,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60018,
+          "profile": "far",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0348,
+          "h_rel": 0.3941,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60019,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": -0.8003,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60020,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1518,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60021,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.0012,
+          "h_rel": 0.1021,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60022,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.3827,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60023,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0332,
+          "h_rel": 0.28,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60024,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.2389,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60025,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1837,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60026,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.3119,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60027,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0368,
+          "h_rel": 0.3069,
+          "arm1_handle": true
+        },
+        {
+          "seed": 60028,
+          "profile": "far",
+          "success": false,
+          "abort": "grasp1_fail",
+          "g1": 0.001,
+          "h_rel": 0.1523,
+          "arm1_handle": false
+        },
+        {
+          "seed": 60029,
+          "profile": "near",
+          "success": true,
+          "abort": "done",
+          "g1": 0.0394,
+          "h_rel": 0.3025,
+          "arm1_handle": true
+        }
+      ]
+    }
+  },
+  "combined_60_summary": {
+    "active_viskin_near_1att_60": {
+      "n_ok": 11,
+      "n_total": 60,
+      "rate": 0.1833
+    },
+    "active_viskin_dual_2att_60": {
+      "n_ok": 17,
+      "n_total": 60,
+      "rate": 0.2833
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "dev_results": {
+    "CAM16K_s1111/rp1": {
+      "ckpt": "results/v456/lift_cam16k_s1111.pt",
+      "replan": 1,
+      "n_ok": 31,
+      "mean_max_lift": 0.20539,
+      "failure_counts": {
+        "success": 31,
+        "抓空/未抓取": 1
+      }
+    },
+    "CAM16K_s1111/rp32": {
+      "ckpt": "results/v456/lift_cam16k_s1111.pt",
+      "replan": 32,
+      "n_ok": 28,
+      "mean_max_lift": 0.16924,
+      "failure_counts": {
+        "success": 28,
+        "抓空/未抓取": 1,
+        "未抬起": 3
+      }
+    },
+    "CAM16K_s2222/rp1": {
+      "ckpt": "results/v456/lift_cam16k_s2222.pt",
+      "replan": 1,
+      "n_ok": 21,
+      "mean_max_lift": 0.13805,
+      "failure_counts": {
+        "success": 21,
+        "抓空/未抓取": 4,
+        "未抬起": 7
+      }
+    },
+    "CAM16K_s2222/rp32": {
+      "ckpt": "results/v456/lift_cam16k_s2222.pt",
+      "replan": 32,
+      "n_ok": 24,
+      "mean_max_lift": 0.15116,
+      "failure_counts": {
+        "success": 24,
+        "抬升不足": 1,
+        "未抬起": 7
+      }
+    },
+    "CAM16K_s3333/rp1": {
+      "ckpt": "results/v456/lift_cam16k_s3333.pt",
+      "replan": 1,
+      "n_ok": 28,
+      "mean_max_lift": 0.18397,
+      "failure_counts": {
+        "success": 28,
+        "抓空/未抓取": 2,
+        "未抬起": 2
+      }
+    },
+    "CAM16K_s3333/rp32": {
+      "ckpt": "results/v456/lift_cam16k_s3333.pt",
+      "replan": 32,
+      "n_ok": 22,
+      "mean_max_lift": 0.14414,
+      "failure_counts": {
+        "success": 22,
+        "抬升不足": 2,
+        "未抬起": 8
+      }
+    }
+  },
+  "winner": "CAM16K_s1111/rp1",
+  "winner_ckpt": "results/v456/lift_cam16k_s1111.pt",
+  "winner_replan": 1,
+  "selection_rule": "max n_ok; tie -> max mean_max_lift; tie -> lower arm order; only CAM16K arms eligible",
+  "note": "frozen from prereg; TEST not yet run"
+}

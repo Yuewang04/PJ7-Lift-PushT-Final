@@ -1,0 +1,14 @@
+{
+  "experiment": "pusht_true_single_episode_online_adaptive_200",
+  "ckpt": "<workspace>/final_submission/03_代码与复现/single_env_rebuild/act_pusht_v448_temp2_48k_h2.pt",
+  "seeds": "71300-71499 (n=200, untouched blind band)",
+  "zero_reset_policy": true,
+  "max_steps": 250,
+  "hold_steps": 10,
+  "modes": [
+    "static_R1",
+    "static_R4",
+    "online_phase_R1_R4",
+    "online_stag_R1_R4"
+  ]
+}

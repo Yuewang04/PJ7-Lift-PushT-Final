@@ -1,0 +1,145 @@
+{
+  "round": "v482",
+  "kind": "PushT demo hold-tail (data-layer root-cause fix) -> 20/20 attempt",
+  "single_dof": "demo pool = term120 prefix (bit-exact replay) + 12-step hold tail (hold_gain=1.0, hold_back=-0.04, hold_z=0.004, hold_need=12). Architecture / hparams / steps / seeds / success predicate identical to v448.",
+  "diagnosis": "term120 demos truncate at first success with ||a[:6]|| still 1.4-1.6 (teacher keeps full push); student never saw 'how to hold after entry' -> seed 10005 reaches cov .90 then gets pushed out, falls .8335, hold=0.",
+  "locked_sources": {
+    "demo_pool": {
+      "path": "results/v482/pusht_demos_holdtail120.hdf5",
+      "sha256": "fd2fc00d372270e97e35e044224063460cee0162c8fc7481330acc4ae6a08025"
+    },
+    "demo_pool_meta": {
+      "path": "results/v482/pusht_demos_holdtail120_meta.json",
+      "sha256": "2b508ed49626068a78e614b850d667f66b1f2a866b5ec012881f930dcf4f12c3"
+    },
+    "source_pool": {
+      "path": "results/v439/pusht_demos_term120.hdf5",
+      "sha256": "1db5594e159c9573bf38241c54f6eee41cd8fcb7f26338483ca433f2c73effe8"
+    },
+    "train_script": {
+      "path": "scripts/v449_train_hist.py",
+      "sha256": "9395a28c32de7287428d29c366f2474317cb692e572dd26b074e72e951301bf8"
+    },
+    "eval_script": {
+      "path": "single_env_rebuild/eval_pusht_temporal.py",
+      "sha256": "f3f37e51bd19755e4465c07442ddd359789da99307d0e646d69bc4d3ab4343b3"
+    },
+    "act_model": {
+      "path": "scripts/act_model.py",
+      "sha256": "db35a3b676309c66f30150c80c13e658cbceb7a1b0eff63f4f5c526909d0fa92"
+    },
+    "common_single": {
+      "path": "single_env_rebuild/common_single.py",
+      "sha256": "f1a4f85c382d4bc8d5fc11e915e319f10c92fdaee708a030fdb860a46684246d"
+    },
+    "holdtail_gen": {
+      "path": "scripts_v454/v482_make_holdtail.py",
+      "sha256": "1613cdda87f36ae1c51aadc8a57a0e952e3a17a02354cb32b831041de671f10b"
+    }
+  },
+  "fixed": {
+    "arch": "agentview temporal H=2, 6ch [av_{t-1}, av_t]; ACT+VAE, state base 16",
+    "train_steps": 48000,
+    "n_demos": 117,
+    "batch": 32,
+    "lr": 0.0003,
+    "kl_weight": 0.01,
+    "chunk_len": 32,
+    "replan_eval": 1,
+    "success_predicate": "cov>=0.85 AND dist<=0.025 AND ang<=0.25 AND hold>=10, max_steps=250",
+    "state_input": "proprio only (no teacher cube_pos at student eval)"
+  },
+  "arms": [
+    {
+      "tag": "HOLD_s1111",
+      "ckpt": "03_act/act_v481_base_n117_seed1111_h2_s48000.pt",
+      "seed": 1111
+    },
+    {
+      "tag": "HOLD_s2222",
+      "ckpt": "03_act/act_v481_base_n117_seed2222_h2_s48000.pt",
+      "seed": 2222
+    },
+    {
+      "tag": "ANCHOR_v448",
+      "ckpt": "final_submission/03_代码与复现/single_env_rebuild/act_pusht_v448_temp2_48k_h2.pt",
+      "anchor": true
+    },
+    {
+      "tag": "ANCHOR_v455",
+      "ckpt": "results/v455/pusht_cam_s2222.pt",
+      "anchor": true
+    }
+  ],
+  "dev": {
+    "seeds": [
+      59601000,
+      59601001,
+      59601002,
+      59601003,
+      59601004,
+      59601005,
+      59601006,
+      59601007,
+      59601008,
+      59601009,
+      59601010,
+      59601011,
+      59601012,
+      59601013,
+      59601014,
+      59601015,
+      59601016,
+      59601017,
+      59601018,
+      59601019,
+      59601020,
+      59601021,
+      59601022,
+      59601023,
+      59601024,
+      59601025,
+      59601026,
+      59601027,
+      59601028,
+      59601029,
+      59601030,
+      59601031
+    ],
+    "selection": "only non-anchor arms eligible; max n_ok, tie -> max mean_max_cov, tie -> lower seed; anchors evaluated for gate only",
+    "blind_gate": "winner n_ok >= 31 AND winner n_ok > max(anchor_v448, anchor_v455)"
+  },
+  "test": {
+    "seeds": [
+      10000,
+      10001,
+      10002,
+      10003,
+      10004,
+      10005,
+      10006,
+      10007,
+      10008,
+      10009,
+      10010,
+      10011,
+      10012,
+      10013,
+      10014,
+      10015,
+      10016,
+      10017,
+      10018,
+      10019
+    ],
+    "once_only": true,
+    "rule": "run ONCE after DEV winner selected & gate passed; no test-set tuning; no best-of-N; no retrain after blind test"
+  },
+  "notes": [
+    "Round renumbered v481 -> v482: v481 was already consumed by the same-day yaw refinement experiment (DEV band 59600896-59600927).",
+    "DEV band 59601000-59601031 verified free by full-tree scan (1426 used 596xxxxx seeds, 32-seed run at 59601000 empty).",
+    "Hold tail is generated only from seeds in the training-side pool (5000+), never from DEV/TEST.",
+    "If gate fails: zero TEST consumed, verdict HONEST_NEGATIVE_ZERO_TEST."
+  ],
+  "capability_claim": false
+}

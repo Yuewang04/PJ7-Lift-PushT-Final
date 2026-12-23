@@ -1,0 +1,9 @@
+{
+  "experiment": "twoarm_handover_act_vs_scripted_teacher",
+  "demo_collection_band": "61000-61099 (disjoint from eval)",
+  "eval_band": "60100-60129 (n=30 unseen seeds)",
+  "act_obs": "6ch (agentview + robot1_eye_in_hand, 84x84) + 32D dual-arm proprio ONLY (zero object pose)",
+  "act_dim": 14,
+  "steps": 8000,
+  "success_criterion": "env._check_success() held >= 15 consecutive steps within 900 steps (single attempt)"
+}

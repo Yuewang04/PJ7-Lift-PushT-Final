@@ -1,0 +1,244 @@
+{
+  "probe_seeds": "9650-9669 (80 Red train / 20 Red val / 300 OOD Blue+Green+Yellow)",
+  "pearson_r_ood_probe_mm_vs_succ_pct": -0.7368,
+  "models": {
+    "bc_spatial_mlp": {
+      "label": "BC-SpatialMLP (2016/21)",
+      "paradigm": "Feedforward",
+      "efficiency": {
+        "n_params": 382247,
+        "params_m": 0.382,
+        "exec_steps": 1,
+        "call_latency_ms": 2.871,
+        "call_latency_p95_ms": 5.319,
+        "amortized_step_ms": 2.871,
+        "control_hz": 348.4
+      },
+      "linear_probe_3d_cube": {
+        "red_val_mm": 5.49,
+        "blue_mm": 4.21,
+        "green_mm": 5.06,
+        "yellow_mm": 10.02,
+        "ood_mean_mm": 6.43,
+        "color_shift_gap_mm": 0.94
+      },
+      "closed_loop": {
+        "red_50": 0.68,
+        "ood_mean_50": 0.4333,
+        "all_4color_mean_50": 0.495,
+        "total_ok_200": 99,
+        "mean_jerk": 0.1084,
+        "failure_taxonomy_200": {
+          "ok": 99,
+          "F1_reach_miss": 0,
+          "F2_grasp_slip": 91,
+          "F3_lift_short": 10
+        }
+      }
+    },
+    "bc_lstm_gmm": {
+      "label": "BC-LSTM-GMM (CoRL 2021)",
+      "paradigm": "Recurrent GMM",
+      "efficiency": {
+        "n_params": 1333099,
+        "params_m": 1.333,
+        "exec_steps": 1,
+        "call_latency_ms": 2.897,
+        "call_latency_p95_ms": 5.157,
+        "amortized_step_ms": 2.897,
+        "control_hz": 345.2
+      },
+      "linear_probe_3d_cube": {
+        "red_val_mm": 21.71,
+        "blue_mm": 20.77,
+        "green_mm": 22.83,
+        "yellow_mm": 19.72,
+        "ood_mean_mm": 21.11,
+        "color_shift_gap_mm": -0.6
+      },
+      "closed_loop": {
+        "red_50": 0.32,
+        "ood_mean_50": 0.26,
+        "all_4color_mean_50": 0.275,
+        "total_ok_200": 55,
+        "mean_jerk": 0.216,
+        "failure_taxonomy_200": {
+          "ok": 55,
+          "F1_reach_miss": 9,
+          "F2_grasp_slip": 125,
+          "F3_lift_short": 11
+        }
+      }
+    },
+    "vit_act": {
+      "label": "ViT-ACT (Patch 12x12)",
+      "paradigm": "ViT + CVAE",
+      "efficiency": {
+        "n_params": 7189639,
+        "params_m": 7.19,
+        "exec_steps": 1,
+        "call_latency_ms": 5.978,
+        "call_latency_p95_ms": 8.411,
+        "amortized_step_ms": 5.978,
+        "control_hz": 167.3
+      },
+      "linear_probe_3d_cube": {
+        "red_val_mm": 12.13,
+        "blue_mm": 7.5,
+        "green_mm": 7.62,
+        "yellow_mm": 10.2,
+        "ood_mean_mm": 8.44,
+        "color_shift_gap_mm": -3.69
+      },
+      "closed_loop": {
+        "red_50": 0.4,
+        "ood_mean_50": 0.38,
+        "all_4color_mean_50": 0.385,
+        "total_ok_200": 77,
+        "mean_jerk": 0.0734,
+        "failure_taxonomy_200": {
+          "ok": 77,
+          "F1_reach_miss": 62,
+          "F2_grasp_slip": 58,
+          "F3_lift_short": 3
+        }
+      }
+    },
+    "resnet18_act": {
+      "label": "ResNet18-ACT (RSS 2023)",
+      "paradigm": "ResNet18 + CVAE",
+      "efficiency": {
+        "n_params": 17689479,
+        "params_m": 17.689,
+        "exec_steps": 1,
+        "call_latency_ms": 6.681,
+        "call_latency_p95_ms": 8.3,
+        "amortized_step_ms": 6.681,
+        "control_hz": 149.7
+      },
+      "linear_probe_3d_cube": {
+        "red_val_mm": 10.46,
+        "blue_mm": 6.38,
+        "green_mm": 5.89,
+        "yellow_mm": 5.96,
+        "ood_mean_mm": 6.07,
+        "color_shift_gap_mm": -4.39
+      },
+      "closed_loop": {
+        "red_50": 0.86,
+        "ood_mean_50": 0.8667,
+        "all_4color_mean_50": 0.865,
+        "total_ok_200": 173,
+        "mean_jerk": 0.1308,
+        "failure_taxonomy_200": {
+          "ok": 173,
+          "F1_reach_miss": 0,
+          "F2_grasp_slip": 24,
+          "F3_lift_short": 3
+        }
+      }
+    },
+    "diffusion_unet": {
+      "label": "Diffusion Policy (RSS 2023)",
+      "paradigm": "DDIM-10 UNet",
+      "efficiency": {
+        "n_params": 12550951,
+        "params_m": 12.551,
+        "exec_steps": 4,
+        "call_latency_ms": 40.216,
+        "call_latency_p95_ms": 53.074,
+        "amortized_step_ms": 10.054,
+        "control_hz": 99.5
+      },
+      "linear_probe_3d_cube": {
+        "red_val_mm": 6.42,
+        "blue_mm": 8.64,
+        "green_mm": 8.14,
+        "yellow_mm": 15.11,
+        "ood_mean_mm": 10.63,
+        "color_shift_gap_mm": 4.21
+      },
+      "closed_loop": {
+        "red_50": 0.82,
+        "ood_mean_50": 0.6,
+        "all_4color_mean_50": 0.655,
+        "total_ok_200": 131,
+        "mean_jerk": 0.2401,
+        "failure_taxonomy_200": {
+          "ok": 131,
+          "F1_reach_miss": 36,
+          "F2_grasp_slip": 32,
+          "F3_lift_short": 1
+        }
+      }
+    },
+    "flow_matching": {
+      "label": "Flow Matching (CFM ODE-6)",
+      "paradigm": "OT-CFM UNet",
+      "efficiency": {
+        "n_params": 12550951,
+        "params_m": 12.551,
+        "exec_steps": 4,
+        "call_latency_ms": 48.451,
+        "call_latency_p95_ms": 61.856,
+        "amortized_step_ms": 12.113,
+        "control_hz": 82.6
+      },
+      "linear_probe_3d_cube": {
+        "red_val_mm": 3.31,
+        "blue_mm": 2.98,
+        "green_mm": 3.33,
+        "yellow_mm": 4.39,
+        "ood_mean_mm": 3.56,
+        "color_shift_gap_mm": 0.25
+      },
+      "closed_loop": {
+        "red_50": 0.88,
+        "ood_mean_50": 0.8333,
+        "all_4color_mean_50": 0.845,
+        "total_ok_200": 169,
+        "mean_jerk": 0.1769,
+        "failure_taxonomy_200": {
+          "ok": 169,
+          "F1_reach_miss": 2,
+          "F2_grasp_slip": 27,
+          "F3_lift_short": 2
+        }
+      }
+    },
+    "coordconv_act_v3": {
+      "label": "CoordConv-ACT v3 (Ours R80)",
+      "paradigm": "Coord8 + CVAE",
+      "efficiency": {
+        "n_params": 7574535,
+        "params_m": 7.575,
+        "exec_steps": 1,
+        "call_latency_ms": 8.033,
+        "call_latency_p95_ms": 11.671,
+        "amortized_step_ms": 8.033,
+        "control_hz": 124.5
+      },
+      "linear_probe_3d_cube": {
+        "red_val_mm": 4.13,
+        "blue_mm": 3.69,
+        "green_mm": 3.69,
+        "yellow_mm": 7.31,
+        "ood_mean_mm": 4.9,
+        "color_shift_gap_mm": 0.77
+      },
+      "closed_loop": {
+        "red_50": 0.9,
+        "ood_mean_50": 0.9067,
+        "all_4color_mean_50": 0.905,
+        "total_ok_200": 181,
+        "mean_jerk": 0.1212,
+        "failure_taxonomy_200": {
+          "ok": 181,
+          "F1_reach_miss": 0,
+          "F2_grasp_slip": 17,
+          "F3_lift_short": 2
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "round": "v458",
+  "kind": "PUSHT CROSS-CHECKPOINT ACTION ENSEMBLE FROZEN PREREGISTRATION",
+  "created_utc": "2026-11-19T07:04:10.323781+00:00",
+  "single_dof": "inference action blend alpha * v448(normalized chunk) + (1-alpha) * v455(normalized chunk); no retraining, no new data",
+  "composition_rationale": "v448 published 19/20, fails only 10005; v455 dual-camera 18/20, fixes 10005 but breaks 10004/10011. Their successful seeds are complementary; action-level blending may keep both fixes.",
+  "feasibility": {
+    "norm_identical": "state/action mean and std byte-identical between v448 and v455 (max diff 0)",
+    "input": "one env with both cameras; v448 consumes agentview H=2, v455 consumes agentview+wrist current frame",
+    "replan": "both models replan at the same cadence; chunk index t % replan"
+  },
+  "fixed": {
+    "success_rule": {
+      "cov": 0.85,
+      "dist": 0.025,
+      "ang": 0.25,
+      "hold": 10
+    },
+    "max_steps": 250,
+    "cam_size": 84,
+    "workers": 8,
+    "ckpt448": "final_submission/03_代码与复现/single_env_rebuild/act_pusht_v448_temp2_48k_h2.pt",
+    "ckpt455": "results/v455/pusht_cam_s2222.pt"
+  },
+  "arms": {
+    "ENS_a025": {
+      "alpha": 0.25,
+      "role": "ensemble candidate"
+    },
+    "ENS_a050": {
+      "alpha": 0.5,
+      "role": "ensemble candidate"
+    },
+    "ENS_a075": {
+      "alpha": 0.75,
+      "role": "ensemble candidate"
+    },
+    "ANCHOR_v455": {
+      "alpha": 0.0,
+      "role": "descriptive anchor only (pure v455)"
+    },
+    "ANCHOR_v448": {
+      "alpha": 1.0,
+      "role": "descriptive anchor only (pure v448)"
+    }
+  },
+  "dev": {
+    "band": [
+      59600096,
+      59600097,
+      59600098,
+      59600099,
+      59600100,
+      59600101,
+      59600102,
+      59600103,
+      59600104,
+      59600105,
+      59600106,
+      59600107,
+      59600108,
+      59600109,
+      59600110,
+      59600111,
+      59600112,
+      59600113,
+      59600114,
+      59600115,
+      59600116,
+      59600117,
+      59600118,
+      59600119,
+      59600120,
+      59600121,
+      59600122,
+      59600123,
+      59600124,
+      59600125,
+      59600126,
+      59600127
+    ],
+    "n_episodes": 32,
+    "alphas_for_selection": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "replan_modes": [
+      1,
+      32
+    ],
+    "selection_rule": "only ENS_* arms eligible; max n_ok, tie -> max mean_max_cov, tie -> lower alpha, tie -> lower replan",
+    "use": "descriptive screen only; anchors cannot win",
+    "note": "fresh band, disjoint from v453p(..31), v455(32..63), v457(64..95) and TEST"
+  },
+  "test": {
+    "band": [
+      10000,
+      10001,
+      10002,
+      10003,
+      10004,
+      10005,
+      10006,
+      10007,
+      10008,
+      10009,
+      10010,
+      10011,
+      10012,
+      10013,
+      10014,
+      10015,
+      10016,
+      10017,
+      10018,
+      10019
+    ],
+    "one_shot": true,
+    "run_condition": "only after a single alpha/replan winner is frozen from DEV",
+    "threshold": {
+      "improvement": "n_ok > 19",
+      "tie": "n_ok == 19 (keep published)",
+      "negative": "n_ok < 19"
+    }
+  },
+  "decision": {
+    "integrate": "only if TEST n_ok > 19 and independent verify all_pass; append-only",
+    "else": "honest negative; published facade stays PushT 19/20 (v448)",
+    "boundary": "n=20 fixed test set; Wilson CI wide; observed-on-this-set only; capability_claim=False; no test-set tuning; no best-of-N; no retrain after TEST"
+  },
+  "source_sha256": {
+    "scripts_v454/eval_pusht_ensemble.py": "158522fd0d7780ca4da5b00b69ae2feaea64251a3f51ed8370204f1fc3e4233a",
+    "scripts/act_model.py": "db35a3b676309c66f30150c80c13e658cbceb7a1b0eff63f4f5c526909d0fa92",
+    "scripts/common.py": "9d7a85e7c87ebf4e375c718f6b0deae5f0deef71815a7a7e098c214e91db1fb4",
+    "single_env_rebuild/common_single.py": "f1a4f85c382d4bc8d5fc11e915e319f10c92fdaee708a030fdb860a46684246d",
+    "single_env_rebuild/pusht_single_env.py": "4a1b93b94e1eb3318600a20b8447eb9536cc8bb04de900bf1ad2656aefd95758",
+    "final_submission/03_代码与复现/single_env_rebuild/act_pusht_v448_temp2_48k_h2.pt": "0d50bdcd05f91a83b5f951adb0cabca682ee9542ef695b31b0fcff85f47751cf",
+    "results/v455/pusht_cam_s2222.pt": "140808dfbed25a15608a46a9d2aae12e781aeea3442796fe789e2a6d897a7682"
+  }
+}

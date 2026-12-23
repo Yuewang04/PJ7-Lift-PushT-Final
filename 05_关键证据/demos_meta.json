@@ -1,0 +1,1408 @@
+{
+  "args": {
+    "n": 60,
+    "max_attempts": 90,
+    "seed0": 5000,
+    "out": "02_demos/lift_demos.hdf5",
+    "probe": false
+  },
+  "policy": {
+    "ABOVE_Z": 0.1,
+    "GRASP_Z": 0.015,
+    "LIFT_TARGET_Z": 0.22,
+    "GAIN": 2.0,
+    "STAGE_TIMEOUT": [
+      90,
+      90,
+      20,
+      110
+    ]
+  },
+  "success": [
+    {
+      "seed": 5000,
+      "length": 57,
+      "final_lift": 0.2119601723880895,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 9
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.009905625814558817,
+      "demo_id": "demo_000"
+    },
+    {
+      "seed": 5001,
+      "length": 58,
+      "final_lift": 0.21151663813320143,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 10
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.0106807816773626,
+      "demo_id": "demo_001"
+    },
+    {
+      "seed": 5002,
+      "length": 59,
+      "final_lift": 0.21141042317814407,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 11
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011211013992848668,
+      "demo_id": "demo_002"
+    },
+    {
+      "seed": 5003,
+      "length": 57,
+      "final_lift": 0.21165394327761267,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 9
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010209404875091971,
+      "demo_id": "demo_003"
+    },
+    {
+      "seed": 5004,
+      "length": 54,
+      "final_lift": 0.21138769182686,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 7
+        },
+        {
+          "stage": 1,
+          "steps": 7
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010814262989883399,
+      "demo_id": "demo_004"
+    },
+    {
+      "seed": 5005,
+      "length": 58,
+      "final_lift": 0.21155380903940535,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 10
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010565235418351953,
+      "demo_id": "demo_005"
+    },
+    {
+      "seed": 5006,
+      "length": 55,
+      "final_lift": 0.21304741246478076,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 7
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010755809188007906,
+      "demo_id": "demo_006"
+    },
+    {
+      "seed": 5007,
+      "length": 58,
+      "final_lift": 0.21147160007371968,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 10
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011412543860987454,
+      "demo_id": "demo_007"
+    },
+    {
+      "seed": 5008,
+      "length": 61,
+      "final_lift": 0.21104692428540006,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 13
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010916087657866053,
+      "demo_id": "demo_008"
+    },
+    {
+      "seed": 5009,
+      "length": 54,
+      "final_lift": 0.21224923625718528,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 6
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011018863853000039,
+      "demo_id": "demo_009"
+    },
+    {
+      "seed": 5010,
+      "length": 58,
+      "final_lift": 0.21115915968200516,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 10
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011025396097723583,
+      "demo_id": "demo_010"
+    },
+    {
+      "seed": 5011,
+      "length": 60,
+      "final_lift": 0.2113758371639315,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 12
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011037549312393537,
+      "demo_id": "demo_011"
+    },
+    {
+      "seed": 5012,
+      "length": 58,
+      "final_lift": 0.21121170390683308,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 10
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011138669346429125,
+      "demo_id": "demo_012"
+    },
+    {
+      "seed": 5013,
+      "length": 55,
+      "final_lift": 0.21238439597351255,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 7
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010083601548921746,
+      "demo_id": "demo_013"
+    },
+    {
+      "seed": 5014,
+      "length": 60,
+      "final_lift": 0.21110448545965987,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 12
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011252225247603807,
+      "demo_id": "demo_014"
+    },
+    {
+      "seed": 5015,
+      "length": 55,
+      "final_lift": 0.21235178654889852,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 7
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010711406196499969,
+      "demo_id": "demo_015"
+    },
+    {
+      "seed": 5016,
+      "length": 59,
+      "final_lift": 0.21097248031866134,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 11
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010956913516632647,
+      "demo_id": "demo_016"
+    },
+    {
+      "seed": 5017,
+      "length": 56,
+      "final_lift": 0.21221523536181386,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 8
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010668326901083035,
+      "demo_id": "demo_017"
+    },
+    {
+      "seed": 5018,
+      "length": 56,
+      "final_lift": 0.2115307008265076,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 8
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010629671142073447,
+      "demo_id": "demo_018"
+    },
+    {
+      "seed": 5019,
+      "length": 56,
+      "final_lift": 0.21197215222909394,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 8
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010704438490926532,
+      "demo_id": "demo_019"
+    },
+    {
+      "seed": 5020,
+      "length": 60,
+      "final_lift": 0.21119036612342523,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 12
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011392994970043726,
+      "demo_id": "demo_020"
+    },
+    {
+      "seed": 5021,
+      "length": 55,
+      "final_lift": 0.2126154484558822,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 7
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.01020823058660055,
+      "demo_id": "demo_021"
+    },
+    {
+      "seed": 5022,
+      "length": 55,
+      "final_lift": 0.2124544786104382,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 7
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010322390927707821,
+      "demo_id": "demo_022"
+    },
+    {
+      "seed": 5023,
+      "length": 56,
+      "final_lift": 0.2120461029206272,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 8
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.009960437549783312,
+      "demo_id": "demo_023"
+    },
+    {
+      "seed": 5024,
+      "length": 54,
+      "final_lift": 0.21188023870729744,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 7
+        },
+        {
+          "stage": 1,
+          "steps": 7
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011477945408682199,
+      "demo_id": "demo_024"
+    },
+    {
+      "seed": 5025,
+      "length": 62,
+      "final_lift": 0.21091948617579703,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 14
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011235869457515124,
+      "demo_id": "demo_025"
+    },
+    {
+      "seed": 5026,
+      "length": 56,
+      "final_lift": 0.21211233660437534,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 8
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.00989407425360855,
+      "demo_id": "demo_026"
+    },
+    {
+      "seed": 5027,
+      "length": 56,
+      "final_lift": 0.21212763740951002,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 8
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010181031187614225,
+      "demo_id": "demo_027"
+    },
+    {
+      "seed": 5028,
+      "length": 56,
+      "final_lift": 0.21201627217732177,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 8
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010475558564641978,
+      "demo_id": "demo_028"
+    },
+    {
+      "seed": 5029,
+      "length": 57,
+      "final_lift": 0.2116953423451743,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 9
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.01026253990932339,
+      "demo_id": "demo_029"
+    },
+    {
+      "seed": 5030,
+      "length": 59,
+      "final_lift": 0.2115531020601441,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 11
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010753780100670903,
+      "demo_id": "demo_030"
+    },
+    {
+      "seed": 5031,
+      "length": 56,
+      "final_lift": 0.21176290040096057,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 8
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010911297020676013,
+      "demo_id": "demo_031"
+    },
+    {
+      "seed": 5032,
+      "length": 59,
+      "final_lift": 0.21138512685702027,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 11
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011276592513200467,
+      "demo_id": "demo_032"
+    },
+    {
+      "seed": 5033,
+      "length": 55,
+      "final_lift": 0.21249510174271768,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 8
+        },
+        {
+          "stage": 1,
+          "steps": 7
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.01222355676082363,
+      "demo_id": "demo_033"
+    },
+    {
+      "seed": 5034,
+      "length": 57,
+      "final_lift": 0.21155975315380127,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 9
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010368908289794192,
+      "demo_id": "demo_034"
+    },
+    {
+      "seed": 5035,
+      "length": 60,
+      "final_lift": 0.21099548316496242,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 12
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011083935484082855,
+      "demo_id": "demo_035"
+    },
+    {
+      "seed": 5036,
+      "length": 54,
+      "final_lift": 0.21180062335222694,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 7
+        },
+        {
+          "stage": 1,
+          "steps": 7
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011480072564127955,
+      "demo_id": "demo_036"
+    },
+    {
+      "seed": 5037,
+      "length": 55,
+      "final_lift": 0.2124781592270738,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 7
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011124556800295777,
+      "demo_id": "demo_037"
+    },
+    {
+      "seed": 5038,
+      "length": 60,
+      "final_lift": 0.21116067895067459,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 12
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011317470238502762,
+      "demo_id": "demo_038"
+    },
+    {
+      "seed": 5039,
+      "length": 55,
+      "final_lift": 0.21245880147236262,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 7
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.01075338721798289,
+      "demo_id": "demo_039"
+    },
+    {
+      "seed": 5040,
+      "length": 56,
+      "final_lift": 0.21241151663726066,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 8
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010317211686623763,
+      "demo_id": "demo_040"
+    },
+    {
+      "seed": 5041,
+      "length": 55,
+      "final_lift": 0.2127819563380542,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 7
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.01162451599841067,
+      "demo_id": "demo_041"
+    },
+    {
+      "seed": 5042,
+      "length": 59,
+      "final_lift": 0.21104459909700546,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 11
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010864213117600895,
+      "demo_id": "demo_042"
+    },
+    {
+      "seed": 5043,
+      "length": 56,
+      "final_lift": 0.21257424778524048,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 8
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010769066724841623,
+      "demo_id": "demo_043"
+    },
+    {
+      "seed": 5044,
+      "length": 57,
+      "final_lift": 0.2117360197773448,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 9
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010407932922248434,
+      "demo_id": "demo_044"
+    },
+    {
+      "seed": 5045,
+      "length": 56,
+      "final_lift": 0.21199906740265229,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 8
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010600589465203071,
+      "demo_id": "demo_045"
+    },
+    {
+      "seed": 5046,
+      "length": 58,
+      "final_lift": 0.21164512592629348,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 10
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010477562112554238,
+      "demo_id": "demo_046"
+    },
+    {
+      "seed": 5047,
+      "length": 59,
+      "final_lift": 0.21115298814795724,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 11
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010778261977032837,
+      "demo_id": "demo_047"
+    },
+    {
+      "seed": 5048,
+      "length": 55,
+      "final_lift": 0.21312499792795525,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 7
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.01055440845067406,
+      "demo_id": "demo_048"
+    },
+    {
+      "seed": 5049,
+      "length": 58,
+      "final_lift": 0.21157185332214645,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 10
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010864440998318271,
+      "demo_id": "demo_049"
+    },
+    {
+      "seed": 5050,
+      "length": 57,
+      "final_lift": 0.21158804131461328,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 9
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.01050853229929978,
+      "demo_id": "demo_050"
+    },
+    {
+      "seed": 5051,
+      "length": 58,
+      "final_lift": 0.21149496440351045,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 10
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011061612132420164,
+      "demo_id": "demo_051"
+    },
+    {
+      "seed": 5052,
+      "length": 58,
+      "final_lift": 0.21133185176329883,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 10
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011103450461373583,
+      "demo_id": "demo_052"
+    },
+    {
+      "seed": 5053,
+      "length": 59,
+      "final_lift": 0.21092256814681876,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 11
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011378060779210037,
+      "demo_id": "demo_053"
+    },
+    {
+      "seed": 5054,
+      "length": 61,
+      "final_lift": 0.21121310953402594,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 13
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011090001101809174,
+      "demo_id": "demo_054"
+    },
+    {
+      "seed": 5055,
+      "length": 58,
+      "final_lift": 0.21175835535737086,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 10
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010621074444745922,
+      "demo_id": "demo_055"
+    },
+    {
+      "seed": 5056,
+      "length": 58,
+      "final_lift": 0.2112233164780134,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 10
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010966722090311366,
+      "demo_id": "demo_056"
+    },
+    {
+      "seed": 5057,
+      "length": 57,
+      "final_lift": 0.21179063685913257,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 9
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.010718036357945368,
+      "demo_id": "demo_057"
+    },
+    {
+      "seed": 5058,
+      "length": 60,
+      "final_lift": 0.2110298855731534,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 12
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011343645781103305,
+      "demo_id": "demo_058"
+    },
+    {
+      "seed": 5059,
+      "length": 59,
+      "final_lift": 0.21134068389617566,
+      "official_success": true,
+      "stages": [
+        {
+          "stage": 0,
+          "steps": 11
+        },
+        {
+          "stage": 1,
+          "steps": 8
+        },
+        {
+          "stage": 2,
+          "steps": 20
+        }
+      ],
+      "final_stage": 3,
+      "grasp_dist": 0.011045824151088053,
+      "demo_id": "demo_059"
+    }
+  ],
+  "fail": [],
+  "n_success": 60,
+  "n_fail": 0,
+  "elapsed_sec": 55.14573001861572,
+  "success_rate": 1.0
+}

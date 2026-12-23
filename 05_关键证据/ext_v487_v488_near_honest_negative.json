@@ -1,0 +1,93 @@
+{
+  "experiment": "v487_v488_near_green_inpaint_honest_negative",
+  "date": "2026-11-24",
+  "claim": "贴近3绿块48/60的视觉抹绿修复在旧带看似涨6局、新带裁决失败(p=1.0), 确认是真实边界, 不采用",
+  "prereg": {
+    "file": "results/v488/prereg.json",
+    "sha256": "5a2e565db6eaed5e68c1c14cd042a37a765e117024e8197697f4633383b5ebfe",
+    "frozen_before_fresh_eval": true
+  },
+  "probe": {
+    "question": "贴近失败局的目标点p0是否也像v486那样算错",
+    "fail_err_xy_mean": 0.0022,
+    "fail_err_xy_max": 0.0032,
+    "succ_err_xy_mean": 0.0026,
+    "conclusion": "失败局目标点定位正确(0.002m量级), 与成功局无异; 排除v486同款目标点修复; 失败源于视觉特征被绿块污染/接近阶段发散"
+  },
+  "old_band": {
+    "band": [
+      74100,
+      74159
+    ],
+    "base": 48,
+    "v487_global_inpaint": {
+      "n_ok": 51,
+      "rescued": [
+        74103,
+        74114,
+        74123,
+        74141,
+        74154,
+        74155
+      ],
+      "regressed": [
+        74108,
+        74116,
+        74135
+      ],
+      "note": "全局抹绿,救6回归3,p=0.51"
+    },
+    "v488_avonly": {
+      "n_ok": 54,
+      "rescued": [
+        74103,
+        74114,
+        74123,
+        74128,
+        74141,
+        74142,
+        74154,
+        74155,
+        74159
+      ],
+      "regressed": [
+        74108,
+        74116,
+        74135
+      ],
+      "note": "只抹agentview保留腕部相机,救9回归3,p=0.146"
+    }
+  },
+  "fresh_band": {
+    "band": [
+      74200,
+      74259
+    ],
+    "base": 49,
+    "v488": 50,
+    "rescued": [
+      74202
+    ],
+    "regressed": [],
+    "mcnemar_p": 1.0,
+    "decision": "FAIL: 旧带收益是overfit, 新带仅+1局p=1.0"
+  },
+  "mechanism": "那3个回归局(旧带74108/74116/74135)靠看见绿块避障; 抹掉图像绿块=蒙眼撞上; 视觉污染型可救与避障型需看见在同一带上无法用单一静态规则分离",
+  "boundaries": [
+    "不计任何主成绩; 贴近48/60维持不变",
+    "不消耗TEST盲测额度",
+    "已在旧带试2变体(多重比较披露), 新带独立裁决",
+    "纯CPU评测, GPU用户tfus训练全程未触碰",
+    "与v486的区别: v486修的是目标点定位(真根因), 本轮证贴近目标点无错, 抹绿是overfit"
+  ],
+  "files": {
+    "prereg": "results/v488/prereg.json",
+    "probe": "results/probe_near_p0.json",
+    "v487": "results/v487/full60.json",
+    "v488_old": "results/v488/full60.json",
+    "base_fresh": "results/v488/base_fresh60.json",
+    "v488_fresh": "results/v488/v488_fresh60.json",
+    "script_v487": "scripts_v454/ext_eval_lift_multi4_ingreen.py",
+    "script_v488": "scripts_v454/ext_eval_lift_multi5_avonly.py"
+  }
+}

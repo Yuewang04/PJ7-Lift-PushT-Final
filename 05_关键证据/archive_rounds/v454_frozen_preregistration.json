@@ -1,0 +1,144 @@
+{
+  "round": "v454",
+  "kind": "LIFT DUAL-CAMERA (agentview + robot0_eye_in_hand) FROZEN PREREGISTRATION",
+  "created_utc": "2026-11-19T03:48:03.188813+00:00",
+  "single_dof": "image input = agentview(3ch) + wrist(3ch) concatenated = 6ch; all trainer/evaluator constants frozen to v450 cal3",
+  "hypothesis": "Lift residual failures 9003/9010 are 'grasp-empty': end-effector reaches cube (final_grasp_dist 0.0098/0.0113) but gripper never closes (gw stuck ~0.058). A wrist camera gives a close-range view of cube-vs-fingers, supplying the closure-timing signal that the 84x84 agentview lacks.",
+  "invariants": {
+    "demo_pool_replay": "wrist frames backfilled by deterministic replay; agentview verified bit-identical (max diff 0) for all 60 demos",
+    "no_object_state_at_infer": "inference reads only 16-dim proprioception + cal3 visual-goal feature; wrist is RGB only",
+    "test_untouched": "TEST 9000-9019 not run, not inspected, not used for any selection",
+    "capability_claim": false
+  },
+  "fixed": {
+    "n_demos": 50,
+    "steps": 4000,
+    "batch": 32,
+    "lr": 0.0003,
+    "kl_weight": 0.01,
+    "chunk_len": 32,
+    "state": "state_cal3 (16+3)",
+    "cam_size": 84,
+    "img_channels": 6,
+    "gripper_action": "unchanged 7-dim OSC delta",
+    "seed_modes": [
+      1
+    ],
+    "success_rule": {
+      "lift_margin": 0.1,
+      "hold_steps": 10,
+      "max_steps": 250
+    }
+  },
+  "arms": {
+    "CAM_s1111": {
+      "seed": 1111,
+      "ckpt": "results/v454/lift_cam_s1111.pt",
+      "role": "dual-camera primary"
+    },
+    "CAM_s2222": {
+      "seed": 2222,
+      "ckpt": "results/v454/lift_cam_s2222.pt",
+      "role": "dual-camera seed replicate"
+    },
+    "CAM_s3333": {
+      "seed": 3333,
+      "ckpt": "results/v454/lift_cam_s3333.pt",
+      "role": "dual-camera seed replicate"
+    },
+    "ANCHOR_v450": {
+      "ckpt": "03_act/act_v450_cal3_n50_seed1111_s4000.pt",
+      "role": "published 18/20 checkpoint, reused unchanged; 3ch single-camera (different harness, reference only)"
+    }
+  },
+  "dev": {
+    "band": [
+      9180,
+      9181,
+      9182,
+      9183,
+      9184,
+      9185,
+      9186,
+      9187,
+      9188,
+      9189,
+      9190,
+      9191,
+      9192,
+      9193,
+      9194,
+      9195,
+      9196,
+      9197,
+      9198,
+      9199,
+      9200,
+      9201,
+      9202,
+      9203,
+      9204,
+      9205,
+      9206,
+      9207,
+      9208,
+      9209,
+      9210,
+      9211
+    ],
+    "n_episodes": 32,
+    "replan_modes": [
+      1,
+      32
+    ],
+    "selection_rule": "max n_ok; tie -> max mean_max_lift; tie -> lower arm order; only dual-camera arms eligible to win",
+    "use": "descriptive screen only; ANCHOR shown but not eligible (different input harness)",
+    "note": "fresh band, disjoint from v449 9100-9131, v450 9140-9171 and TEST 9000-9019"
+  },
+  "test": {
+    "band": [
+      9000,
+      9001,
+      9002,
+      9003,
+      9004,
+      9005,
+      9006,
+      9007,
+      9008,
+      9009,
+      9010,
+      9011,
+      9012,
+      9013,
+      9014,
+      9015,
+      9016,
+      9017,
+      9018,
+      9019
+    ],
+    "one_shot": true,
+    "run_condition": "only after a single winner is frozen from DEV",
+    "threshold": {
+      "improvement": "n_ok > 18",
+      "tie": "n_ok == 18 (no regression, keep published)",
+      "negative": "n_ok < 18"
+    }
+  },
+  "decision": {
+    "integrate": "only if TEST n_ok > 18 and independent verify all_pass; append-only",
+    "else": "honest negative; published facade stays Lift 18/20 (v450)",
+    "boundary": "n=20 fixed test set, Wilson CI wide; observed-on-this-set only; no test-set tuning; no best-of-N; no retrain after TEST"
+  },
+  "source_sha256": {
+    "scripts_v454/train_lift_wrist.py": "ccacaf1a5873cac98d8c39f43312c1277198406b2114aeea574e0c211057246a",
+    "scripts_v454/eval_lift_wrist.py": "a7020f22496075cb2d5f294574e836c37efbf614630c8149a1c3cab1b2fedaae",
+    "scripts/act_model.py": "db35a3b676309c66f30150c80c13e658cbceb7a1b0eff63f4f5c526909d0fa92",
+    "scripts/v450_cal2.py": "3804ef7f0487c80fcf5ba532217226c6f44f4e38a6a44e1765f63b481eddffd5",
+    "scripts/common.py": "9d7a85e7c87ebf4e375c718f6b0deae5f0deef71815a7a7e098c214e91db1fb4",
+    "_backfill_lift_wrist.py": "5e721d314fee1c7a9ed317799fedaf97e6bc2f569009406a8a36477f4af91b7e",
+    "02_demos/lift_demos_cal3_wrist.hdf5": "d0144704a8c4398286f0c5d3a91ab14098e080fee60d0c74c8d2b16cc3cc52b3",
+    "03_act/act_v450_cal3_n50_seed1111_s4000.pt": "81e070ff4996948f3504963921a777e4b6575677ff77b2fdaa8e06e8672e8b02"
+  }
+}

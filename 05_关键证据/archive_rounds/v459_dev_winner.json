@@ -1,0 +1,75 @@
+{
+  "dev_results": {
+    "ANCHOR_v455": {
+      "name": "ANCHOR_v455",
+      "alpha": 0.0,
+      "n_ok": 27,
+      "n_total": 32,
+      "mean_max_cov": 0.919
+    },
+    "ENS_a060": {
+      "name": "ENS_a060",
+      "alpha": 0.6,
+      "n_ok": 26,
+      "n_total": 32,
+      "mean_max_cov": 0.90788
+    },
+    "ENS_a065": {
+      "name": "ENS_a065",
+      "alpha": 0.65,
+      "n_ok": 26,
+      "n_total": 32,
+      "mean_max_cov": 0.90821
+    },
+    "ENS_a070": {
+      "name": "ENS_a070",
+      "alpha": 0.7,
+      "n_ok": 26,
+      "n_total": 32,
+      "mean_max_cov": 0.90117
+    },
+    "ENS_a080": {
+      "name": "ENS_a080",
+      "alpha": 0.8,
+      "n_ok": 29,
+      "n_total": 32,
+      "mean_max_cov": 0.91168
+    },
+    "ENS_a085": {
+      "name": "ENS_a085",
+      "alpha": 0.85,
+      "n_ok": 29,
+      "n_total": 32,
+      "mean_max_cov": 0.9153
+    },
+    "ENS_a090": {
+      "name": "ENS_a090",
+      "alpha": 0.9,
+      "n_ok": 27,
+      "n_total": 32,
+      "mean_max_cov": 0.90955
+    },
+    "ANCHOR_v448": {
+      "name": "ANCHOR_v448",
+      "alpha": 1.0,
+      "n_ok": 29,
+      "n_total": 32,
+      "mean_max_cov": 0.91742
+    }
+  },
+  "winner": "ENS_a085",
+  "winner_alpha": 0.85,
+  "gate": {
+    "winner_n_ok": 29,
+    "anchor_n_ok": {
+      "ANCHOR_v455": 27,
+      "ANCHOR_v448": 29
+    },
+    "passed": false
+  },
+  "ckpt448": "final_submission/03_代码与复现/single_env_rebuild/act_pusht_v448_temp2_48k_h2.pt",
+  "ckpt455": "results/v455/pusht_cam_s2222.pt",
+  "selection_rule": "only ENS_* arms eligible; max n_ok, tie -> max mean_max_cov, tie -> alpha closest to 0.75",
+  "test_gate": "TEST is run ONLY IF winner n_ok >= 31/32 AND winner n_ok strictly greater than BOTH anchors on this band; otherwise axis round 2 closes as honest negative with zero TEST consumption",
+  "note": "frozen from prereg; TEST only if gate passed"
+}

@@ -1,0 +1,7006 @@
+{
+  "protocol": {
+    "env": "robosuite Lift (ZeroOracleEnvProxy, unseen 5 cube colors on all suites)",
+    "demos": "lift_demos_rgbd_50.hdf5 (seeds 5000..5049, n=50)",
+    "test_seeds": "9600..9649 (n=50 per suite, 250 total per policy)",
+    "train_steps": 12000,
+    "ema": 0.996,
+    "cvae_z_shortcut_ablation": {
+      "v2_cvae_kl01_dr8_250": 52,
+      "v2_cvae_kl01_rgbd10_250": 45,
+      "v2_kl_at_t0": 0.541,
+      "e4_kl_at_t0": 0.0
+    },
+    "eval_sec": 255.01,
+    "elapsed_sec": 1882.22
+  },
+  "training": {
+    "dr_rgb_8ch": {
+      "tag": "dr_rgb_8ch",
+      "img_channels": 8,
+      "steps": 12000,
+      "n_params": 7574535,
+      "final_loss": 0.0155,
+      "train_sec": 806.53,
+      "ckpt": "<workspace>/results/redo_v82/lift_dr_rgb_8ch_v3_s1111_12000.pt"
+    },
+    "dr_rgbd_10ch": {
+      "tag": "dr_rgbd_10ch",
+      "img_channels": 10,
+      "steps": 12000,
+      "n_params": 7580807,
+      "final_loss": 0.0196,
+      "train_sec": 816.6,
+      "ckpt": "<workspace>/results/redo_v82/lift_dr_rgbd_10ch_v3_s1111_12000.pt"
+    }
+  },
+  "summary": {
+    "frozen_e4": {
+      "s1_unseen_color_light": {
+        "n_ok": 40,
+        "n": 50,
+        "rate": 0.8,
+        "ci95": [
+          0.6696,
+          0.8876
+        ],
+        "mean_steps_succ": 65.53
+      },
+      "s2_cam_extrinsic": {
+        "n_ok": 29,
+        "n": 50,
+        "rate": 0.58,
+        "ci95": [
+          0.4423,
+          0.7063
+        ],
+        "mean_steps_succ": 56.55
+      },
+      "s3_table_albedo": {
+        "n_ok": 5,
+        "n": 50,
+        "rate": 0.1,
+        "ci95": [
+          0.0435,
+          0.2136
+        ],
+        "mean_steps_succ": 65.0
+      },
+      "s4_physics_shift": {
+        "n_ok": 43,
+        "n": 50,
+        "rate": 0.86,
+        "ci95": [
+          0.7381,
+          0.9305
+        ],
+        "mean_steps_succ": 68.42
+      },
+      "s5_combined_extreme": {
+        "n_ok": 5,
+        "n": 50,
+        "rate": 0.1,
+        "ci95": [
+          0.0435,
+          0.2136
+        ],
+        "mean_steps_succ": 64.6
+      },
+      "overall_250": {
+        "n_ok": 122,
+        "n": 250,
+        "rate": 0.488,
+        "ci95": [
+          0.4267,
+          0.5497
+        ]
+      }
+    },
+    "dr_rgb_8ch": {
+      "s1_unseen_color_light": {
+        "n_ok": 47,
+        "n": 50,
+        "rate": 0.94,
+        "ci95": [
+          0.8378,
+          0.9794
+        ],
+        "mean_steps_succ": 71.57
+      },
+      "s2_cam_extrinsic": {
+        "n_ok": 43,
+        "n": 50,
+        "rate": 0.86,
+        "ci95": [
+          0.7381,
+          0.9305
+        ],
+        "mean_steps_succ": 63.72
+      },
+      "s3_table_albedo": {
+        "n_ok": 5,
+        "n": 50,
+        "rate": 0.1,
+        "ci95": [
+          0.0435,
+          0.2136
+        ],
+        "mean_steps_succ": 63.6
+      },
+      "s4_physics_shift": {
+        "n_ok": 45,
+        "n": 50,
+        "rate": 0.9,
+        "ci95": [
+          0.7864,
+          0.9565
+        ],
+        "mean_steps_succ": 65.42
+      },
+      "s5_combined_extreme": {
+        "n_ok": 7,
+        "n": 50,
+        "rate": 0.14,
+        "ci95": [
+          0.0695,
+          0.2619
+        ],
+        "mean_steps_succ": 51.14
+      },
+      "overall_250": {
+        "n_ok": 147,
+        "n": 250,
+        "rate": 0.588,
+        "ci95": [
+          0.5261,
+          0.6472
+        ]
+      }
+    },
+    "dr_rgbd_10ch": {
+      "s1_unseen_color_light": {
+        "n_ok": 46,
+        "n": 50,
+        "rate": 0.92,
+        "ci95": [
+          0.8116,
+          0.9685
+        ],
+        "mean_steps_succ": 59.43
+      },
+      "s2_cam_extrinsic": {
+        "n_ok": 44,
+        "n": 50,
+        "rate": 0.88,
+        "ci95": [
+          0.7619,
+          0.9438
+        ],
+        "mean_steps_succ": 56.57
+      },
+      "s3_table_albedo": {
+        "n_ok": 25,
+        "n": 50,
+        "rate": 0.5,
+        "ci95": [
+          0.3664,
+          0.6336
+        ],
+        "mean_steps_succ": 61.04
+      },
+      "s4_physics_shift": {
+        "n_ok": 45,
+        "n": 50,
+        "rate": 0.9,
+        "ci95": [
+          0.7864,
+          0.9565
+        ],
+        "mean_steps_succ": 58.42
+      },
+      "s5_combined_extreme": {
+        "n_ok": 23,
+        "n": 50,
+        "rate": 0.46,
+        "ci95": [
+          0.3297,
+          0.596
+        ],
+        "mean_steps_succ": 49.87
+      },
+      "overall_250": {
+        "n_ok": 183,
+        "n": 250,
+        "rate": 0.732,
+        "ci95": [
+          0.6739,
+          0.7831
+        ]
+      }
+    }
+  },
+  "mcnemar": {
+    "s1_unseen_color_light": {
+      "p_rgbd10_vs_e4": 0.109375,
+      "p_rgbd10_vs_dr8": 1.0,
+      "p_dr8_vs_e4": 0.06543
+    },
+    "s2_cam_extrinsic": {
+      "p_rgbd10_vs_e4": 0.00149,
+      "p_rgbd10_vs_dr8": 1.0,
+      "p_dr8_vs_e4": 0.000519
+    },
+    "s3_table_albedo": {
+      "p_rgbd10_vs_e4": 2e-06,
+      "p_rgbd10_vs_dr8": 2e-06,
+      "p_dr8_vs_e4": 1.0
+    },
+    "s4_physics_shift": {
+      "p_rgbd10_vs_e4": 0.6875,
+      "p_rgbd10_vs_dr8": 1.0,
+      "p_dr8_vs_e4": 0.726562
+    },
+    "s5_combined_extreme": {
+      "p_rgbd10_vs_e4": 0.000121,
+      "p_rgbd10_vs_dr8": 0.000145,
+      "p_dr8_vs_e4": 0.6875
+    },
+    "overall_250": {
+      "p_rgbd10_vs_e4": 0.0,
+      "p_rgbd10_vs_dr8": 2e-06,
+      "p_dr8_vs_e4": 0.000247
+    }
+  },
+  "rows": [
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9600,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9601,
+      "color": "blue",
+      "success": true,
+      "steps": 84,
+      "max_lift": 0.2042
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9602,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2063
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9603,
+      "color": "yellow",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2064
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9604,
+      "color": "gray",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2174
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9605,
+      "color": "red",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2102
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9606,
+      "color": "blue",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2107
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9607,
+      "color": "green",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2078
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9608,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.1183
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9609,
+      "color": "gray",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.2181
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9610,
+      "color": "red",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2135
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9611,
+      "color": "blue",
+      "success": true,
+      "steps": 111,
+      "max_lift": 0.2028
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9612,
+      "color": "green",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2141
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9613,
+      "color": "yellow",
+      "success": true,
+      "steps": 62,
+      "max_lift": 0.2123
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9614,
+      "color": "gray",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2097
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9615,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9616,
+      "color": "blue",
+      "success": true,
+      "steps": 238,
+      "max_lift": 0.2046
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9617,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9618,
+      "color": "yellow",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2106
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9619,
+      "color": "gray",
+      "success": true,
+      "steps": 81,
+      "max_lift": 0.2038
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9620,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9621,
+      "color": "blue",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.206
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9622,
+      "color": "green",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2139
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9623,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9624,
+      "color": "gray",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2111
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9625,
+      "color": "red",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.204
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9626,
+      "color": "blue",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2174
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9627,
+      "color": "green",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2078
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9628,
+      "color": "yellow",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2101
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9629,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0491
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9630,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9631,
+      "color": "blue",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2101
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9632,
+      "color": "green",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2019
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9633,
+      "color": "yellow",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2062
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9634,
+      "color": "gray",
+      "success": true,
+      "steps": 229,
+      "max_lift": 0.2074
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9635,
+      "color": "red",
+      "success": true,
+      "steps": 70,
+      "max_lift": 0.207
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9636,
+      "color": "blue",
+      "success": true,
+      "steps": 64,
+      "max_lift": 0.2052
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9637,
+      "color": "green",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2131
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9638,
+      "color": "yellow",
+      "success": true,
+      "steps": 67,
+      "max_lift": 0.2076
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9639,
+      "color": "gray",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.2083
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9640,
+      "color": "red",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.2046
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9641,
+      "color": "blue",
+      "success": true,
+      "steps": 75,
+      "max_lift": 0.1911
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9642,
+      "color": "green",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.208
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9643,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9644,
+      "color": "gray",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2189
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9645,
+      "color": "red",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2084
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9646,
+      "color": "blue",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2087
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9647,
+      "color": "green",
+      "success": true,
+      "steps": 68,
+      "max_lift": 0.2021
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9648,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s1_unseen_color_light",
+      "seed": 9649,
+      "color": "gray",
+      "success": true,
+      "steps": 58,
+      "max_lift": 0.2116
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9600,
+      "color": "red",
+      "success": true,
+      "steps": 86,
+      "max_lift": 0.2012
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9601,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9602,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2176
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9603,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9604,
+      "color": "gray",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2135
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9605,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0195
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9606,
+      "color": "blue",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2141
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9607,
+      "color": "green",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2135
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9608,
+      "color": "yellow",
+      "success": true,
+      "steps": 63,
+      "max_lift": 0.2128
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9609,
+      "color": "gray",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.22
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9610,
+      "color": "red",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2112
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9611,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9612,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9613,
+      "color": "yellow",
+      "success": true,
+      "steps": 64,
+      "max_lift": 0.219
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9614,
+      "color": "gray",
+      "success": true,
+      "steps": 110,
+      "max_lift": 0.2038
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9615,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9616,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9617,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2098
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9618,
+      "color": "yellow",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2098
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9619,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9620,
+      "color": "red",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2171
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9621,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9622,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9623,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9624,
+      "color": "gray",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2039
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9625,
+      "color": "red",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2042
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9626,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9627,
+      "color": "green",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2129
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9628,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9629,
+      "color": "gray",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2096
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9630,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9631,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9632,
+      "color": "green",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2164
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9633,
+      "color": "yellow",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.1909
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9634,
+      "color": "gray",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2114
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9635,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9636,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9637,
+      "color": "green",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2122
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9638,
+      "color": "yellow",
+      "success": true,
+      "steps": 138,
+      "max_lift": 0.2112
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9639,
+      "color": "gray",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.21
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9640,
+      "color": "red",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2083
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9641,
+      "color": "blue",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2011
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9642,
+      "color": "green",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2184
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9643,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9644,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9645,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9646,
+      "color": "blue",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2036
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9647,
+      "color": "green",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.1964
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9648,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9649,
+      "color": "gray",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2115
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9600,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9601,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9602,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9603,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9604,
+      "color": "gray",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2168
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9605,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9606,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9607,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9608,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9609,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9610,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0011
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9611,
+      "color": "blue",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.2036
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9612,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9613,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9614,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9615,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9616,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9617,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9618,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9619,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9620,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0135
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9621,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9622,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9623,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9624,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9625,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9626,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9627,
+      "color": "green",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.2049
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9628,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9629,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9630,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9631,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9632,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9633,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9634,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9635,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9636,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9637,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9638,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9639,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9640,
+      "color": "red",
+      "success": true,
+      "steps": 61,
+      "max_lift": 0.2068
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9641,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9642,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9643,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9644,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9645,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9646,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9647,
+      "color": "green",
+      "success": true,
+      "steps": 109,
+      "max_lift": 0.2049
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9648,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s3_table_albedo",
+      "seed": 9649,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9600,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9601,
+      "color": "blue",
+      "success": true,
+      "steps": 77,
+      "max_lift": 0.2049
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9602,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2102
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9603,
+      "color": "yellow",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.205
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9604,
+      "color": "gray",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2091
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9605,
+      "color": "red",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.2069
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9606,
+      "color": "blue",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2111
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9607,
+      "color": "green",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2087
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9608,
+      "color": "yellow",
+      "success": true,
+      "steps": 167,
+      "max_lift": 0.2058
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9609,
+      "color": "gray",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2096
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9610,
+      "color": "red",
+      "success": true,
+      "steps": 58,
+      "max_lift": 0.1994
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9611,
+      "color": "blue",
+      "success": true,
+      "steps": 126,
+      "max_lift": 0.2056
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9612,
+      "color": "green",
+      "success": true,
+      "steps": 58,
+      "max_lift": 0.2098
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9613,
+      "color": "yellow",
+      "success": true,
+      "steps": 77,
+      "max_lift": 0.2121
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9614,
+      "color": "gray",
+      "success": true,
+      "steps": 222,
+      "max_lift": 0.1857
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9615,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0685
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9616,
+      "color": "blue",
+      "success": true,
+      "steps": 74,
+      "max_lift": 0.2067
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9617,
+      "color": "green",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.2134
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9618,
+      "color": "yellow",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2143
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9619,
+      "color": "gray",
+      "success": true,
+      "steps": 69,
+      "max_lift": 0.2039
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9620,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9621,
+      "color": "blue",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2028
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9622,
+      "color": "green",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2089
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9623,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9624,
+      "color": "gray",
+      "success": true,
+      "steps": 56,
+      "max_lift": 0.2082
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9625,
+      "color": "red",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2074
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9626,
+      "color": "blue",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2175
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9627,
+      "color": "green",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.206
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9628,
+      "color": "yellow",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2047
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9629,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9630,
+      "color": "red",
+      "success": true,
+      "steps": 161,
+      "max_lift": 0.2053
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9631,
+      "color": "blue",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.209
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9632,
+      "color": "green",
+      "success": true,
+      "steps": 59,
+      "max_lift": 0.1978
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9633,
+      "color": "yellow",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2132
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9634,
+      "color": "gray",
+      "success": true,
+      "steps": 56,
+      "max_lift": 0.2092
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9635,
+      "color": "red",
+      "success": true,
+      "steps": 110,
+      "max_lift": 0.2031
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9636,
+      "color": "blue",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.2076
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9637,
+      "color": "green",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2053
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9638,
+      "color": "yellow",
+      "success": true,
+      "steps": 142,
+      "max_lift": 0.2049
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9639,
+      "color": "gray",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2122
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9640,
+      "color": "red",
+      "success": true,
+      "steps": 56,
+      "max_lift": 0.2052
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9641,
+      "color": "blue",
+      "success": true,
+      "steps": 56,
+      "max_lift": 0.2138
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9642,
+      "color": "green",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2067
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9643,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9644,
+      "color": "gray",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2137
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9645,
+      "color": "red",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2113
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9646,
+      "color": "blue",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.208
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9647,
+      "color": "green",
+      "success": true,
+      "steps": 68,
+      "max_lift": 0.2031
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9648,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s4_physics_shift",
+      "seed": 9649,
+      "color": "gray",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2168
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9600,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9601,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9602,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9603,
+      "color": "yellow",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2116
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9604,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9605,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9606,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9607,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9608,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9609,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9610,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9611,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9612,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9613,
+      "color": "yellow",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.1995
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9614,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9615,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9616,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9617,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2145
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9618,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9619,
+      "color": "gray",
+      "success": true,
+      "steps": 130,
+      "max_lift": 0.2049
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9620,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9621,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9622,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9623,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9624,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9625,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9626,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9627,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9628,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9629,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9630,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9631,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9632,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9633,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9634,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9635,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9636,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9637,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9638,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9639,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9640,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9641,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9642,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9643,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9644,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9645,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9646,
+      "color": "blue",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2136
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9647,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9648,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "frozen_e4",
+      "suite": "s5_combined_extreme",
+      "seed": 9649,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9600,
+      "color": "red",
+      "success": true,
+      "steps": 81,
+      "max_lift": 0.2103
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9601,
+      "color": "blue",
+      "success": true,
+      "steps": 107,
+      "max_lift": 0.2068
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9602,
+      "color": "green",
+      "success": true,
+      "steps": 64,
+      "max_lift": 0.2126
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9603,
+      "color": "yellow",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2045
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9604,
+      "color": "gray",
+      "success": true,
+      "steps": 66,
+      "max_lift": 0.2082
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9605,
+      "color": "red",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2031
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9606,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9607,
+      "color": "green",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2072
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9608,
+      "color": "yellow",
+      "success": true,
+      "steps": 135,
+      "max_lift": 0.2092
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9609,
+      "color": "gray",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2063
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9610,
+      "color": "red",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2082
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9611,
+      "color": "blue",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2048
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9612,
+      "color": "green",
+      "success": true,
+      "steps": 62,
+      "max_lift": 0.2129
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9613,
+      "color": "yellow",
+      "success": true,
+      "steps": 72,
+      "max_lift": 0.2076
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9614,
+      "color": "gray",
+      "success": true,
+      "steps": 186,
+      "max_lift": 0.2063
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9615,
+      "color": "red",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2086
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9616,
+      "color": "blue",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2081
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9617,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.212
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9618,
+      "color": "yellow",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2118
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9619,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9620,
+      "color": "red",
+      "success": true,
+      "steps": 57,
+      "max_lift": 0.2065
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9621,
+      "color": "blue",
+      "success": true,
+      "steps": 54,
+      "max_lift": 0.2046
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9622,
+      "color": "green",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2109
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9623,
+      "color": "yellow",
+      "success": true,
+      "steps": 64,
+      "max_lift": 0.213
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9624,
+      "color": "gray",
+      "success": true,
+      "steps": 61,
+      "max_lift": 0.2108
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9625,
+      "color": "red",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2135
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9626,
+      "color": "blue",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2069
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9627,
+      "color": "green",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2086
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9628,
+      "color": "yellow",
+      "success": true,
+      "steps": 116,
+      "max_lift": 0.2103
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9629,
+      "color": "gray",
+      "success": true,
+      "steps": 131,
+      "max_lift": 0.2069
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9630,
+      "color": "red",
+      "success": true,
+      "steps": 169,
+      "max_lift": 0.2131
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9631,
+      "color": "blue",
+      "success": true,
+      "steps": 55,
+      "max_lift": 0.2043
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9632,
+      "color": "green",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2095
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9633,
+      "color": "yellow",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2096
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9634,
+      "color": "gray",
+      "success": true,
+      "steps": 58,
+      "max_lift": 0.2046
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9635,
+      "color": "red",
+      "success": true,
+      "steps": 173,
+      "max_lift": 0.207
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9636,
+      "color": "blue",
+      "success": true,
+      "steps": 69,
+      "max_lift": 0.2055
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9637,
+      "color": "green",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2088
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9638,
+      "color": "yellow",
+      "success": true,
+      "steps": 93,
+      "max_lift": 0.2031
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9639,
+      "color": "gray",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2079
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9640,
+      "color": "red",
+      "success": true,
+      "steps": 61,
+      "max_lift": 0.2073
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9641,
+      "color": "blue",
+      "success": true,
+      "steps": 57,
+      "max_lift": 0.2035
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9642,
+      "color": "green",
+      "success": true,
+      "steps": 105,
+      "max_lift": 0.2062
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9643,
+      "color": "yellow",
+      "success": true,
+      "steps": 67,
+      "max_lift": 0.2118
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9644,
+      "color": "gray",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.213
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9645,
+      "color": "red",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2137
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9646,
+      "color": "blue",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2102
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9647,
+      "color": "green",
+      "success": true,
+      "steps": 109,
+      "max_lift": 0.2059
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9648,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.1851
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9649,
+      "color": "gray",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2133
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9600,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9601,
+      "color": "blue",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2043
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9602,
+      "color": "green",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2084
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9603,
+      "color": "yellow",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2111
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9604,
+      "color": "gray",
+      "success": true,
+      "steps": 69,
+      "max_lift": 0.2128
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9605,
+      "color": "red",
+      "success": true,
+      "steps": 56,
+      "max_lift": 0.2068
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9606,
+      "color": "blue",
+      "success": true,
+      "steps": 102,
+      "max_lift": 0.2123
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9607,
+      "color": "green",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2081
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9608,
+      "color": "yellow",
+      "success": true,
+      "steps": 56,
+      "max_lift": 0.206
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9609,
+      "color": "gray",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2141
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9610,
+      "color": "red",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2042
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9611,
+      "color": "blue",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2101
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9612,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9613,
+      "color": "yellow",
+      "success": true,
+      "steps": 70,
+      "max_lift": 0.2125
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9614,
+      "color": "gray",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.199
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9615,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0008
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9616,
+      "color": "blue",
+      "success": true,
+      "steps": 73,
+      "max_lift": 0.2081
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9617,
+      "color": "green",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2062
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9618,
+      "color": "yellow",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2088
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9619,
+      "color": "gray",
+      "success": true,
+      "steps": 181,
+      "max_lift": 0.201
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9620,
+      "color": "red",
+      "success": true,
+      "steps": 57,
+      "max_lift": 0.2075
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9621,
+      "color": "blue",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2164
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9622,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9623,
+      "color": "yellow",
+      "success": true,
+      "steps": 78,
+      "max_lift": 0.2196
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9624,
+      "color": "gray",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.212
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9625,
+      "color": "red",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2131
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9626,
+      "color": "blue",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2091
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9627,
+      "color": "green",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2075
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9628,
+      "color": "yellow",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2118
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9629,
+      "color": "gray",
+      "success": true,
+      "steps": 145,
+      "max_lift": 0.2084
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9630,
+      "color": "red",
+      "success": true,
+      "steps": 95,
+      "max_lift": 0.2031
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9631,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9632,
+      "color": "green",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.2102
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9633,
+      "color": "yellow",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2101
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9634,
+      "color": "gray",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2048
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9635,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9636,
+      "color": "blue",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2105
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9637,
+      "color": "green",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2122
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9638,
+      "color": "yellow",
+      "success": true,
+      "steps": 73,
+      "max_lift": 0.2063
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9639,
+      "color": "gray",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.211
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9640,
+      "color": "red",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2088
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9641,
+      "color": "blue",
+      "success": true,
+      "steps": 55,
+      "max_lift": 0.2005
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9642,
+      "color": "green",
+      "success": true,
+      "steps": 58,
+      "max_lift": 0.204
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9643,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9644,
+      "color": "gray",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2064
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9645,
+      "color": "red",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2103
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9646,
+      "color": "blue",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2083
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9647,
+      "color": "green",
+      "success": true,
+      "steps": 55,
+      "max_lift": 0.2084
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9648,
+      "color": "yellow",
+      "success": true,
+      "steps": 165,
+      "max_lift": 0.2112
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9649,
+      "color": "gray",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2089
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9600,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9601,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9602,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9603,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0017
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9604,
+      "color": "gray",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2144
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9605,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9606,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9607,
+      "color": "green",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2077
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9608,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9609,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9610,
+      "color": "red",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.2017
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9611,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9612,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9613,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9614,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9615,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9616,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9617,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9618,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9619,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9620,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0298
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9621,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9622,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9623,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9624,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9625,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9626,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9627,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9628,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9629,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9630,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9631,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9632,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9633,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9634,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9635,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9636,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9637,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9638,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9639,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9640,
+      "color": "red",
+      "success": true,
+      "steps": 91,
+      "max_lift": 0.2067
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9641,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9642,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9643,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9644,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9645,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9646,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9647,
+      "color": "green",
+      "success": true,
+      "steps": 75,
+      "max_lift": 0.1945
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9648,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s3_table_albedo",
+      "seed": 9649,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9600,
+      "color": "red",
+      "success": true,
+      "steps": 68,
+      "max_lift": 0.2085
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9601,
+      "color": "blue",
+      "success": true,
+      "steps": 98,
+      "max_lift": 0.2065
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9602,
+      "color": "green",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2118
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9603,
+      "color": "yellow",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2036
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9604,
+      "color": "gray",
+      "success": true,
+      "steps": 67,
+      "max_lift": 0.2096
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9605,
+      "color": "red",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2017
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9606,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9607,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.209
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9608,
+      "color": "yellow",
+      "success": true,
+      "steps": 215,
+      "max_lift": 0.2084
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9609,
+      "color": "gray",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2079
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9610,
+      "color": "red",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2069
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9611,
+      "color": "blue",
+      "success": true,
+      "steps": 56,
+      "max_lift": 0.205
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9612,
+      "color": "green",
+      "success": true,
+      "steps": 62,
+      "max_lift": 0.2085
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9613,
+      "color": "yellow",
+      "success": true,
+      "steps": 78,
+      "max_lift": 0.2088
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9614,
+      "color": "gray",
+      "success": true,
+      "steps": 108,
+      "max_lift": 0.2005
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9615,
+      "color": "red",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2063
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9616,
+      "color": "blue",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2088
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9617,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2093
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9618,
+      "color": "yellow",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2107
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9619,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9620,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9621,
+      "color": "blue",
+      "success": true,
+      "steps": 56,
+      "max_lift": 0.2062
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9622,
+      "color": "green",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2101
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9623,
+      "color": "yellow",
+      "success": true,
+      "steps": 68,
+      "max_lift": 0.2135
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9624,
+      "color": "gray",
+      "success": true,
+      "steps": 54,
+      "max_lift": 0.2025
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9625,
+      "color": "red",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2122
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9626,
+      "color": "blue",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.208
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9627,
+      "color": "green",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2039
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9628,
+      "color": "yellow",
+      "success": true,
+      "steps": 216,
+      "max_lift": 0.2142
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9629,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9630,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9631,
+      "color": "blue",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2065
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9632,
+      "color": "green",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2073
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9633,
+      "color": "yellow",
+      "success": true,
+      "steps": 56,
+      "max_lift": 0.2074
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9634,
+      "color": "gray",
+      "success": true,
+      "steps": 60,
+      "max_lift": 0.2066
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9635,
+      "color": "red",
+      "success": true,
+      "steps": 120,
+      "max_lift": 0.2063
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9636,
+      "color": "blue",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.2055
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9637,
+      "color": "green",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2094
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9638,
+      "color": "yellow",
+      "success": true,
+      "steps": 75,
+      "max_lift": 0.2025
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9639,
+      "color": "gray",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2116
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9640,
+      "color": "red",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2081
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9641,
+      "color": "blue",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2071
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9642,
+      "color": "green",
+      "success": true,
+      "steps": 63,
+      "max_lift": 0.2051
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9643,
+      "color": "yellow",
+      "success": true,
+      "steps": 54,
+      "max_lift": 0.2115
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9644,
+      "color": "gray",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2149
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9645,
+      "color": "red",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2078
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9646,
+      "color": "blue",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2091
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9647,
+      "color": "green",
+      "success": true,
+      "steps": 66,
+      "max_lift": 0.2072
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9648,
+      "color": "yellow",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2054
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s4_physics_shift",
+      "seed": 9649,
+      "color": "gray",
+      "success": true,
+      "steps": 54,
+      "max_lift": 0.2101
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9600,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9601,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9602,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0149
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9603,
+      "color": "yellow",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.204
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9604,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9605,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9606,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0246
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9607,
+      "color": "green",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2037
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9608,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9609,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9610,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9611,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9612,
+      "color": "green",
+      "success": true,
+      "steps": 55,
+      "max_lift": 0.2085
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9613,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0091
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9614,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9615,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9616,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9617,
+      "color": "green",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2182
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9618,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9619,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9620,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9621,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9622,
+      "color": "green",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2049
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9623,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9624,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9625,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9626,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9627,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9628,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0043
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9629,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9630,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9631,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9632,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9633,
+      "color": "yellow",
+      "success": true,
+      "steps": 55,
+      "max_lift": 0.1868
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9634,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9635,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9636,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9637,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9638,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9639,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9640,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9641,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9642,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9643,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9644,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9645,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9646,
+      "color": "blue",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2106
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9647,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9648,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgb_8ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9649,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9600,
+      "color": "red",
+      "success": true,
+      "steps": 74,
+      "max_lift": 0.2071
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9601,
+      "color": "blue",
+      "success": true,
+      "steps": 59,
+      "max_lift": 0.2068
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9602,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2123
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9603,
+      "color": "yellow",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2083
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9604,
+      "color": "gray",
+      "success": true,
+      "steps": 71,
+      "max_lift": 0.2121
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9605,
+      "color": "red",
+      "success": true,
+      "steps": 68,
+      "max_lift": 0.207
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9606,
+      "color": "blue",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2116
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9607,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2155
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9608,
+      "color": "yellow",
+      "success": true,
+      "steps": 129,
+      "max_lift": 0.2058
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9609,
+      "color": "gray",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2086
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9610,
+      "color": "red",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2102
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9611,
+      "color": "blue",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2088
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9612,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2103
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9613,
+      "color": "yellow",
+      "success": true,
+      "steps": 107,
+      "max_lift": 0.2088
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9614,
+      "color": "gray",
+      "success": true,
+      "steps": 130,
+      "max_lift": 0.2189
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9615,
+      "color": "red",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2071
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9616,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9617,
+      "color": "green",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2142
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9618,
+      "color": "yellow",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2128
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9619,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9620,
+      "color": "red",
+      "success": true,
+      "steps": 81,
+      "max_lift": 0.2084
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9621,
+      "color": "blue",
+      "success": true,
+      "steps": 57,
+      "max_lift": 0.2108
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9622,
+      "color": "green",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2098
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9623,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9624,
+      "color": "gray",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2137
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9625,
+      "color": "red",
+      "success": true,
+      "steps": 46,
+      "max_lift": 0.2108
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9626,
+      "color": "blue",
+      "success": true,
+      "steps": 55,
+      "max_lift": 0.2088
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9627,
+      "color": "green",
+      "success": true,
+      "steps": 56,
+      "max_lift": 0.2071
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9628,
+      "color": "yellow",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2133
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9629,
+      "color": "gray",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2121
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9630,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9631,
+      "color": "blue",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2076
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9632,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2095
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9633,
+      "color": "yellow",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2074
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9634,
+      "color": "gray",
+      "success": true,
+      "steps": 63,
+      "max_lift": 0.2073
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9635,
+      "color": "red",
+      "success": true,
+      "steps": 66,
+      "max_lift": 0.2088
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9636,
+      "color": "blue",
+      "success": true,
+      "steps": 99,
+      "max_lift": 0.2089
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9637,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2061
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9638,
+      "color": "yellow",
+      "success": true,
+      "steps": 62,
+      "max_lift": 0.2087
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9639,
+      "color": "gray",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.2074
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9640,
+      "color": "red",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2068
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9641,
+      "color": "blue",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2014
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9642,
+      "color": "green",
+      "success": true,
+      "steps": 61,
+      "max_lift": 0.2072
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9643,
+      "color": "yellow",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2031
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9644,
+      "color": "gray",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2118
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9645,
+      "color": "red",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.213
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9646,
+      "color": "blue",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2079
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9647,
+      "color": "green",
+      "success": true,
+      "steps": 77,
+      "max_lift": 0.2086
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9648,
+      "color": "yellow",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2067
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s1_unseen_color_light",
+      "seed": 9649,
+      "color": "gray",
+      "success": true,
+      "steps": 46,
+      "max_lift": 0.2095
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9600,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9601,
+      "color": "blue",
+      "success": true,
+      "steps": 73,
+      "max_lift": 0.2109
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9602,
+      "color": "green",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2067
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9603,
+      "color": "yellow",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2062
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9604,
+      "color": "gray",
+      "success": true,
+      "steps": 60,
+      "max_lift": 0.2164
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9605,
+      "color": "red",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2057
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9606,
+      "color": "blue",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.213
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9607,
+      "color": "green",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2155
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9608,
+      "color": "yellow",
+      "success": true,
+      "steps": 85,
+      "max_lift": 0.208
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9609,
+      "color": "gray",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2077
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9610,
+      "color": "red",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2088
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9611,
+      "color": "blue",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.208
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9612,
+      "color": "green",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.212
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9613,
+      "color": "yellow",
+      "success": true,
+      "steps": 91,
+      "max_lift": 0.2113
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9614,
+      "color": "gray",
+      "success": true,
+      "steps": 99,
+      "max_lift": 0.2135
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9615,
+      "color": "red",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2102
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9616,
+      "color": "blue",
+      "success": true,
+      "steps": 58,
+      "max_lift": 0.2037
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9617,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2098
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9618,
+      "color": "yellow",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2101
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9619,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9620,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9621,
+      "color": "blue",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2101
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9622,
+      "color": "green",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2104
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9623,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9624,
+      "color": "gray",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2071
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9625,
+      "color": "red",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2074
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9626,
+      "color": "blue",
+      "success": true,
+      "steps": 54,
+      "max_lift": 0.2123
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9627,
+      "color": "green",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2058
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9628,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9629,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.1304
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9630,
+      "color": "red",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2116
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9631,
+      "color": "blue",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.2071
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9632,
+      "color": "green",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2012
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9633,
+      "color": "yellow",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2063
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9634,
+      "color": "gray",
+      "success": true,
+      "steps": 59,
+      "max_lift": 0.2115
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9635,
+      "color": "red",
+      "success": true,
+      "steps": 109,
+      "max_lift": 0.1963
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9636,
+      "color": "blue",
+      "success": true,
+      "steps": 56,
+      "max_lift": 0.2129
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9637,
+      "color": "green",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2106
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9638,
+      "color": "yellow",
+      "success": true,
+      "steps": 64,
+      "max_lift": 0.2095
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9639,
+      "color": "gray",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2086
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9640,
+      "color": "red",
+      "success": true,
+      "steps": 57,
+      "max_lift": 0.2026
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9641,
+      "color": "blue",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.1985
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9642,
+      "color": "green",
+      "success": true,
+      "steps": 57,
+      "max_lift": 0.2084
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9643,
+      "color": "yellow",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.208
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9644,
+      "color": "gray",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2149
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9645,
+      "color": "red",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2095
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9646,
+      "color": "blue",
+      "success": true,
+      "steps": 67,
+      "max_lift": 0.2118
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9647,
+      "color": "green",
+      "success": true,
+      "steps": 74,
+      "max_lift": 0.2131
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9648,
+      "color": "yellow",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2112
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s2_cam_extrinsic",
+      "seed": 9649,
+      "color": "gray",
+      "success": true,
+      "steps": 46,
+      "max_lift": 0.2082
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9600,
+      "color": "red",
+      "success": true,
+      "steps": 178,
+      "max_lift": 0.2126
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9601,
+      "color": "blue",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2127
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9602,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2191
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9603,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9604,
+      "color": "gray",
+      "success": true,
+      "steps": 71,
+      "max_lift": 0.2109
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9605,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9606,
+      "color": "blue",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2132
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9607,
+      "color": "green",
+      "success": true,
+      "steps": 46,
+      "max_lift": 0.2105
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9608,
+      "color": "yellow",
+      "success": true,
+      "steps": 77,
+      "max_lift": 0.2059
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9609,
+      "color": "gray",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2115
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9610,
+      "color": "red",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2102
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9611,
+      "color": "blue",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2124
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9612,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9613,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9614,
+      "color": "gray",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.216
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9615,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9616,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9617,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9618,
+      "color": "yellow",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2109
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9619,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9620,
+      "color": "red",
+      "success": true,
+      "steps": 150,
+      "max_lift": 0.2089
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9621,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.014
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9622,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2138
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9623,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9624,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9625,
+      "color": "red",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2131
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9626,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9627,
+      "color": "green",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2066
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9628,
+      "color": "yellow",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.217
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9629,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9630,
+      "color": "red",
+      "success": true,
+      "steps": 62,
+      "max_lift": 0.2135
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9631,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9632,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2092
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9633,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9634,
+      "color": "gray",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2184
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9635,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9636,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9637,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2113
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9638,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9639,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9640,
+      "color": "red",
+      "success": true,
+      "steps": 54,
+      "max_lift": 0.2045
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9641,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9642,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9643,
+      "color": "yellow",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2164
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9644,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9645,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9646,
+      "color": "blue",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2144
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9647,
+      "color": "green",
+      "success": true,
+      "steps": 59,
+      "max_lift": 0.2086
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9648,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s3_table_albedo",
+      "seed": 9649,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9600,
+      "color": "red",
+      "success": true,
+      "steps": 77,
+      "max_lift": 0.2093
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9601,
+      "color": "blue",
+      "success": true,
+      "steps": 61,
+      "max_lift": 0.2071
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9602,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.213
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9603,
+      "color": "yellow",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2104
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9604,
+      "color": "gray",
+      "success": true,
+      "steps": 77,
+      "max_lift": 0.2136
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9605,
+      "color": "red",
+      "success": true,
+      "steps": 61,
+      "max_lift": 0.2046
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9606,
+      "color": "blue",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2116
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9607,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.215
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9608,
+      "color": "yellow",
+      "success": true,
+      "steps": 62,
+      "max_lift": 0.2056
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9609,
+      "color": "gray",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2088
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9610,
+      "color": "red",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2092
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9611,
+      "color": "blue",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.209
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9612,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2095
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9613,
+      "color": "yellow",
+      "success": true,
+      "steps": 85,
+      "max_lift": 0.2098
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9614,
+      "color": "gray",
+      "success": true,
+      "steps": 90,
+      "max_lift": 0.2144
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9615,
+      "color": "red",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2065
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9616,
+      "color": "blue",
+      "success": true,
+      "steps": 115,
+      "max_lift": 0.2098
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9617,
+      "color": "green",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2118
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9618,
+      "color": "yellow",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2113
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9619,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9620,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9621,
+      "color": "blue",
+      "success": true,
+      "steps": 63,
+      "max_lift": 0.2068
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9622,
+      "color": "green",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2151
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9623,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.1734
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9624,
+      "color": "gray",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.2146
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9625,
+      "color": "red",
+      "success": true,
+      "steps": 46,
+      "max_lift": 0.2107
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9626,
+      "color": "blue",
+      "success": true,
+      "steps": 55,
+      "max_lift": 0.2068
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9627,
+      "color": "green",
+      "success": true,
+      "steps": 57,
+      "max_lift": 0.2048
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9628,
+      "color": "yellow",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2114
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9629,
+      "color": "gray",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2091
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9630,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9631,
+      "color": "blue",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2084
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9632,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2088
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9633,
+      "color": "yellow",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2074
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9634,
+      "color": "gray",
+      "success": true,
+      "steps": 67,
+      "max_lift": 0.2103
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9635,
+      "color": "red",
+      "success": true,
+      "steps": 66,
+      "max_lift": 0.2065
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9636,
+      "color": "blue",
+      "success": true,
+      "steps": 119,
+      "max_lift": 0.2096
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9637,
+      "color": "green",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.209
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9638,
+      "color": "yellow",
+      "success": true,
+      "steps": 56,
+      "max_lift": 0.2089
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9639,
+      "color": "gray",
+      "success": true,
+      "steps": 54,
+      "max_lift": 0.2075
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9640,
+      "color": "red",
+      "success": true,
+      "steps": 54,
+      "max_lift": 0.2054
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9641,
+      "color": "blue",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2026
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9642,
+      "color": "green",
+      "success": true,
+      "steps": 57,
+      "max_lift": 0.2074
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9643,
+      "color": "yellow",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2109
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9644,
+      "color": "gray",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.211
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9645,
+      "color": "red",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2116
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9646,
+      "color": "blue",
+      "success": true,
+      "steps": 56,
+      "max_lift": 0.2117
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9647,
+      "color": "green",
+      "success": true,
+      "steps": 74,
+      "max_lift": 0.2078
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9648,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.1295
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s4_physics_shift",
+      "seed": 9649,
+      "color": "gray",
+      "success": true,
+      "steps": 46,
+      "max_lift": 0.2087
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9600,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9601,
+      "color": "blue",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2073
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9602,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9603,
+      "color": "yellow",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2096
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9604,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9605,
+      "color": "red",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2083
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9606,
+      "color": "blue",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.2144
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9607,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2094
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9608,
+      "color": "yellow",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2117
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9609,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9610,
+      "color": "red",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2107
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9611,
+      "color": "blue",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.2092
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9612,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2117
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9613,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9614,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9615,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9616,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9617,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2094
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9618,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9619,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9620,
+      "color": "red",
+      "success": true,
+      "steps": 53,
+      "max_lift": 0.2102
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9621,
+      "color": "blue",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.207
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9622,
+      "color": "green",
+      "success": true,
+      "steps": 50,
+      "max_lift": 0.212
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9623,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9624,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0817
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9625,
+      "color": "red",
+      "success": true,
+      "steps": 47,
+      "max_lift": 0.214
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9626,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9627,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9628,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9629,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9630,
+      "color": "red",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2151
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9631,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9632,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9633,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9634,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9635,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9636,
+      "color": "blue",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.2064
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9637,
+      "color": "green",
+      "success": true,
+      "steps": 49,
+      "max_lift": 0.209
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9638,
+      "color": "yellow",
+      "success": true,
+      "steps": 55,
+      "max_lift": 0.2194
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9639,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9640,
+      "color": "red",
+      "success": true,
+      "steps": 52,
+      "max_lift": 0.2051
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9641,
+      "color": "blue",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9642,
+      "color": "green",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9643,
+      "color": "yellow",
+      "success": true,
+      "steps": 51,
+      "max_lift": 0.2156
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9644,
+      "color": "gray",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2137
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9645,
+      "color": "red",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9646,
+      "color": "blue",
+      "success": true,
+      "steps": 58,
+      "max_lift": 0.2089
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9647,
+      "color": "green",
+      "success": true,
+      "steps": 48,
+      "max_lift": 0.2102
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9648,
+      "color": "yellow",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    },
+    {
+      "model": "dr_rgbd_10ch",
+      "suite": "s5_combined_extreme",
+      "seed": 9649,
+      "color": "gray",
+      "success": false,
+      "steps": 250,
+      "max_lift": 0.0
+    }
+  ]
+}

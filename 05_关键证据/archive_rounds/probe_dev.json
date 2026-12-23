@@ -1,0 +1,217 @@
+{
+  "protocol": {
+    "env": "robosuite/MuJoCo PushTSingleEnv dual-camera+H2",
+    "success": {
+      "cov": 0.85,
+      "dist": 0.025,
+      "ang": 0.25,
+      "hold": 10
+    },
+    "max_steps": 250,
+    "replan": 1,
+    "img_channels": 12,
+    "dual_camera": true,
+    "history": 2
+  },
+  "ckpt": "results/v457/pusht_camh2_probe8k.pt",
+  "seeds": [
+    59600064,
+    59600065,
+    59600066,
+    59600067,
+    59600068,
+    59600069,
+    59600070,
+    59600071,
+    59600072,
+    59600073,
+    59600074,
+    59600075,
+    59600076,
+    59600077,
+    59600078,
+    59600079
+  ],
+  "n_ok": 2,
+  "n_total": 16,
+  "mean_max_cov": 0.57096,
+  "elapsed_sec": 30.94,
+  "rows": [
+    {
+      "seed": 59600064,
+      "success": false,
+      "steps": 250,
+      "max_cov": 0.8334,
+      "final_cov": 0.8276,
+      "final_dist": 0.0202,
+      "final_ang": 0.0078,
+      "hold": 0,
+      "replan": 1
+    },
+    {
+      "seed": 59600065,
+      "success": false,
+      "steps": 250,
+      "max_cov": 0.0,
+      "final_cov": 0.0,
+      "final_dist": 0.1249,
+      "final_ang": 0.0301,
+      "hold": 0,
+      "replan": 1
+    },
+    {
+      "seed": 59600066,
+      "success": false,
+      "steps": 250,
+      "max_cov": 0.7782,
+      "final_cov": 0.7661,
+      "final_dist": 0.0227,
+      "final_ang": 0.0862,
+      "hold": 0,
+      "replan": 1
+    },
+    {
+      "seed": 59600067,
+      "success": false,
+      "steps": 250,
+      "max_cov": 0.6831,
+      "final_cov": 0.6052,
+      "final_dist": 0.0262,
+      "final_ang": 0.3546,
+      "hold": 0,
+      "replan": 1
+    },
+    {
+      "seed": 59600068,
+      "success": false,
+      "steps": 250,
+      "max_cov": 0.2015,
+      "final_cov": 0.2015,
+      "final_dist": 0.0949,
+      "final_ang": 0.0586,
+      "hold": 0,
+      "replan": 1
+    },
+    {
+      "seed": 59600069,
+      "success": false,
+      "steps": 250,
+      "max_cov": 0.8466,
+      "final_cov": 0.8355,
+      "final_dist": 0.0169,
+      "final_ang": 0.0428,
+      "hold": 0,
+      "replan": 1
+    },
+    {
+      "seed": 59600070,
+      "success": true,
+      "steps": 62,
+      "max_cov": 0.9153,
+      "final_cov": 0.8712,
+      "final_dist": 0.0133,
+      "final_ang": 0.0321,
+      "hold": 10,
+      "replan": 1
+    },
+    {
+      "seed": 59600071,
+      "success": false,
+      "steps": 250,
+      "max_cov": 0.5525,
+      "final_cov": 0.5525,
+      "final_dist": 0.008,
+      "final_ang": 0.6402,
+      "hold": 0,
+      "replan": 1
+    },
+    {
+      "seed": 59600072,
+      "success": false,
+      "steps": 250,
+      "max_cov": 0.7851,
+      "final_cov": 0.7613,
+      "final_dist": 0.0258,
+      "final_ang": 0.0478,
+      "hold": 0,
+      "replan": 1
+    },
+    {
+      "seed": 59600073,
+      "success": false,
+      "steps": 250,
+      "max_cov": 0.6738,
+      "final_cov": 0.6738,
+      "final_dist": 0.0332,
+      "final_ang": 0.1074,
+      "hold": 0,
+      "replan": 1
+    },
+    {
+      "seed": 59600074,
+      "success": false,
+      "steps": 250,
+      "max_cov": 0.2004,
+      "final_cov": 0.2004,
+      "final_dist": 0.0956,
+      "final_ang": 0.0257,
+      "hold": 0,
+      "replan": 1
+    },
+    {
+      "seed": 59600075,
+      "success": true,
+      "steps": 51,
+      "max_cov": 0.8791,
+      "final_cov": 0.8791,
+      "final_dist": 0.0119,
+      "final_ang": 0.0377,
+      "hold": 10,
+      "replan": 1
+    },
+    {
+      "seed": 59600076,
+      "success": false,
+      "steps": 250,
+      "max_cov": 0.8108,
+      "final_cov": 0.8059,
+      "final_dist": 0.0224,
+      "final_ang": 0.015,
+      "hold": 0,
+      "replan": 1
+    },
+    {
+      "seed": 59600077,
+      "success": false,
+      "steps": 250,
+      "max_cov": 0.0665,
+      "final_cov": 0.0665,
+      "final_dist": 0.112,
+      "final_ang": 0.0123,
+      "hold": 0,
+      "replan": 1
+    },
+    {
+      "seed": 59600078,
+      "success": false,
+      "steps": 250,
+      "max_cov": 0.0155,
+      "final_cov": 0.0,
+      "final_dist": 0.1618,
+      "final_ang": 0.0265,
+      "hold": 0,
+      "replan": 1
+    },
+    {
+      "seed": 59600079,
+      "success": false,
+      "steps": 250,
+      "max_cov": 0.8936,
+      "final_cov": 0.7905,
+      "final_dist": 0.0192,
+      "final_ang": 0.0925,
+      "hold": 0,
+      "replan": 1
+    }
+  ]
+}

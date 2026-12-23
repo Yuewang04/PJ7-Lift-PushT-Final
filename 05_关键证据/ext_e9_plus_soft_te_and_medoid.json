@@ -1,0 +1,199 @@
+{
+  "protocol": {
+    "env": "Lift DualCam 8ch CoordConv-ACT v3",
+    "dev_seeds": "9650-9669 (n=20)",
+    "test_seeds_30": "9600-9629 (n=30)",
+    "test_seeds_50": "9600-9649 (n=50)",
+    "elapsed_sec": 167.56
+  },
+  "e9a_plus_soft_te": {
+    "dev_calibration": {
+      "tau0_0.3_g_8": {
+        "tau0": 0.3,
+        "gamma": 8.0,
+        "ok_0cm": 18,
+        "ok_3.5cm": 15,
+        "sum": 33,
+        "jerk_0cm": 0.0963
+      },
+      "tau0_0.34_g_8": {
+        "tau0": 0.34,
+        "gamma": 8.0,
+        "ok_0cm": 19,
+        "ok_3.5cm": 17,
+        "sum": 36,
+        "jerk_0cm": 0.105
+      },
+      "tau0_0.38_g_10": {
+        "tau0": 0.38,
+        "gamma": 10.0,
+        "ok_0cm": 18,
+        "ok_3.5cm": 17,
+        "sum": 35,
+        "jerk_0cm": 0.0947
+      },
+      "tau0_0.42_g_12": {
+        "tau0": 0.42,
+        "gamma": 12.0,
+        "ok_0cm": 18,
+        "ok_3.5cm": 16,
+        "sum": 34,
+        "jerk_0cm": 0.099
+      }
+    },
+    "best_cfg": {
+      "tau0": 0.34,
+      "gamma": 8.0
+    },
+    "clean_50": {
+      "n_ok": 41,
+      "n": 50,
+      "rate": 0.82,
+      "ci_lo": 0.692,
+      "ci_hi": 0.9023,
+      "mean_steps": 61.22,
+      "mean_jerk": 0.093
+    },
+    "perturbation_30": {
+      "0.0cm": {
+        "n_ok": 23,
+        "n": 30,
+        "rate": 0.7667,
+        "ci_lo": 0.5907,
+        "ci_hi": 0.8821,
+        "mean_steps": 64.96,
+        "mean_jerk": 0.0907,
+        "p_soft_vs_te12": 1.0,
+        "p_soft_vs_hard_adp": 0.5
+      },
+      "1.5cm": {
+        "n_ok": 29,
+        "n": 30,
+        "rate": 0.9667,
+        "ci_lo": 0.8333,
+        "ci_hi": 0.9941,
+        "mean_steps": 63.69,
+        "mean_jerk": 0.1048,
+        "p_soft_vs_te12": 1.0,
+        "p_soft_vs_hard_adp": 0.25
+      },
+      "2.5cm": {
+        "n_ok": 26,
+        "n": 30,
+        "rate": 0.8667,
+        "ci_lo": 0.7032,
+        "ci_hi": 0.9469,
+        "mean_steps": 53.92,
+        "mean_jerk": 0.1043,
+        "p_soft_vs_te12": 1.0,
+        "p_soft_vs_hard_adp": 1.0
+      },
+      "3.5cm": {
+        "n_ok": 23,
+        "n": 30,
+        "rate": 0.7667,
+        "ci_lo": 0.5907,
+        "ci_hi": 0.8821,
+        "mean_steps": 53.96,
+        "mean_jerk": 0.0951,
+        "p_soft_vs_te12": 0.001831,
+        "p_soft_vs_hard_adp": 1.0
+      },
+      "4.2cm": {
+        "n_ok": 18,
+        "n": 30,
+        "rate": 0.6,
+        "ci_lo": 0.4232,
+        "ci_hi": 0.7541,
+        "mean_steps": 58.0,
+        "mean_jerk": 0.0807,
+        "p_soft_vs_te12": 0.000122,
+        "p_soft_vs_hard_adp": 0.625
+      }
+    }
+  },
+  "e9c_plus_medoid_200": {
+    "overall_200": {
+      "n_ok": 177,
+      "n": 200,
+      "rate": 0.885,
+      "ci_lo": 0.8334,
+      "ci_hi": 0.9221,
+      "mean_steps": 56.83,
+      "p_medoid_vs_linear_mean": 0.790527,
+      "p_medoid_vs_s1111": 0.617719,
+      "auroc_early_sigma16": 0.6704
+    },
+    "per_color": {
+      "red": {
+        "n_ok": 44,
+        "n": 50,
+        "rate": 0.88,
+        "ci_lo": 0.7619,
+        "ci_hi": 0.9438,
+        "mean_steps": 60.86
+      },
+      "blue": {
+        "n_ok": 43,
+        "n": 50,
+        "rate": 0.86,
+        "ci_lo": 0.7381,
+        "ci_hi": 0.9305,
+        "mean_steps": 53.56
+      },
+      "green": {
+        "n_ok": 45,
+        "n": 50,
+        "rate": 0.9,
+        "ci_lo": 0.7864,
+        "ci_hi": 0.9565,
+        "mean_steps": 57.69
+      },
+      "yellow": {
+        "n_ok": 45,
+        "n": 50,
+        "rate": 0.9,
+        "ci_lo": 0.7864,
+        "ci_hi": 0.9565,
+        "mean_steps": 55.16
+      }
+    },
+    "selective_execution": {
+      "100%": {
+        "n": 200,
+        "n_ok": 177,
+        "acc": 0.885,
+        "ci_lo": 0.8334,
+        "ci_hi": 0.9221
+      },
+      "95%": {
+        "n": 190,
+        "n_ok": 171,
+        "acc": 0.9,
+        "ci_lo": 0.8491,
+        "ci_hi": 0.935
+      },
+      "90%": {
+        "n": 180,
+        "n_ok": 165,
+        "acc": 0.9167,
+        "ci_lo": 0.8671,
+        "ci_hi": 0.9489
+      },
+      "85%": {
+        "n": 170,
+        "n_ok": 155,
+        "acc": 0.9118,
+        "ci_lo": 0.8595,
+        "ci_hi": 0.9458
+      },
+      "80%": {
+        "n": 160,
+        "n_ok": 147,
+        "acc": 0.9187,
+        "ci_lo": 0.866,
+        "ci_hi": 0.9519
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "experiment": "v486_red_component_disambiguation",
+  "date": "2026-11-24",
+  "claim": "同色红块干扰 0/60 -> 58/60（96.7%），纯视觉连通域消歧，未改判据/权重/主成绩",
+  "prereg": {
+    "file": "results/v486/prereg.json",
+    "sha256": "f160817c89b982324f6daae937ca4d5d900a909b461c304eb80c6feefbce276e",
+    "frozen_before_eval": true
+  },
+  "method": {
+    "segment": "红色 mask 与 common.segment_cube 逐像素相同(r>55 & r>g+25 & r>b+15 & g<170)",
+    "connected_components": "scipy.ndimage.label 4-连通; 丢弃 area<3",
+    "pick_rule": "候选连通域中, 质心到画面中心(42,42)像素距离最小者为目标; 质心与面积照常送入 raw_p0 + cal3 修正",
+    "single_blob": "只有 1 个连通域时退化为原逻辑",
+    "no_privileged_state": true,
+    "note": "仅改视觉目标点估计; 相机几何常量 CM_POS/CAM_R/CAM_F 为静态先验, 不读 cube_pos"
+  },
+  "baseline": {
+    "source": "ext_v483_multi_hard.json::row_n2_red1",
+    "n_success": 0,
+    "n": 60,
+    "seed_band": [
+      74100,
+      74159
+    ]
+  },
+  "result": {
+    "n_success": 58,
+    "n": 60,
+    "rate": 0.9667,
+    "success_steps_mean": 52.36,
+    "failed_seeds": [
+      74114,
+      74142
+    ],
+    "failure_counts": {
+      "success": 58,
+      "未抬起": 2
+    }
+  },
+  "paired": {
+    "test": "McNemar exact two-sided",
+    "only_new_success": 58,
+    "only_base_success": 0,
+    "p": 6.938893903907228e-18,
+    "regressions": 0
+  },
+  "no_regression_controls": {
+    "no_distractor_8": {
+      "n_ok": 8,
+      "n": 8,
+      "rate": 1.0
+    },
+    "green2_8": {
+      "n_ok": 8,
+      "n": 8,
+      "rate": 1.0
+    },
+    "note": "单红连通域时规则自动退化为原逻辑；8 局冒烟均 8/8，无回归"
+  },
+  "mechanism": {
+    "root_cause": "segment_cube 取所有红像素质心；同色时质心落在两块之间(空气)，目标点从首帧即错且 p0 永久锁定",
+    "fix": "scipy.ndimage.label 取红连通域，选质心离画面中心(42,42)最近者；只用视觉观测+静态相机几何",
+    "probe": "results/probe_red1_disambig.json: 60/60 局两红连通域，最近中心者100%命中真目标(仅作验证标签)",
+    "remaining_2": "74114/74142: 夹爪在 grasp_dist≈0.55m 处闭合、max_lift≈0，抓空，诚实保留"
+  },
+  "boundaries": [
+    "仅修拓展三(同色红块干扰)的视觉目标定位；不改 Lift/PushT 主成绩，不消耗 TEST 盲测额度",
+    "\"离中心最近\"依赖题目先验: 目标由官方 ±0.03 sampler 生成于中心区、诱饵固定在 y≥0.08; 若改布局使目标不在中心则规则失效",
+    "贴近布局(near)48/60 是异色干扰的接近阶段问题，本消歧规则针对红色连通域，不适用、不声称能修",
+    "GPU 上用户 tfus 医学影像训练全程未触碰；本实验纯 CPU 评测",
+    "种子带 74100-74159 与原 0/60 完全相同，逐 seed 配对；零基线成功局被破坏"
+  ],
+  "files": {
+    "full": "results/v486/full60.json",
+    "smoke": "results/v486/smoke8.json",
+    "nodis": "results/v486/nodis8.json",
+    "green": "results/v486/green8.json",
+    "script": "scripts_v454/ext_eval_lift_multi3_disambig.py",
+    "probe": "results/probe_red1_disambig.json"
+  },
+  "sha_of_full": "ca603b477b4b06faceddd10c3f978cf125b7ba29fae8d4bb7d51a3510cf798b3"
+}

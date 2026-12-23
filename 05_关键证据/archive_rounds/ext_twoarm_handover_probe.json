@@ -1,0 +1,842 @@
+{
+  "protocol": "scripted two-arm handover OSC controller (proven 12-stage dual-clamp protocol)",
+  "env": "TwoArmHandover",
+  "controller": "calibrated OSC servo via measured Jacobian + dual-clamp interlocking",
+  "n_ok": 10,
+  "n_total": 10,
+  "rate": 1.0,
+  "success_steps_mean": 334.8,
+  "elapsed_sec": 57.9,
+  "rows": [
+    {
+      "seed": 60001,
+      "success": true,
+      "total_steps": 381,
+      "hammer0": [
+        -0.0285,
+        -0.4994,
+        0.8155
+      ],
+      "hammer_final": [
+        0.0081,
+        0.0895,
+        1.0534
+      ],
+      "final_h_rel": 0.2544,
+      "log": [
+        {
+          "stage": "approach0",
+          "ok": true,
+          "steps": 22
+        },
+        {
+          "stage": "descend0",
+          "ok": true,
+          "steps": 60
+        },
+        {
+          "stage": "grasp0",
+          "ok": true,
+          "steps": 30
+        },
+        {
+          "stage": "lift0",
+          "ok": true,
+          "steps": 36
+        },
+        {
+          "stage": "align_yaw0",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "to_handover_plane",
+          "ok": true,
+          "steps": 75
+        },
+        {
+          "stage": "approach1",
+          "ok": true,
+          "steps": 26
+        },
+        {
+          "stage": "descend1",
+          "ok": true,
+          "steps": 8
+        },
+        {
+          "stage": "interlock_grasp1",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "release0",
+          "ok": true,
+          "steps": 25
+        },
+        {
+          "stage": "retract0",
+          "ok": true,
+          "steps": 14
+        },
+        {
+          "stage": "lift1",
+          "ok": true,
+          "steps": 15
+        },
+        {
+          "stage": "native_success",
+          "ok": true,
+          "steps": 0
+        }
+      ]
+    },
+    {
+      "seed": 60005,
+      "success": true,
+      "total_steps": 322,
+      "hammer0": [
+        0.0664,
+        -0.433,
+        0.8181
+      ],
+      "hammer_final": [
+        -0.0154,
+        0.0601,
+        1.0226
+      ],
+      "final_h_rel": 0.2609,
+      "log": [
+        {
+          "stage": "approach0",
+          "ok": true,
+          "steps": 14
+        },
+        {
+          "stage": "descend0",
+          "ok": true,
+          "steps": 60
+        },
+        {
+          "stage": "grasp0",
+          "ok": true,
+          "steps": 30
+        },
+        {
+          "stage": "lift0",
+          "ok": true,
+          "steps": 14
+        },
+        {
+          "stage": "align_yaw0",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "to_handover_plane",
+          "ok": true,
+          "steps": 48
+        },
+        {
+          "stage": "approach1",
+          "ok": true,
+          "steps": 28
+        },
+        {
+          "stage": "descend1",
+          "ok": true,
+          "steps": 8
+        },
+        {
+          "stage": "interlock_grasp1",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "release0",
+          "ok": true,
+          "steps": 25
+        },
+        {
+          "stage": "retract0",
+          "ok": true,
+          "steps": 10
+        },
+        {
+          "stage": "lift1",
+          "ok": true,
+          "steps": 15
+        },
+        {
+          "stage": "native_success",
+          "ok": true,
+          "steps": 0
+        }
+      ]
+    },
+    {
+      "seed": 60007,
+      "success": true,
+      "total_steps": 415,
+      "hammer0": [
+        -0.0718,
+        -0.4572,
+        0.8165
+      ],
+      "hammer_final": [
+        -0.0519,
+        0.0618,
+        0.9752
+      ],
+      "final_h_rel": 0.2342,
+      "log": [
+        {
+          "stage": "approach0",
+          "ok": true,
+          "steps": 17
+        },
+        {
+          "stage": "descend0",
+          "ok": true,
+          "steps": 60
+        },
+        {
+          "stage": "grasp0",
+          "ok": true,
+          "steps": 30
+        },
+        {
+          "stage": "lift0",
+          "ok": true,
+          "steps": 21
+        },
+        {
+          "stage": "align_yaw0",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "to_handover_plane",
+          "ok": true,
+          "steps": 58
+        },
+        {
+          "stage": "approach1",
+          "ok": true,
+          "steps": 36
+        },
+        {
+          "stage": "descend1",
+          "ok": true,
+          "steps": 55
+        },
+        {
+          "stage": "interlock_grasp1",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "release0",
+          "ok": true,
+          "steps": 25
+        },
+        {
+          "stage": "retract0",
+          "ok": true,
+          "steps": 14
+        },
+        {
+          "stage": "lift1",
+          "ok": true,
+          "steps": 29
+        },
+        {
+          "stage": "native_success",
+          "ok": true,
+          "steps": 0
+        }
+      ]
+    },
+    {
+      "seed": 60009,
+      "success": true,
+      "total_steps": 295,
+      "hammer0": [
+        -0.0022,
+        -0.4785,
+        0.8165
+      ],
+      "hammer_final": [
+        -0.0982,
+        0.0517,
+        1.1015
+      ],
+      "final_h_rel": 0.3694,
+      "log": [
+        {
+          "stage": "approach0",
+          "ok": true,
+          "steps": 21
+        },
+        {
+          "stage": "descend0",
+          "ok": true,
+          "steps": 9
+        },
+        {
+          "stage": "grasp0",
+          "ok": true,
+          "steps": 30
+        },
+        {
+          "stage": "lift0",
+          "ok": true,
+          "steps": 13
+        },
+        {
+          "stage": "align_yaw0",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "to_handover_plane",
+          "ok": true,
+          "steps": 57
+        },
+        {
+          "stage": "approach1",
+          "ok": true,
+          "steps": 25
+        },
+        {
+          "stage": "descend1",
+          "ok": true,
+          "steps": 8
+        },
+        {
+          "stage": "interlock_grasp1",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "release0",
+          "ok": true,
+          "steps": 25
+        },
+        {
+          "stage": "retract0",
+          "ok": true,
+          "steps": 17
+        },
+        {
+          "stage": "lift1",
+          "ok": true,
+          "steps": 20
+        },
+        {
+          "stage": "native_success",
+          "ok": true,
+          "steps": 0
+        }
+      ]
+    },
+    {
+      "seed": 60010,
+      "success": true,
+      "total_steps": 360,
+      "hammer0": [
+        -0.0133,
+        -0.4342,
+        0.8181
+      ],
+      "hammer_final": [
+        0.0734,
+        -0.0725,
+        1.0275
+      ],
+      "final_h_rel": 0.2674,
+      "log": [
+        {
+          "stage": "approach0",
+          "ok": true,
+          "steps": 17
+        },
+        {
+          "stage": "descend0",
+          "ok": true,
+          "steps": 11
+        },
+        {
+          "stage": "grasp0",
+          "ok": true,
+          "steps": 30
+        },
+        {
+          "stage": "lift0",
+          "ok": true,
+          "steps": 13
+        },
+        {
+          "stage": "align_yaw0",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "to_handover_plane",
+          "ok": true,
+          "steps": 49
+        },
+        {
+          "stage": "approach1",
+          "ok": true,
+          "steps": 49
+        },
+        {
+          "stage": "descend1",
+          "ok": true,
+          "steps": 14
+        },
+        {
+          "stage": "interlock_grasp1",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "release0",
+          "ok": true,
+          "steps": 25
+        },
+        {
+          "stage": "retract0",
+          "ok": true,
+          "steps": 50
+        },
+        {
+          "stage": "lift1",
+          "ok": true,
+          "steps": 32
+        },
+        {
+          "stage": "native_success",
+          "ok": true,
+          "steps": 0
+        }
+      ]
+    },
+    {
+      "seed": 60011,
+      "success": true,
+      "total_steps": 318,
+      "hammer0": [
+        -0.0568,
+        -0.4651,
+        0.8152
+      ],
+      "hammer_final": [
+        -0.2155,
+        0.0513,
+        1.1073
+      ],
+      "final_h_rel": 0.3824,
+      "log": [
+        {
+          "stage": "approach0",
+          "ok": true,
+          "steps": 20
+        },
+        {
+          "stage": "descend0",
+          "ok": true,
+          "steps": 36
+        },
+        {
+          "stage": "grasp0",
+          "ok": true,
+          "steps": 30
+        },
+        {
+          "stage": "lift0",
+          "ok": true,
+          "steps": 15
+        },
+        {
+          "stage": "align_yaw0",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "to_handover_plane",
+          "ok": true,
+          "steps": 53
+        },
+        {
+          "stage": "approach1",
+          "ok": true,
+          "steps": 24
+        },
+        {
+          "stage": "descend1",
+          "ok": true,
+          "steps": 8
+        },
+        {
+          "stage": "interlock_grasp1",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "release0",
+          "ok": true,
+          "steps": 25
+        },
+        {
+          "stage": "retract0",
+          "ok": true,
+          "steps": 18
+        },
+        {
+          "stage": "lift1",
+          "ok": true,
+          "steps": 19
+        },
+        {
+          "stage": "native_success",
+          "ok": true,
+          "steps": 0
+        }
+      ]
+    },
+    {
+      "seed": 60020,
+      "success": true,
+      "total_steps": 290,
+      "hammer0": [
+        -0.0341,
+        -0.4583,
+        0.8154
+      ],
+      "hammer_final": [
+        0.0481,
+        0.038,
+        1.1117
+      ],
+      "final_h_rel": 0.3984,
+      "log": [
+        {
+          "stage": "approach0",
+          "ok": true,
+          "steps": 19
+        },
+        {
+          "stage": "descend0",
+          "ok": true,
+          "steps": 9
+        },
+        {
+          "stage": "grasp0",
+          "ok": true,
+          "steps": 30
+        },
+        {
+          "stage": "lift0",
+          "ok": true,
+          "steps": 13
+        },
+        {
+          "stage": "align_yaw0",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "to_handover_plane",
+          "ok": true,
+          "steps": 54
+        },
+        {
+          "stage": "approach1",
+          "ok": true,
+          "steps": 24
+        },
+        {
+          "stage": "descend1",
+          "ok": true,
+          "steps": 11
+        },
+        {
+          "stage": "interlock_grasp1",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "release0",
+          "ok": true,
+          "steps": 25
+        },
+        {
+          "stage": "retract0",
+          "ok": true,
+          "steps": 17
+        },
+        {
+          "stage": "lift1",
+          "ok": true,
+          "steps": 18
+        },
+        {
+          "stage": "native_success",
+          "ok": true,
+          "steps": 0
+        }
+      ]
+    },
+    {
+      "seed": 60023,
+      "success": true,
+      "total_steps": 333,
+      "hammer0": [
+        0.0507,
+        -0.4575,
+        0.8163
+      ],
+      "hammer_final": [
+        -0.0732,
+        -0.0261,
+        0.9727
+      ],
+      "final_h_rel": 0.1958,
+      "log": [
+        {
+          "stage": "approach0",
+          "ok": true,
+          "steps": 14
+        },
+        {
+          "stage": "descend0",
+          "ok": true,
+          "steps": 38
+        },
+        {
+          "stage": "grasp0",
+          "ok": true,
+          "steps": 30
+        },
+        {
+          "stage": "lift0",
+          "ok": true,
+          "steps": 13
+        },
+        {
+          "stage": "align_yaw0",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "to_handover_plane",
+          "ok": true,
+          "steps": 48
+        },
+        {
+          "stage": "approach1",
+          "ok": true,
+          "steps": 48
+        },
+        {
+          "stage": "descend1",
+          "ok": true,
+          "steps": 21
+        },
+        {
+          "stage": "interlock_grasp1",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "release0",
+          "ok": true,
+          "steps": 25
+        },
+        {
+          "stage": "retract0",
+          "ok": true,
+          "steps": 10
+        },
+        {
+          "stage": "lift1",
+          "ok": true,
+          "steps": 16
+        },
+        {
+          "stage": "native_success",
+          "ok": true,
+          "steps": 0
+        }
+      ]
+    },
+    {
+      "seed": 60030,
+      "success": true,
+      "total_steps": 322,
+      "hammer0": [
+        0.0389,
+        -0.4324,
+        0.8195
+      ],
+      "hammer_final": [
+        -0.1099,
+        0.0111,
+        1.108
+      ],
+      "final_h_rel": 0.3828,
+      "log": [
+        {
+          "stage": "approach0",
+          "ok": true,
+          "steps": 13
+        },
+        {
+          "stage": "descend0",
+          "ok": true,
+          "steps": 57
+        },
+        {
+          "stage": "grasp0",
+          "ok": true,
+          "steps": 30
+        },
+        {
+          "stage": "lift0",
+          "ok": true,
+          "steps": 14
+        },
+        {
+          "stage": "align_yaw0",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "to_handover_plane",
+          "ok": true,
+          "steps": 42
+        },
+        {
+          "stage": "approach1",
+          "ok": true,
+          "steps": 27
+        },
+        {
+          "stage": "descend1",
+          "ok": true,
+          "steps": 8
+        },
+        {
+          "stage": "interlock_grasp1",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "release0",
+          "ok": true,
+          "steps": 25
+        },
+        {
+          "stage": "retract0",
+          "ok": true,
+          "steps": 16
+        },
+        {
+          "stage": "lift1",
+          "ok": true,
+          "steps": 20
+        },
+        {
+          "stage": "native_success",
+          "ok": true,
+          "steps": 0
+        }
+      ]
+    },
+    {
+      "seed": 60034,
+      "success": true,
+      "total_steps": 312,
+      "hammer0": [
+        -0.0037,
+        -0.406,
+        0.815
+      ],
+      "hammer_final": [
+        -0.1109,
+        -0.0491,
+        1.0422
+      ],
+      "final_h_rel": 0.3122,
+      "log": [
+        {
+          "stage": "approach0",
+          "ok": true,
+          "steps": 14
+        },
+        {
+          "stage": "descend0",
+          "ok": true,
+          "steps": 10
+        },
+        {
+          "stage": "grasp0",
+          "ok": true,
+          "steps": 30
+        },
+        {
+          "stage": "lift0",
+          "ok": true,
+          "steps": 13
+        },
+        {
+          "stage": "align_yaw0",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "to_handover_plane",
+          "ok": true,
+          "steps": 47
+        },
+        {
+          "stage": "approach1",
+          "ok": true,
+          "steps": 37
+        },
+        {
+          "stage": "descend1",
+          "ok": true,
+          "steps": 14
+        },
+        {
+          "stage": "interlock_grasp1",
+          "ok": true,
+          "steps": 35
+        },
+        {
+          "stage": "release0",
+          "ok": true,
+          "steps": 25
+        },
+        {
+          "stage": "retract0",
+          "ok": true,
+          "steps": 32
+        },
+        {
+          "stage": "lift1",
+          "ok": true,
+          "steps": 20
+        },
+        {
+          "stage": "native_success",
+          "ok": true,
+          "steps": 0
+        }
+      ]
+    }
+  ]
+}

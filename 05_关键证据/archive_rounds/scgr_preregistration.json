@@ -1,0 +1,46 @@
+{
+  "written_before": "运行 36_scgr_eval.py 之前写入；评测后不修改预测与判定标准",
+  "hypothesis": "H1: 首帧视觉定标误差是闭环失败的瓶颈之一；多增广自一致性定标可降低该误差并提升成功率，SCGR_TRUE 给出该瓶颈的事后上界",
+  "conditions": [
+    "BASE",
+    "SCGR_MED",
+    "SCGR_MEAN",
+    "SCGR_JITTER",
+    "SCGR_TRUE"
+  ],
+  "train_seeds": [
+    1111,
+    2222,
+    3333
+  ],
+  "test_seeds": [
+    9000,
+    9001,
+    9002,
+    9003,
+    9004,
+    9005,
+    9006,
+    9007,
+    9008,
+    9009,
+    9010,
+    9011,
+    9012,
+    9013,
+    9014,
+    9015,
+    9016,
+    9017,
+    9018,
+    9019
+  ],
+  "frozen_evaluation": "成功阈值/时长/20 个测试初态/权重/动作/锁存判据自 v1 起不变；增广参数与 K 在评测前写死；测试初态不参与任何选择",
+  "claim_criteria": {
+    "C1": "SCGR_MED 或 SCGR_MEAN 的三训练种子平均成功率 >= BASE + 10pp",
+    "C2": "SCGR_MED 相对 BASE 的 60 对配对 McNemar 精确双侧 p < 0.05",
+    "C3": "SCGR_JITTER 不超过 BASE + 5pp (否则增益来自任意扰动而非自一致性)",
+    "C4": "任一训练种子下 SCGR_MED 相对 BASE 的下降不超过 10pp"
+  },
+  "honesty": "SCGR_TRUE 使用物体真值, 仅作事后上界, 绝不作为方法或计入正式指标；所有负面结果保留；AI 不直接决定结论"
+}

@@ -1,0 +1,16 @@
+{
+  "experiment": "v456_3seed_unseen_stability",
+  "checkpoints": [
+    "<workspace>/results/v456/lift_cam16k_s1111.pt",
+    "<workspace>/results/v456/lift_cam16k_s2222.pt",
+    "<workspace>/results/v456/lift_cam16k_s3333.pt"
+  ],
+  "eval_bands": [
+    "9600-9649 (n=50)",
+    "72000-72049 (n=50)"
+  ],
+  "n_per_seed": 100,
+  "replan": 1,
+  "criteria": "Lift >= 0.10m, grasp_dist <= 0.10m, hold >= 10 consecutive steps, max_steps = 250",
+  "device": "cpu"
+}

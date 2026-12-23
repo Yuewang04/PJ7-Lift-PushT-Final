@@ -1,0 +1,150 @@
+{
+  "round": "v452",
+  "frozen_preregistration_sha256": "8bb5922462978afe388a282c61efe2abbf727e719f635ec2d278a356b7edb668  v452_frozen_preregistration.json",
+  "bands": {
+    "primary": [
+      9300,
+      9301,
+      9302,
+      9303,
+      9304,
+      9305,
+      9306,
+      9307,
+      9308,
+      9309,
+      9310,
+      9311,
+      9312,
+      9313,
+      9314,
+      9315,
+      9316,
+      9317,
+      9318,
+      9319,
+      9320,
+      9321,
+      9322,
+      9323,
+      9324,
+      9325,
+      9326,
+      9327,
+      9328,
+      9329,
+      9330,
+      9331,
+      9332,
+      9333,
+      9334,
+      9335,
+      9336,
+      9337,
+      9338,
+      9339
+    ],
+    "secondary": [
+      9000,
+      9001,
+      9002,
+      9003,
+      9004,
+      9005,
+      9006,
+      9007,
+      9008,
+      9009,
+      9010,
+      9011,
+      9012,
+      9013,
+      9014,
+      9015,
+      9016,
+      9017,
+      9018,
+      9019
+    ]
+  },
+  "native_arm_results": {
+    "cal4_s4444": {
+      "prim": 39,
+      "sec": 20
+    },
+    "cal3_native": {
+      "prim": 35,
+      "sec": 18
+    },
+    "v3c_native": {
+      "prim": 31,
+      "sec": 16
+    }
+  },
+  "primary_failures": {
+    "cal4_s4444": [
+      9330
+    ],
+    "cal3_native": [
+      9308,
+      9325,
+      9330,
+      9334,
+      9339
+    ],
+    "v3c_native": [
+      9300,
+      9304,
+      9306,
+      9307,
+      9313,
+      9315,
+      9316,
+      9317,
+      9337
+    ]
+  },
+  "secondary_failures": {
+    "cal4_s4444": [],
+    "cal3_native": [
+      9003,
+      9010
+    ],
+    "v3c_native": [
+      9000,
+      9001,
+      9016,
+      9017
+    ]
+  },
+  "contaminated_measurements_discarded": {
+    "note": "v452_primary/secondary 中锚点臂运行时被灌 cal4 特征 (tracker=cal4), 属跨条件测量, 以下数字不作判定依据",
+    "ANCHOR_cal3_s1111_prim_tracker_cal4": 36,
+    "ANCHOR_v3c_s1111_prim_tracker_cal4": 27,
+    "ANCHOR_cal3_s1111_sec_tracker_cal4": 19,
+    "ANCHOR_v3c_s1111_sec_tracker_cal4": 9
+  },
+  "native_pipeline_checks": {
+    "cal3_native_sec_reproduces_v450_blind": true,
+    "v3c_native_sec_matches_authoritative_16_of_20": true
+  },
+  "primary_paired_cal4_vs_cal3_native": {
+    "win": 4,
+    "lose": 0,
+    "exact_binomial_two_sided_p": 0.125
+  },
+  "secondary_paired_cal4_vs_cal3_native": {
+    "win": 2,
+    "lose": 0,
+    "exact_binomial_two_sided_p": 0.5,
+    "note": "官方测试集第三次使用, 仅作可比性与机制核对, 不参与判定"
+  },
+  "decision_rule": {
+    "threshold": "primary>=0.95 且配对 p<0.05 -> STRONG; 严格优于 cal3 且 p<0.05 -> IMPROVEMENT; 否则 NEGATIVE",
+    "primary_success_rate": 0.975,
+    "paired_p": 0.125,
+    "verdict": "NEGATIVE"
+  },
+  "facade_decision": "按预注册 NEGATIVE: cal4 未达配对显著性 (4-0 方向一致但 n=40 功效不足, p=0.125), 对外 Lift 成绩保持 v450 18/20; cal4 39/40、官方带 20/20 仅作机制证据留档",
+  "capability_claim": false
+}

@@ -1,0 +1,136 @@
+{
+  "robosuite_version": "1.5.2",
+  "mujoco_version": "3.3.7",
+  "controller_load_error": "cannot import name 'load_controller_config' from 'robosuite.controllers' (<workspace>/.venv/lib/python3.11/site-packages/robosuite/controllers/__init__.py)",
+  "action_dim": 7,
+  "horizon": 300,
+  "control_freq": 20.0,
+  "has_check_success": true,
+  "obs_keys": [
+    "agentview_image",
+    "cube_pos",
+    "cube_quat",
+    "gripper_to_cube_pos",
+    "object-state",
+    "robot0_eef_pos",
+    "robot0_eef_quat",
+    "robot0_eef_quat_site",
+    "robot0_gripper_qpos",
+    "robot0_gripper_qvel",
+    "robot0_joint_acc",
+    "robot0_joint_pos",
+    "robot0_joint_pos_cos",
+    "robot0_joint_pos_sin",
+    "robot0_joint_vel",
+    "robot0_proprio-state"
+  ],
+  "obs_shapes": {
+    "robot0_joint_pos": [
+      7
+    ],
+    "robot0_joint_pos_cos": [
+      7
+    ],
+    "robot0_joint_pos_sin": [
+      7
+    ],
+    "robot0_joint_vel": [
+      7
+    ],
+    "robot0_joint_acc": [
+      7
+    ],
+    "robot0_eef_pos": [
+      3
+    ],
+    "robot0_eef_quat": [
+      4
+    ],
+    "robot0_eef_quat_site": [
+      4
+    ],
+    "robot0_gripper_qpos": [
+      2
+    ],
+    "robot0_gripper_qvel": [
+      2
+    ],
+    "agentview_image": [
+      128,
+      128,
+      3
+    ],
+    "cube_pos": [
+      3
+    ],
+    "cube_quat": [
+      4
+    ],
+    "gripper_to_cube_pos": [
+      3
+    ],
+    "robot0_proprio-state": [
+      50
+    ],
+    "object-state": [
+      10
+    ]
+  },
+  "obs_dtypes": {
+    "robot0_joint_pos": "float64",
+    "robot0_joint_pos_cos": "float64",
+    "robot0_joint_pos_sin": "float64",
+    "robot0_joint_vel": "float64",
+    "robot0_joint_acc": "float64",
+    "robot0_eef_pos": "float64",
+    "robot0_eef_quat": "float64",
+    "robot0_eef_quat_site": "float32",
+    "robot0_gripper_qpos": "float64",
+    "robot0_gripper_qvel": "float64",
+    "agentview_image": "uint8",
+    "cube_pos": "float64",
+    "cube_quat": "float64",
+    "gripper_to_cube_pos": "float64",
+    "robot0_proprio-state": "float64",
+    "object-state": "float64"
+  },
+  "reset_reproducible": {
+    "agentview_image": false,
+    "cube_pos": false,
+    "cube_quat": false,
+    "gripper_to_cube_pos": false,
+    "object-state": false,
+    "robot0_eef_pos": false,
+    "robot0_eef_quat": false,
+    "robot0_eef_quat_site": false,
+    "robot0_gripper_qpos": true,
+    "robot0_gripper_qvel": true,
+    "robot0_joint_acc": false,
+    "robot0_joint_pos": false,
+    "robot0_joint_pos_cos": false,
+    "robot0_joint_pos_sin": false,
+    "robot0_joint_vel": true,
+    "robot0_proprio-state": false
+  },
+  "image_keys": [
+    "agentview_image"
+  ],
+  "image_first_shape": [
+    128,
+    128,
+    3
+  ],
+  "image_first_minmax": [
+    10,
+    255
+  ],
+  "step_zero_ok": true,
+  "done_after_5_zero_steps": false,
+  "gripper_width": {
+    "initial": 0.04134929534158144,
+    "after_+1_15steps": 0.001919984826677745,
+    "after_-1_15steps": 0.07734440248037824
+  },
+  "gripper_close_action_sign": 1.0,
+  "status": "OK"
+}

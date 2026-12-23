@@ -1,0 +1,110 @@
+{
+  "protocol": {
+    "source": "LeRobot lerobot/pusht official human demonstrations (206 episodes)",
+    "success_rule": "coverage >= 0.9 for 5 consecutive steps",
+    "note": "same rule as policy evaluation; no retraining, no threshold tuning"
+  },
+  "expert": {
+    "n_episodes": 206,
+    "n_success": 10,
+    "success_rate": 0.0485,
+    "mean_max_coverage": 0.8923,
+    "median_max_coverage": 0.8959,
+    "mean_final_coverage": 0.8917,
+    "frac_max_coverage_ge_090": 0.4466,
+    "mean_first_step_ge_threshold": 99.9,
+    "mean_episode_len": 124.5
+  },
+  "policy": {
+    "pusht_r1": {
+      "rate": 0.0,
+      "mean_max_cov": 0.1166
+    },
+    "pusht_te": {
+      "rate": 0.0,
+      "mean_max_cov": 0.137
+    },
+    "pusht_r1_600steps_diagnostic": {
+      "rate": 0.0,
+      "mean_max_cov": 0.1166
+    }
+  },
+  "policy_official_is_success": {
+    "n": 0,
+    "n_episodes": 20,
+    "source": "gym_pusht info['is_success'], pusht_r1"
+  },
+  "threshold_sensitivity": [
+    {
+      "threshold": 0.5,
+      "expert_frac_max_ge": 1.0,
+      "policy_frac_max_ge": 0.05,
+      "n_policy": 20
+    },
+    {
+      "threshold": 0.6,
+      "expert_frac_max_ge": 1.0,
+      "policy_frac_max_ge": 0.05,
+      "n_policy": 20
+    },
+    {
+      "threshold": 0.7,
+      "expert_frac_max_ge": 1.0,
+      "policy_frac_max_ge": 0.0,
+      "n_policy": 20
+    },
+    {
+      "threshold": 0.8,
+      "expert_frac_max_ge": 1.0,
+      "policy_frac_max_ge": 0.0,
+      "n_policy": 20
+    },
+    {
+      "threshold": 0.85,
+      "expert_frac_max_ge": 0.9223,
+      "policy_frac_max_ge": 0.0,
+      "n_policy": 20
+    },
+    {
+      "threshold": 0.9,
+      "expert_frac_max_ge": 0.4466,
+      "policy_frac_max_ge": 0.0,
+      "n_policy": 20
+    },
+    {
+      "threshold": 0.95,
+      "expert_frac_max_ge": 0.0,
+      "policy_frac_max_ge": 0.0,
+      "n_policy": 20
+    }
+  ],
+  "action_space_check": {
+    "action_shape": [
+      25650,
+      2
+    ],
+    "action_min": [
+      12.0,
+      25.0
+    ],
+    "action_max": [
+      511.0,
+      511.0
+    ],
+    "action_mean": [
+      228.24,
+      293.989
+    ],
+    "action_std": [
+      101.6,
+      96.039
+    ],
+    "state_shape": [
+      25650,
+      2
+    ],
+    "reward_min": 0.0,
+    "reward_max": 0.9489
+  },
+  "conclusion": "HONEST: the pre-fixed binary rule (coverage>=0.90 for 5 consecutive steps) is also too strict for the official human demos (only 4.85% pass), so the bare '0/20' must NOT be read as 'task solved by experts but not by us'. However on the continuous metric the gap is unambiguous: expert mean max coverage 0.8923 vs policy 0.1166 (best policy episode 0.6673), and official is_success is also 0/20. Conclusion: the policy did not learn the pushing behaviour; the binary number additionally suffers from threshold sensitivity, which is reported here rather than hidden."
+}

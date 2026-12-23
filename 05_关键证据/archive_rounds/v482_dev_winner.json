@@ -1,0 +1,69 @@
+{
+  "dev_results": {
+    "HOLD_s1111": {
+      "tag": "HOLD_s1111",
+      "n_ok": 28,
+      "n_total": 32,
+      "mean_max_cov": 0.925540625,
+      "anchor": false,
+      "ckpt": "03_act/act_v481_base_n117_seed1111_h2_s48000.pt",
+      "failed_seeds": [
+        59601003,
+        59601006,
+        59601008,
+        59601019
+      ]
+    },
+    "HOLD_s2222": {
+      "tag": "HOLD_s2222",
+      "n_ok": 29,
+      "n_total": 32,
+      "mean_max_cov": 0.924025,
+      "anchor": false,
+      "ckpt": "03_act/act_v481_base_n117_seed2222_h2_s48000.pt",
+      "failed_seeds": [
+        59601006,
+        59601013,
+        59601029
+      ]
+    },
+    "ANCHOR_v448": {
+      "tag": "ANCHOR_v448",
+      "n_ok": 30,
+      "n_total": 32,
+      "mean_max_cov": 0.926665625,
+      "anchor": true,
+      "ckpt": "final_submission/03_代码与复现/single_env_rebuild/act_pusht_v448_temp2_48k_h2.pt",
+      "failed_seeds": [
+        59601009,
+        59601014
+      ]
+    },
+    "ANCHOR_v455": {
+      "tag": "ANCHOR_v455",
+      "n_ok": 29,
+      "n_total": 32,
+      "mean_max_cov": 0.87239375,
+      "anchor": true,
+      "ckpt": "results/v455/pusht_cam_s2222.pt",
+      "failed_seeds": [
+        59601003,
+        59601017,
+        59601019
+      ]
+    }
+  },
+  "winner": "HOLD_s2222",
+  "winner_ckpt": "03_act/act_v481_base_n117_seed2222_h2_s48000.pt",
+  "winner_n_ok": 29,
+  "max_anchor": 30,
+  "gate_passed": false,
+  "selection_rule": "only non-anchor arms eligible; max n_ok, tie -> max mean_max_cov, tie -> lower seed; anchors evaluated for gate only",
+  "blind_gate": "winner n_ok >= 31 AND winner n_ok > max(anchor_v448, anchor_v455)",
+  "dev_band": [
+    59601000,
+    59601031
+  ],
+  "note": "summarized mechanically from four per-arm dev JSONs; ANCHOR_v455 evaluated via weight-identical config shim results/v482/anchor_v455_cfgfix.pt because the original ckpt's config recorded history=1 while its first conv is 6-channel",
+  "test_consumed": false
+}

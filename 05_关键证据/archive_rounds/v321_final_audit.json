@@ -1,0 +1,848 @@
+{
+  "version": "v3.21",
+  "script": "scripts/118_final_audit.py",
+  "kind": "read-only final submission audit",
+  "generated_at": "2026-11-10T00:42:23",
+  "n_checks": 167,
+  "n_pass": 167,
+  "all_pass": true,
+  "failed": [],
+  "checks": [
+    {
+      "name": "R23.1 v321_dev_spec.json",
+      "ok": true,
+      "detail": "v321_dev_spec.json"
+    },
+    {
+      "name": "R23.1 v321_dev_formal.json",
+      "ok": true,
+      "detail": "v321_dev_formal.json"
+    },
+    {
+      "name": "R23.1 v321_holdout7_preregistration.json",
+      "ok": true,
+      "detail": "v321_holdout7_preregistration.json"
+    },
+    {
+      "name": "R23.1 v321_holdout7_formal.json",
+      "ok": true,
+      "detail": "v321_holdout7_formal.json"
+    },
+    {
+      "name": "R23.2 DEV spec hash bound to DEV result",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.2 prereg hash bound to blind result",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.3 prereg mtime BEFORE blind evaluation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.3 DEV evaluator == blind evaluator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.4 DEV 40 seeds / blind 20 seeds",
+      "ok": true,
+      "detail": "40 / 20"
+    },
+    {
+      "name": "R23.4 blind seeds are exactly 19000..19019",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.4 no seed-novelty conflict",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.5 frozen winner = pre-declared DEV rule",
+      "ok": true,
+      "detail": "LBX_FULL vs LBX_FULL"
+    },
+    {
+      "name": "R23.6 exactly four verbatim clauses",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.6 teacher excluded from comparisons",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.6 teacher never used as deployable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.7 protocol deviation disclosed in both protocols",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.7 historical v3.13 prereg not rewritten",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.8 v317_mechanism_verdict.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.8 v316_stall_diagnosis.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.8 v320_iscr_loo.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.8 v320_vision_error_diag.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.8 v316_gap_diagnosis.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.8 v313_holdout6_formal.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.8 v321_lbx_verdict.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.8 v322_mcl_verdict.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.8 v323_failure_modes.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.8 v323_dev_spec.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.8 v323_dev_formal.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.9 script 100",
+      "ok": true,
+      "detail": "100_pusht_stall_diag.py"
+    },
+    {
+      "name": "R23.9 script 101",
+      "ok": true,
+      "detail": "101_pusht_rhe.py"
+    },
+    {
+      "name": "R23.9 script 102",
+      "ok": true,
+      "detail": "102_pusht_eval_spec5.py"
+    },
+    {
+      "name": "R23.9 script 103",
+      "ok": true,
+      "detail": "103_pusht_mechanism_verdict.py"
+    },
+    {
+      "name": "R23.9 script 104",
+      "ok": true,
+      "detail": "104_pusht_apb.py"
+    },
+    {
+      "name": "R23.9 script 105",
+      "ok": true,
+      "detail": "105_pusht_bpe.py"
+    },
+    {
+      "name": "R23.9 script 106",
+      "ok": true,
+      "detail": "106_pusht_eval_spec6.py"
+    },
+    {
+      "name": "R23.9 script 107",
+      "ok": true,
+      "detail": "107_pusht_mechanism_figure.py"
+    },
+    {
+      "name": "R23.9 script 108",
+      "ok": true,
+      "detail": "108_pusht_iscr_diag.py"
+    },
+    {
+      "name": "R23.9 script 109",
+      "ok": true,
+      "detail": "109_pusht_vision_error_diag.py"
+    },
+    {
+      "name": "R23.9 script 110",
+      "ok": true,
+      "detail": "110_pusht_lbx.py"
+    },
+    {
+      "name": "R23.9 script 111",
+      "ok": true,
+      "detail": "111_pusht_eval_spec7.py"
+    },
+    {
+      "name": "R23.9 script 112",
+      "ok": true,
+      "detail": "112_write_v321_dev_spec.py"
+    },
+    {
+      "name": "R23.9 script 113",
+      "ok": true,
+      "detail": "113_write_holdout7_prereg.py"
+    },
+    {
+      "name": "R23.9 script 114",
+      "ok": true,
+      "detail": "114_pusht_lbx_verdict.py"
+    },
+    {
+      "name": "R23.9 script 115",
+      "ok": true,
+      "detail": "115_pusht_lbx_figure.py"
+    },
+    {
+      "name": "R23.9 script 116",
+      "ok": true,
+      "detail": "116_finalize_report.py"
+    },
+    {
+      "name": "R23.9 script 117",
+      "ok": true,
+      "detail": "117_pusht_ppt_assets_lbx.py"
+    },
+    {
+      "name": "R23.9 script 118",
+      "ok": true,
+      "detail": "118_final_audit.py"
+    },
+    {
+      "name": "R23.9 script 119",
+      "ok": true,
+      "detail": "119_pusht_mcl.py"
+    },
+    {
+      "name": "R23.9 script 120",
+      "ok": true,
+      "detail": "120_patch_prereg_interface.py"
+    },
+    {
+      "name": "R23.9 script 121",
+      "ok": true,
+      "detail": "121_pusht_mcl_verdict.py"
+    },
+    {
+      "name": "R23.9 script 122",
+      "ok": true,
+      "detail": "122_pusht_failure_modes.py"
+    },
+    {
+      "name": "R23.9 script 123",
+      "ok": true,
+      "detail": "123_write_v323_dev_spec.py"
+    },
+    {
+      "name": "R23.9 script 124",
+      "ok": true,
+      "detail": "124_pusht_prune_figure.py"
+    },
+    {
+      "name": "R23.9 script 125",
+      "ok": true,
+      "detail": "125_finalize_docs.py"
+    },
+    {
+      "name": "R23.9 script 126",
+      "ok": true,
+      "detail": "126_pusht_irreducibility.py"
+    },
+    {
+      "name": "R23.9 script 127",
+      "ok": true,
+      "detail": "127_write_v324_probe_spec.py"
+    },
+    {
+      "name": "R23.9 script 128",
+      "ok": true,
+      "detail": "128_pusht_v324_verdict.py"
+    },
+    {
+      "name": "R23.9 script 129",
+      "ok": true,
+      "detail": "129_pusht_v324_figure.py"
+    },
+    {
+      "name": "R23.9 script 130",
+      "ok": true,
+      "detail": "130_pusht_gain_attribution.py"
+    },
+    {
+      "name": "R23.9 script 131",
+      "ok": true,
+      "detail": "131_pusht_cross_pool_diag.py"
+    },
+    {
+      "name": "R23.9 script 132",
+      "ok": true,
+      "detail": "132_pusht_ubs.py"
+    },
+    {
+      "name": "R23.9 script 133",
+      "ok": true,
+      "detail": "133_write_v326_spec.py"
+    },
+    {
+      "name": "R23.9 script 134",
+      "ok": true,
+      "detail": "134_pusht_ubs_verdict.py"
+    },
+    {
+      "name": "R23.9 script 135",
+      "ok": true,
+      "detail": "135_pusht_v326_figure.py"
+    },
+    {
+      "name": "R23.9 script 136",
+      "ok": true,
+      "detail": "136_pusht_ppt_assets_ubs.py"
+    },
+    {
+      "name": "R23.9 script 137",
+      "ok": true,
+      "detail": "137_pusht_ubs_budget_trace.py"
+    },
+    {
+      "name": "R23.10 fig_v3_v319_mechanism.png",
+      "ok": true,
+      "detail": "496882"
+    },
+    {
+      "name": "R23.10 fig_v3_v321.png",
+      "ok": true,
+      "detail": "511393"
+    },
+    {
+      "name": "R23.10 fig_v3_v322_mcl.png",
+      "ok": true,
+      "detail": "430188"
+    },
+    {
+      "name": "R23.10 fig_v3_v324.png",
+      "ok": true,
+      "detail": "630391"
+    },
+    {
+      "name": "R23.10 fig_v3_v326_ubs.png",
+      "ok": true,
+      "detail": "492538"
+    },
+    {
+      "name": "R23.10 ppt_lbx_dev.png",
+      "ok": true,
+      "detail": "119561"
+    },
+    {
+      "name": "R23.10 ppt_lbx_blind.png",
+      "ok": true,
+      "detail": "162863"
+    },
+    {
+      "name": "R23.10 ppt_ubs.png",
+      "ok": true,
+      "detail": "165598"
+    },
+    {
+      "name": "R23.10 DPI>=300 fig_v3_v319_mechanism.png",
+      "ok": true,
+      "detail": "(4844, 2486) dpi=(299.9994, 299.9994)"
+    },
+    {
+      "name": "R23.10 DPI>=300 fig_v3_v321.png",
+      "ok": true,
+      "detail": "(4796, 2397) dpi=(299.9994, 299.9994)"
+    },
+    {
+      "name": "R23.10 DPI>=300 fig_v3_v322_mcl.png",
+      "ok": true,
+      "detail": "(4764, 2436) dpi=(299.9994, 299.9994)"
+    },
+    {
+      "name": "R23.10 DPI>=300 fig_v3_v324.png",
+      "ok": true,
+      "detail": "(4395, 2290) dpi=(299.9994, 299.9994)"
+    },
+    {
+      "name": "R23.10 DPI>=300 fig_v3_v326_ubs.png",
+      "ok": true,
+      "detail": "(4642, 2341) dpi=(299.9994, 299.9994)"
+    },
+    {
+      "name": "R23.11 final report exists",
+      "ok": true,
+      "detail": "444873"
+    },
+    {
+      "name": "R23.11 report contains 10.18",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains 10.19",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains 10.20",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains 10.21",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains 10.22",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains 10.23",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains 10.24",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains 10.25",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains 流程完成度",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains 选做效果完成度",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains no_seventh_block",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains 四条硬准则",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains v3.22",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains v3.23",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains v3.24",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains v3.26",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains PRUNE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains 不可约",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.11 report contains UBS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R3.12 v3.13 Tier-3 negative retained",
+      "ok": true,
+      "detail": "CAP 7 / OCVC 7"
+    },
+    {
+      "name": "R23.13 v3.22 all six added-complexity arms regressed",
+      "ok": true,
+      "detail": "6/6 regressed, best new 13/16, control 16/16"
+    },
+    {
+      "name": "R23.13 v3.22 control reproduces frozen v3.21 bit-for-bit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.13 v3.22 verdict claims ZERO episodes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.13 v322_probe_OFF",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.13 v322_probe_SOFT",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.13 v322_probe_GOAL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.13 v322_probe_SOFT_GOAL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.13 v322_probe_SOFT_B3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.13 v322_probe_GOAL_B3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.13 v322_probe_MACRO_SOFT",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.13 failure-mode diagnosis is read-only",
+      "ok": true,
+      "detail": "{'E_pose_orientation_plateau': 4, 'D_visual_state_collapse': 1, 'B_near_miss_band_hold': 2, 'A_termination_cliff_overshoot': 1}"
+    },
+    {
+      "name": "R23.13 v3.23 declared DEV-only before its episodes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.13 no MCL/PRUNE arm entered the confirmation block",
+      "ok": true,
+      "detail": "LBX_FROZEN LBX_D1 UAP_ROTGAIN CAP_REFINE OCVC_10_DRBH DCF_VV DR_BH SR_H40 random LBX_TEACHER"
+    },
+    {
+      "name": "R23.13 v3.23 DEV spec hash bound to its result",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.13 v3.23 DEV evaluated all 40 frozen seeds x 7 arms",
+      "ok": true,
+      "detail": "40 seeds / 7 arms"
+    },
+    {
+      "name": "R23.13 PRUNE never entered the frozen confirmation strategy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.14 v1 pre-registration archived verbatim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.14 archived v1 sha256 matches recorded hash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.14 patch added no substantive protocol change",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.14 legacy interface key semantics disclosed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.14 frozen evaluator 111 not silently replaced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.15 McNemar vs OCVC present",
+      "ok": true,
+      "detail": "{'vs': 'OCVC_10_DRBH', 'a_only': 12, 'b_only': 2, 'p_exact_two_sided': 0.012939}"
+    },
+    {
+      "name": "R23.15 paired bootstrap vs OCVC present",
+      "ok": true,
+      "detail": "{'delta': 0.3162, 'ci95': [0.1389, 0.4957], 'p_bootstrap': 0.0004, 'n_boot': 10000}"
+    },
+    {
+      "name": "R23.15 frozen arm and baseline both measured once",
+      "ok": true,
+      "detail": "LBX 17/20, OCVC 7/20"
+    },
+    {
+      "name": "R23.16 final report has no pending PRUNE placeholder",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.16 final report cites real PRUNE result",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.16 final deck exists",
+      "ok": true,
+      "detail": "15268708"
+    },
+    {
+      "name": "R23.16 deck has exactly 63 slides (v3.29)",
+      "ok": true,
+      "detail": "63"
+    },
+    {
+      "name": "R23.16 deck has no stale /34 footer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.16 deck has NO SVG image placeholders",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "R23.17 v324_irreducibility.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.17 v324_probe_spec.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.17 v324_probe_formal.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.17 v324_verdict.json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.17 certificate executes ZERO episodes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.17 certificate bound to the frozen PRUNE result",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.17 fresh probe spec frozen before its own episodes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.17 fresh probe is NOT a confirmation block",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.17 fresh-seed novelty scan found ZERO prior hits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.17 v3.24 leaves the Tier-1 verdict unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.17 no v3.24 arm entered the confirmation block",
+      "ok": true,
+      "detail": "LBX_FROZEN LBX_D1 UAP_ROTGAIN CAP_REFINE OCVC_10_DRBH DCF_VV DR_BH SR_H40 random LBX_TEACHER"
+    },
+    {
+      "name": "R23.18 attribution executes ZERO episodes and opens NO new pool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.18 attribution bound to the frozen PRUNE trajectories",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.18 gained witnesses match the irreducibility certificate",
+      "ok": true,
+      "detail": "[18020]"
+    },
+    {
+      "name": "R23.18 DEV gain is explicitly NOT promoted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.18 attribution explains rather than promotes the DEV gain",
+      "ok": true,
+      "detail": "n_band=1"
+    },
+    {
+      "name": "R23.18 no v3.25 arm entered the confirmation block",
+      "ok": true,
+      "detail": "LBX_FROZEN LBX_D1 UAP_ROTGAIN CAP_REFINE OCVC_10_DRBH DCF_VV DR_BH SR_H40 random LBX_TEACHER"
+    },
+    {
+      "name": "R23.19 v326_cross_pool_diag.json",
+      "ok": true,
+      "detail": "v326_cross_pool_diag.json"
+    },
+    {
+      "name": "R23.19 v326_probe_spec.json",
+      "ok": true,
+      "detail": "v326_probe_spec.json"
+    },
+    {
+      "name": "R23.19 v326_ubs_verdict.json",
+      "ok": true,
+      "detail": "v326_ubs_verdict.json"
+    },
+    {
+      "name": "R23.19 cross-pool attribution executes ZERO episodes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.19 fresh pool is NOT harder by the in-pool baseline",
+      "ok": true,
+      "detail": "{'success': -4, 'reached_090': -4, 'ocvc_baseline': 2, 'mean_max_reward': -0.0187}"
+    },
+    {
+      "name": "R23.19 spec frozen before ANY UBS episode",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.19 spec declares DEV-only and excludes seventh-block seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.19 overfitting risk disclosed BEFORE episodes",
+      "ok": true,
+      "detail": "CAL was used to develop LBX; requiring BOTH pools to be non-degrading is the only defence "
+    },
+    {
+      "name": "R23.19 all 8 two-pool four-arm probe files exist with 40 seeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.19 OFF arm is bit-identical to BOTH frozen LBX results",
+      "ok": true,
+      "detail": "{'CAL': 0, 'GEN': 0}"
+    },
+    {
+      "name": "R23.19 verdict executes ZERO episodes and keeps Tier 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.19 decision rule applied verbatim to both candidates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.19 verdict reported verbatim, positive or negative",
+      "ok": true,
+      "detail": "TIER-3 NEGATIVE: uncertainty-gated planning budget does not improve th"
+    },
+    {
+      "name": "R23.19 no UBS arm entered the confirmation block",
+      "ok": true,
+      "detail": "LBX_FROZEN LBX_D1 UAP_ROTGAIN CAP_REFINE OCVC_10_DRBH DCF_VV DR_BH SR_H40 random LBX_TEACHER"
+    },
+    {
+      "name": "R23.19 v3.26 figure is 300 DPI",
+      "ok": true,
+      "detail": "(4642, 2341) dpi=(299.9994, 299.9994)"
+    },
+    {
+      "name": "R23.20 budget autopsy executes ZERO episodes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.20 plateau override never fired and is disclosed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.20 GATE / GATE_STALL bit identity reported, not hidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.20 autopsy keeps the negative verdict unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R23.20 report contains the v3.26 autopsy section",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "note": "Additive to the v3.13 28/28 audit; that audit's frozen result is neither modified nor replaced."
+}

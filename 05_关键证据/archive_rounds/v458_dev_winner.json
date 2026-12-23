@@ -1,0 +1,81 @@
+{
+  "dev_results": {
+    "ENS_a025/rp1": {
+      "name": "ENS_a025",
+      "alpha": 0.25,
+      "replan": 1,
+      "n_ok": 29,
+      "mean_max_cov": 0.91103
+    },
+    "ENS_a025/rp32": {
+      "name": "ENS_a025",
+      "alpha": 0.25,
+      "replan": 32,
+      "n_ok": 29,
+      "mean_max_cov": 0.90973
+    },
+    "ENS_a050/rp1": {
+      "name": "ENS_a050",
+      "alpha": 0.5,
+      "replan": 1,
+      "n_ok": 29,
+      "mean_max_cov": 0.90568
+    },
+    "ENS_a050/rp32": {
+      "name": "ENS_a050",
+      "alpha": 0.5,
+      "replan": 32,
+      "n_ok": 29,
+      "mean_max_cov": 0.91427
+    },
+    "ENS_a075/rp1": {
+      "name": "ENS_a075",
+      "alpha": 0.75,
+      "replan": 1,
+      "n_ok": 30,
+      "mean_max_cov": 0.91255
+    },
+    "ENS_a075/rp32": {
+      "name": "ENS_a075",
+      "alpha": 0.75,
+      "replan": 32,
+      "n_ok": 27,
+      "mean_max_cov": 0.90063
+    },
+    "ANCHOR_v455/rp1": {
+      "name": "ANCHOR_v455",
+      "alpha": 0.0,
+      "replan": 1,
+      "n_ok": 31,
+      "mean_max_cov": 0.9179
+    },
+    "ANCHOR_v455/rp32": {
+      "name": "ANCHOR_v455",
+      "alpha": 0.0,
+      "replan": 32,
+      "n_ok": 26,
+      "mean_max_cov": 0.90163
+    },
+    "ANCHOR_v448/rp1": {
+      "name": "ANCHOR_v448",
+      "alpha": 1.0,
+      "replan": 1,
+      "n_ok": 29,
+      "mean_max_cov": 0.90728
+    },
+    "ANCHOR_v448/rp32": {
+      "name": "ANCHOR_v448",
+      "alpha": 1.0,
+      "replan": 32,
+      "n_ok": 27,
+      "mean_max_cov": 0.9049
+    }
+  },
+  "winner": "ENS_a075/rp1",
+  "winner_alpha": 0.75,
+  "winner_replan": 1,
+  "ckpt448": "final_submission/03_代码与复现/single_env_rebuild/act_pusht_v448_temp2_48k_h2.pt",
+  "ckpt455": "results/v455/pusht_cam_s2222.pt",
+  "selection_rule": "only ENS_* arms eligible; max n_ok, tie -> max mean_max_cov, tie -> lower alpha, tie -> lower replan",
+  "note": "frozen from prereg; TEST not yet run"
+}

@@ -1,0 +1,132 @@
+{
+  "protocol": "replay official human demo actions with grid-searched initial pose in the CURRENT gym-pusht env",
+  "episodes": [
+    {
+      "episode": 0,
+      "len": 161,
+      "grid_l2": 0.0,
+      "fitted_init_pose": [
+        162.79,
+        345.04,
+        4.47
+      ],
+      "vis_guess": [
+        222.79,
+        345.04,
+        1.33
+      ],
+      "demo_reward_max": 0.8733,
+      "replay_reward_max": 0.0075,
+      "demo_reward_final": 0.8733,
+      "replay_reward_final": 0.0,
+      "curve_corr": 0.0166,
+      "mean_abs_diff": 0.3168
+    },
+    {
+      "episode": 1,
+      "len": 118,
+      "grid_l2": 1e-05,
+      "fitted_init_pose": [
+        131.21,
+        358.23,
+        0.44
+      ],
+      "vis_guess": [
+        173.64,
+        400.65,
+        1.22
+      ],
+      "demo_reward_max": 0.9002,
+      "replay_reward_max": 0.9007,
+      "demo_reward_final": 0.9002,
+      "replay_reward_final": 0.9007,
+      "curve_corr": 0.8627,
+      "mean_abs_diff": 0.17
+    },
+    {
+      "episode": 2,
+      "len": 141,
+      "grid_l2": 0.0,
+      "fitted_init_pose": [
+        175.94,
+        173.61,
+        1.38
+      ],
+      "vis_guess": [
+        175.94,
+        173.61,
+        1.38
+      ],
+      "demo_reward_max": 0.9081,
+      "replay_reward_max": 0.4057,
+      "demo_reward_final": 0.9051,
+      "replay_reward_final": 0.3813,
+      "curve_corr": 0.9393,
+      "mean_abs_diff": 0.1693
+    },
+    {
+      "episode": 5,
+      "len": 157,
+      "grid_l2": 0.00016,
+      "fitted_init_pose": [
+        326.39,
+        266.58,
+        2.81
+      ],
+      "vis_guess": [
+        296.39,
+        266.58,
+        1.24
+      ],
+      "demo_reward_max": 0.9209,
+      "replay_reward_max": 0.25,
+      "demo_reward_final": 0.8978,
+      "replay_reward_final": 0.25,
+      "curve_corr": 0.2281,
+      "mean_abs_diff": 0.2298
+    },
+    {
+      "episode": 10,
+      "len": 188,
+      "grid_l2": 3e-05,
+      "fitted_init_pose": [
+        71.65,
+        227.27,
+        5.02
+      ],
+      "vis_guess": [
+        114.08,
+        269.69,
+        0.31
+      ],
+      "demo_reward_max": 0.9193,
+      "replay_reward_max": 0.1504,
+      "demo_reward_final": 0.9193,
+      "replay_reward_final": 0.1504,
+      "curve_corr": 0.9505,
+      "mean_abs_diff": 0.1775
+    },
+    {
+      "episode": 30,
+      "len": 84,
+      "grid_l2": 3e-05,
+      "fitted_init_pose": [
+        243.19,
+        396.46,
+        6.12
+      ],
+      "vis_guess": [
+        243.19,
+        396.46,
+        1.41
+      ],
+      "demo_reward_max": 0.8862,
+      "replay_reward_max": 0.0344,
+      "demo_reward_final": 0.8862,
+      "replay_reward_final": 0.0006,
+      "curve_corr": 0.0246,
+      "mean_abs_diff": 0.1642
+    }
+  ],
+  "elapsed_sec": 14.702099084854126
+}

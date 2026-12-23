@@ -1,0 +1,95 @@
+{
+  "version": "v3.6-pusht-formal",
+  "written_before": "在 44_pusht_formal_summary.py / 45 正式评测 / 46 eval / 41 正式教师评测之前写入；评测后不修改预测、条件、判定标准与配置",
+  "why": "用户反馈「选做做的太差了，继续做」。此前选做只有 0/20 的负面结果与口径审计，本轮补做正面结果，但必须在评测前冻结口径以防事后挑种子或调阈值。",
+  "frozen_protocol": {
+    "test_seeds": "10000..10019 (20 个, 自 v2 起固定, 不参与任何调参/选型)",
+    "max_steps": 300,
+    "primary_success_rule": "gym-pusht step reward >= 0.90 连续 5 步 (与 13_pusht_eval.py 完全一致, 不事后放宽)",
+    "secondary_rule": "env info['is_success'] 即 raw coverage > 0.95, 单步; 仅作补充口径, 不替换主口径",
+    "continuous_metric": "mean max coverage / final coverage",
+    "environment": "gym_pusht/PushT-v0, obs_type=pixels_agent_pos, 96x96",
+    "demo_source": "LeRobot lerobot/pusht v3 官方 206 条人类示范 / 25650 帧",
+    "tuning_seeds": "5000..5009 (10 个训练初态); 所有方法/超参只在此选择"
+  },
+  "method_selection_on_train_seeds": {
+    "pure_visual_NN_k1": "0/10, mean_max_cov 0.1697",
+    "VSE_stale12_escape15": "1/10, 0.3084",
+    "VSE_stale6_escape20": "2/10, 0.3811  <-- selected VSE",
+    "VSE_k8": "0/10, 0.2529",
+    "MPC_abs_H18_K8": "1/10, 0.4048",
+    "MPC_abs_H24_K6_restart": "2/10, 0.4181  <-- selected teacher (等价的相对评分版逐位相同)",
+    "MPC_abs_H30_K8": "0/10, 0.2904",
+    "MPC_step_H8_K1": "0/10, 0.2031",
+    "MPC_mid_H12_K2": "0/10, 0.2585",
+    "finding": "绝对位姿分与相对改进分只差一个与候选无关的常数, argmax 完全等价; 高频重规划因短视而退化"
+  },
+  "selected_configs": {
+    "VSE": {
+      "k": 1,
+      "stale_limit": 6,
+      "escape_steps": 20,
+      "hold_still": true,
+      "escape": true,
+      "inputs": "RGB->语义质心 + agent_pos; 不读物体真值",
+      "script": "scripts/45_pusht_hybrid.py"
+    },
+    "MPC_TEACHER": {
+      "absolute": true,
+      "H": 24,
+      "K": 6,
+      "rad": [42, 68, 95, 130],
+      "nang": 16,
+      "restart": true,
+      "hold_still": true,
+      "inputs": "仿真器 block 位姿 (env.unwrapped.block), 仅仿真内可用",
+      "script": "scripts/41_pusht_mpc_teacher.py"
+    },
+    "MASK_ACT": {
+      "data": "同一份 206 条官方示范",
+      "model": "同一个 act_model.ACT, state_dim=2, act_dim=2, chunk_len=32",
+      "hyperparams": "steps=4000, batch=32, lr=3e-4, seed=1111, 与 12_pusht_train.py 完全一致",
+      "only_difference": "输入 RGB -> 3 通道语义 mask [T, goal, agent]",
+      "script": "scripts/46_pusht_mask_act.py"
+    },
+    "VNN_K1": {
+      "k": 1,
+      "note": "纯视觉最近邻, 无兜底, 作为 VSE 的消融对照; 配置在探索阶段已固定, 未在测试集上调参",
+      "script": "scripts/40_pusht_vnn_explore.py (被 44 复用)"
+    },
+    "RGB_ACT": {
+      "note": "既有 06_pusht/eval_pusht.json 的 ACT_pusht_n206_r1/r32, 0/20, 不重跑, 作为负面基线"
+    }
+  },
+  "conditions": [
+    "RGB_ACT_n206_r1 (既有)",
+    "RGB_ACT_n206_r32 (既有)",
+    "random (既有)",
+    "VNN_K1",
+    "VSE",
+    "MASK_ACT_r1",
+    "MASK_ACT_r32",
+    "MPC_TEACHER"
+  ],
+  "predictions_written_before_eval": {
+    "P1": "至少一个新条件在固定测试初态上取得 >=1 次主口径成功, 打破 0/20",
+    "P2": "MASK_ACT 的平均最大覆盖率高于既有 RGB_ACT (0.1166), 即语义 mask 输入优于 RGB",
+    "P3": "VSE 优于其消融对照 VNN_K1, 说明停滞绕行 + 到位保持确有作用",
+    "P4": "至少一条成功轨迹能给出真实 env.render() 关键帧证据"
+  },
+  "claim_criteria": {
+    "C1": "主口径成功率在有新方法的条件下 > 0, 且逐 episode 结果可核验 (eval JSON)",
+    "C2": "MASK_ACT 与 RGB_ACT 为单变量对照: 数据/模型/超参/评测口径全部一致, 仅输入表示不同; 报告两者成功率与平均最大覆盖, 不因结果好坏删改",
+    "C3": "VSE / VNN / MASK_ACT 只读 RGB 图像与 agent_pos; 代码级检查不出现 info['block_pose'] 作为策略输入",
+    "C4": "MPC_TEACHER 使用仿真器内部状态评分, 明确标注为不可部署的仿真内上界, 不计入可部署方法结论",
+    "C5": "所有负面结果保留: 原 RGB-ACT 0/20、OCAT 0/20、各失败配置、专家阈值审计结论均不删除",
+    "C6": "配对 McNemar 精确双侧 p 值照实报告, 不强求显著, 不因 p 值修改结论"
+  },
+  "honesty_clauses": [
+    "正式阈值仍是预先固定的 reward>=0.90 连续 5 步; 环境官方 is_success 只作补充口径",
+    "测试初态 10000..10019 只评测一次, 不挑种子、不用测试集选 checkpoint 或超参",
+    "专家基线的 4.85% 是离线 reward 统计而非环境重放, 两者口径差异如实标注",
+    "重放探针 42 的网格只用前 40 步粗筛, 部分 episode 未对齐; 只据此证明至少一条示范动作可在当前环境复现, 不宣称全部示范可复现",
+    "不把『流程跑完』粉饰成『选做完全达标』; 若成功率仍低, 同时报告任务判据本身极难这一事实"
+  ]
+}

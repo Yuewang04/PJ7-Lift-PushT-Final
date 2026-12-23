@@ -1,0 +1,118 @@
+{
+  "round": "v452",
+  "question": "标定误差从 0.66cm 降到 0.23cm 是否带来可测的成功率提升 (v451 DEV 无法区分)",
+  "v451_dev_result": {
+    "band": [
+      9180,
+      9211
+    ],
+    "cal4_s4444": "30/32",
+    "cal3_anchor": "30/32",
+    "identical_failure_set": [
+      9195,
+      9211
+    ],
+    "paired_p": 1.0,
+    "conclusion": "该带宽下不可区分; 按 v451 冻结规则不得宣称改进"
+  },
+  "mechanism_prediction": {
+    "target_error": {
+      "raw": "3.41cm (均值, v449 诊断)",
+      "cal3": "0.66cm (CV)",
+      "cal4": "0.227cm (CV), p90 0.374cm"
+    },
+    "prediction": "cal4 的收益只出现在目标点误差处于 0.3-1cm 的临界局, 因此需要 40 局留出带; 若官方带 9003/9010 是标定驱动, cal4 应在同两局转正且净不倒退"
+  },
+  "arms": {
+    "cal4_s4444": "03_act/act_v451_cal4_n50_seed4444_s4000.pt",
+    "ANCHOR_cal3_s1111": "03_act/act_v450_cal3_n50_seed1111_s4000.pt",
+    "ANCHOR_v3c_s1111": "03_act/act_call_n50_seed1111.pt"
+  },
+  "primary_band": {
+    "seeds": [
+      9300,
+      9301,
+      9302,
+      9303,
+      9304,
+      9305,
+      9306,
+      9307,
+      9308,
+      9309,
+      9310,
+      9311,
+      9312,
+      9313,
+      9314,
+      9315,
+      9316,
+      9317,
+      9318,
+      9319,
+      9320,
+      9321,
+      9322,
+      9323,
+      9324,
+      9325,
+      9326,
+      9327,
+      9328,
+      9329,
+      9330,
+      9331,
+      9332,
+      9333,
+      9334,
+      9335,
+      9336,
+      9337,
+      9338,
+      9339
+    ],
+    "note": "全新留出带 40 局, 任何轮次均未运行; 本轮唯一主判定依据"
+  },
+  "secondary_band": {
+    "seeds": [
+      9000,
+      9001,
+      9002,
+      9003,
+      9004,
+      9005,
+      9006,
+      9007,
+      9008,
+      9009,
+      9010,
+      9011,
+      9012,
+      9013,
+      9014,
+      9015,
+      9016,
+      9017,
+      9018,
+      9019
+    ],
+    "note": "项目固定测试集, 第三次使用; 仅作可比性与机制核对, 不参与选臂"
+  },
+  "selection_rule": "无需选臂: cal4 侧唯一代表为 v451 DEV 中最好的 cal4_s4444 (30/32), 另两臂为固定锚点; 三个 ckpt 在运行前全部冻结",
+  "decision_rule": {
+    "strong": "primary 成功率 >= 0.95 且相对 cal3 配对精确检验 p<0.05 -> STRONG",
+    "improvement": "primary 严格优于 cal3 且配对 p<0.05 -> IMPROVEMENT",
+    "negative": "否则诚实阴性, 对外保持 18/20, 并记录 cal4 在带宽内不可分辨",
+    "boundary": "n=40 (primary) / 20 (secondary); capability_claim=False; 无 test-set 调参"
+  },
+  "frozen_hashes": {
+    "scripts/v451_cal4.py": "067f361f68266c0c500998a9282dfff6bbbabbe36191d7bbed34996373e73e5b",
+    "scripts/v451_eval.py": "5e9a1c3a87c085b8c9065e29569fb07f537ccf5eaadf2b2e059b3dcd62fbfac8",
+    "scripts/v451_calib_fit.py": "1f941fbe702dfa634727b6bf22e016ff03ae1c1d87875f7d79bc4e77ad76041c",
+    "results/v451/v451_cal_fit.json": "ea0013339768f15d3f93e98b0c381010dc1547645e25cffb707e33e88aa1fab0",
+    "04_eval/v451_dev_screen.json": "999a59d93349cbc1db2e7218309f8fc9a54760535ec7aed02898b396b46809b6",
+    "03_act/act_v451_cal4_n50_seed4444_s4000.pt": "16341b90e575650fc1561c7aae1df34b909bfb496223595d97331217c9abe8bb",
+    "03_act/act_v450_cal3_n50_seed1111_s4000.pt": "81e070ff4996948f3504963921a777e4b6575677ff77b2fdaa8e06e8672e8b02",
+    "03_act/act_call_n50_seed1111.pt": "4184137bb24f0a51c1add905cecb0b88d173287fe78412d3224b4d9d741b1c87"
+  }
+}

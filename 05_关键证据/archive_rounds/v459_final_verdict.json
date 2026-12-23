@@ -1,0 +1,83 @@
+{
+  "round": "v459",
+  "kind": "PushT ensemble fine-alpha grid final verdict (axis round 2)",
+  "generated_utc": "2026-11-19T09:21:08.519048+00:00",
+  "prereg_sha": "4bf4a4548658f533bdfa17ba77c88749fcc3d89235a29becbaa912ad04f7e134",
+  "dev_winner": "ENS_a085",
+  "winner_alpha": 0.85,
+  "dev_results": {
+    "ANCHOR_v455": {
+      "name": "ANCHOR_v455",
+      "alpha": 0.0,
+      "n_ok": 27,
+      "n_total": 32,
+      "mean_max_cov": 0.919
+    },
+    "ENS_a060": {
+      "name": "ENS_a060",
+      "alpha": 0.6,
+      "n_ok": 26,
+      "n_total": 32,
+      "mean_max_cov": 0.90788
+    },
+    "ENS_a065": {
+      "name": "ENS_a065",
+      "alpha": 0.65,
+      "n_ok": 26,
+      "n_total": 32,
+      "mean_max_cov": 0.90821
+    },
+    "ENS_a070": {
+      "name": "ENS_a070",
+      "alpha": 0.7,
+      "n_ok": 26,
+      "n_total": 32,
+      "mean_max_cov": 0.90117
+    },
+    "ENS_a080": {
+      "name": "ENS_a080",
+      "alpha": 0.8,
+      "n_ok": 29,
+      "n_total": 32,
+      "mean_max_cov": 0.91168
+    },
+    "ENS_a085": {
+      "name": "ENS_a085",
+      "alpha": 0.85,
+      "n_ok": 29,
+      "n_total": 32,
+      "mean_max_cov": 0.9153
+    },
+    "ENS_a090": {
+      "name": "ENS_a090",
+      "alpha": 0.9,
+      "n_ok": 27,
+      "n_total": 32,
+      "mean_max_cov": 0.90955
+    },
+    "ANCHOR_v448": {
+      "name": "ANCHOR_v448",
+      "alpha": 1.0,
+      "n_ok": 29,
+      "n_total": 32,
+      "mean_max_cov": 0.91742
+    }
+  },
+  "gate": {
+    "passed": false,
+    "winner_n_ok": 29,
+    "anchor_n_ok": {
+      "ANCHOR_v455": 27,
+      "ANCHOR_v448": 29
+    },
+    "rule": "TEST is run ONLY IF winner n_ok >= 31/32 AND winner n_ok strictly greater than BOTH anchors on this band; otherwise axis round 2 closes as honest negative with zero TEST consumption"
+  },
+  "test_n_ok": null,
+  "test_consumed": false,
+  "verdict": "NEGATIVE_GATED",
+  "integrate": false,
+  "facade_action": "keep PushT 19/20 (95%, v448)",
+  "axis_closure": "ensemble axis closed after 2 preregistered rounds: v458 TIE 19/20 (fixed 10005+10011, sole failure 10004 by cov margin 0.001) and v459 fine-alpha DEV gate fail; no further ensemble blind tests",
+  "capability_claim": false,
+  "blind_test_sha": null
+}

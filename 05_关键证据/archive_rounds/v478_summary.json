@@ -1,0 +1,59 @@
+{
+  "sha256": "78d4ac08152089ed63cb818b46f00f6702a1c403e3235fadebdb1c80bb86ef30",
+  "sha_ok": true,
+  "prereg": "results/v478/v478_frozen_preregistration.json",
+  "dev_band": [
+    59600800,
+    59600831
+  ],
+  "anchors": {
+    "ANCHOR_v448": 27,
+    "ANCHOR_v455": 24
+  },
+  "ranking": [
+    {
+      "tag": "ANCHOR_v448",
+      "n_ok": 27,
+      "n": 32,
+      "cov": 0.91066,
+      "anchor": true
+    },
+    {
+      "tag": "ANCHOR_v455",
+      "n_ok": 24,
+      "n": 32,
+      "cov": 0.89053,
+      "anchor": true
+    },
+    {
+      "tag": "CLOSED_s2222",
+      "n_ok": 19,
+      "n": 32,
+      "cov": 0.9156,
+      "anchor": false
+    },
+    {
+      "tag": "CLOSED_s1111",
+      "n_ok": 18,
+      "n": 32,
+      "cov": 0.91749,
+      "anchor": false
+    }
+  ],
+  "top_candidate": {
+    "tag": "CLOSED_s2222",
+    "n_ok": 19,
+    "n": 32,
+    "cov": 0.9156,
+    "anchor": false
+  },
+  "gate": {
+    "passed": false,
+    "winner_n_ok": 19,
+    "max_anchor": 27,
+    "rule": "winner n_ok>=31 AND strictly>max(ANCHOR_v448,ANCHOR_v455)"
+  },
+  "verdict": "HONEST_NEGATIVE_ZERO_TEST",
+  "test_ledger_after": "4 (unchanged)",
+  "boundary": "observed on DEV band 59600800-831 only; Wilson CI wide; no capability claim; steady-state closed-loop servo demo failed to teach hold."
+}

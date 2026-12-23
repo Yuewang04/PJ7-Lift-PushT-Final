@@ -1,0 +1,56 @@
+{
+  "experiment": "v480_fresh_band_replication_honest_negative",
+  "date": "2026-11-24",
+  "claim": "v480 winner(EDGE_s2222)在全新DEV带59600936-967只有28/32、低于锚v448的29/32(p=1.0), DEV 32/32是单带偶然, 不支持消耗TEST; PushT 19/20维持",
+  "declaration": {
+    "file": "results/v480repl/fresh_band_declaration.json",
+    "sha256": "79430fdf9ee1deec7f48b231e413c1e3d070fd542146bbad13226cdcf77a2034",
+    "frozen_before_eval": true
+  },
+  "original_dev": {
+    "band": "59600864-895",
+    "EDGE_s2222": 32,
+    "ANCHOR_v448": 31,
+    "gate_pass": true,
+    "note": "DEV GATE PASS但TEST从未消耗"
+  },
+  "fresh_band": {
+    "band": "59600936-967",
+    "n": 32,
+    "EDGE_s2222": {
+      "n_ok": 28,
+      "rate": 0.875,
+      "mean_max_cov": 0.9292
+    },
+    "ANCHOR_v448": {
+      "n_ok": 29,
+      "rate": 0.9062,
+      "mean_max_cov": 0.9228
+    },
+    "only_EDGE": [
+      59600937,
+      59600962
+    ],
+    "only_ANCHOR": [
+      59600939,
+      59600944,
+      59600953
+    ],
+    "mcnemar_p": 1.0,
+    "verdict": "FAIL: 新带winner未超过最强锚, v480非稳健"
+  },
+  "mechanism": "v480的DEV 32/32依赖单带种子; 换带后EDGE_s2222掉到28/32且mean_cov优势(0.9292 vs 0.9228)不再转化为成功率; 与v487/v488贴近抹绿、v481 yawfb同属旧带最优被新带打回原形的模式",
+  "boundaries": [
+    "TEST盲测带10000-10019全程未碰, 账本仍4次",
+    "PushT门面19/20、Lift20/20、形状268/270、双臂58/60、同色58/60、贴近48/60全部不变",
+    "不宣称20/20; v480数据层恢复方案不采用, 不消耗唯一TEST",
+    "GPU用户tfus训练全程未触碰, 两臂评测纯CPU"
+  ],
+  "files": {
+    "declaration": "results/v480repl/fresh_band_declaration.json",
+    "EDGE": "results/v480repl/EDGE_s2222.json",
+    "ANCHOR": "results/v480repl/ANCHOR_v448.json",
+    "eval_script": "scripts_v454/eval_pusht_avtemp.py"
+  },
+  "sha_EDGE": "b9f66b0e84fb21d1341f555334a0bf6bd84bdf06ef53145aacb6aa9ffc1d4daf"
+}

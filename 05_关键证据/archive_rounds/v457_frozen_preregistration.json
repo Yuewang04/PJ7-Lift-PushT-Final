@@ -1,0 +1,140 @@
+{
+  "round": "v457",
+  "kind": "PUSHT DUAL-CAMERA + TEMPORAL H=2 (12ch) FROZEN PREREGISTRATION",
+  "created_utc": "2026-11-19T05:17:38.224956+00:00",
+  "single_dof": "input = [av_{t-1},wrist_{t-1},av_t,wrist_t] = 12ch (dual-camera x temporal H=2); all other constants frozen to v448 single-frame regimen",
+  "composition_rationale": "Two complementary POSITIVE mechanisms combined for the first time: v455 wrist camera fixed occluded seed 10005; v448 temporal H=2 fixed stubborn seed 10017. Goal: fix both simultaneously -> 20/20.",
+  "feasibility": {
+    "backfill": "wrist via deterministic replay; agentview bit-identical (max diff 0), 120/120",
+    "no_object_state_at_infer": "inference reads 16-dim proprio only; wrist+agentview are RGB; target is coverage task constant",
+    "harness": "12ch堆叠顺序 oldest->newest，训练/评测一致；与 v448 时序语义对齐"
+  },
+  "fixed": {
+    "n_demos": 120,
+    "steps": 48000,
+    "batch": 32,
+    "lr": 0.0003,
+    "kl_weight": 0.01,
+    "chunk_len": 32,
+    "state": "16-dim proprio",
+    "cam_size": 84,
+    "img_channels": 12,
+    "history": 2,
+    "success_rule": {
+      "cov": 0.85,
+      "dist": 0.025,
+      "ang": 0.25,
+      "hold": 10
+    },
+    "max_steps": 250
+  },
+  "arms": {
+    "CAMH2_s1111": {
+      "seed": 1111,
+      "steps": 48000,
+      "ckpt": "results/v457/pusht_camh2_s1111.pt",
+      "role": "dual-camera+H2 primary"
+    },
+    "CAMH2_s2222": {
+      "seed": 2222,
+      "steps": 48000,
+      "ckpt": "results/v457/pusht_camh2_s2222.pt",
+      "role": "dual-camera+H2 seed replicate"
+    },
+    "ANCHOR_v448": {
+      "ckpt": "final_submission/03_代码与复现/single_env_rebuild/act_pusht_v448_temp2_48k_h2.pt",
+      "role": "published 19/20, different harness, reference only"
+    }
+  },
+  "dev": {
+    "band": [
+      59600064,
+      59600065,
+      59600066,
+      59600067,
+      59600068,
+      59600069,
+      59600070,
+      59600071,
+      59600072,
+      59600073,
+      59600074,
+      59600075,
+      59600076,
+      59600077,
+      59600078,
+      59600079,
+      59600080,
+      59600081,
+      59600082,
+      59600083,
+      59600084,
+      59600085,
+      59600086,
+      59600087,
+      59600088,
+      59600089,
+      59600090,
+      59600091,
+      59600092,
+      59600093,
+      59600094,
+      59600095
+    ],
+    "n_episodes": 32,
+    "replan_modes": [
+      1,
+      32
+    ],
+    "selection_rule": "max n_ok; tie -> max mean_max_cov; tie -> lower arm order; only CAMH2 arms eligible",
+    "use": "descriptive screen only",
+    "note": "fresh band, disjoint from v453p(59600000..31), v455(59600032..63) and TEST"
+  },
+  "test": {
+    "band": [
+      10000,
+      10001,
+      10002,
+      10003,
+      10004,
+      10005,
+      10006,
+      10007,
+      10008,
+      10009,
+      10010,
+      10011,
+      10012,
+      10013,
+      10014,
+      10015,
+      10016,
+      10017,
+      10018,
+      10019
+    ],
+    "one_shot": true,
+    "run_condition": "only after a single winner is frozen from DEV",
+    "threshold": {
+      "improvement": "n_ok > 19",
+      "tie": "n_ok == 19 (no regression, keep published)",
+      "negative": "n_ok < 19"
+    }
+  },
+  "decision": {
+    "integrate": "only if TEST n_ok > 19 and independent verify all_pass; append-only",
+    "else": "honest negative; published facade stays PushT 19/20 (v448)",
+    "boundary": "n=20 fixed test set; Wilson CI wide; observed-on-this-set only; capability_claim=False; no test-set tuning; no best-of-N; no retrain after TEST"
+  },
+  "source_sha256": {
+    "scripts_v454/train_pusht_wrist_temp.py": "f019e6e46233c1a6aa7d6f57198bbc1463cb68487d87295be246c3d3fd6dcc57",
+    "scripts_v454/eval_pusht_wrist_temp.py": "7a3ef130434feeadb615e764225ea3f2695414639185a1bef1468f8a8e9d374c",
+    "scripts/act_model.py": "db35a3b676309c66f30150c80c13e658cbceb7a1b0eff63f4f5c526909d0fa92",
+    "scripts/common.py": "9d7a85e7c87ebf4e375c718f6b0deae5f0deef71815a7a7e098c214e91db1fb4",
+    "single_env_rebuild/common_single.py": "f1a4f85c382d4bc8d5fc11e915e319f10c92fdaee708a030fdb860a46684246d",
+    "_backfill_pusht_wrist_nc.py": "d47cebba1adf07561b091c92c521b56b3c10b06739a7ef14f5300543fb64fa61",
+    "results/v439/pusht_demos_term120_wrist_nc.hdf5": "0b50a55a7fa6d8d06e97557aba2dff79d6b83d3cea05207b82e1be63c30a2571",
+    "final_submission/03_代码与复现/single_env_rebuild/act_pusht_v448_temp2_48k_h2.pt": "0d50bdcd05f91a83b5f951adb0cabca682ee9542ef695b31b0fcff85f47751cf",
+    "results/v455/pusht_cam_s2222.pt": "140808dfbed25a15608a46a9d2aae12e781aeea3442796fe789e2a6d897a7682"
+  }
+}

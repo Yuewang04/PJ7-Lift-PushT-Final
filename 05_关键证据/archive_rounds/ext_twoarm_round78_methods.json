@@ -1,0 +1,1055 @@
+{
+  "n_train_demos": 200,
+  "summary": {
+    "mono_r4": {
+      "n_ok": 0,
+      "n_total": 30,
+      "success_rate": 0.0,
+      "arm0_grasp": 4,
+      "arm0_rate": 0.1333,
+      "arm1_grasp": 0,
+      "arm1_rate": 0.0,
+      "elapsed_sec": 255.67
+    },
+    "mono_te": {
+      "n_ok": 0,
+      "n_total": 30,
+      "success_rate": 0.0,
+      "arm0_grasp": 10,
+      "arm0_rate": 0.3333,
+      "arm1_grasp": 0,
+      "arm1_rate": 0.0,
+      "elapsed_sec": 266.24
+    },
+    "diffusion": {
+      "n_ok": 0,
+      "n_total": 30,
+      "success_rate": 0.0,
+      "arm0_grasp": 2,
+      "arm0_rate": 0.0667,
+      "arm1_grasp": 0,
+      "arm1_rate": 0.0,
+      "elapsed_sec": 251.87
+    },
+    "skill_act": {
+      "n_ok": 0,
+      "n_total": 30,
+      "success_rate": 0.0,
+      "arm0_grasp": 6,
+      "arm0_rate": 0.2,
+      "arm1_grasp": 0,
+      "arm1_rate": 0.0,
+      "elapsed_sec": 258.05
+    }
+  },
+  "details": {
+    "mono_r4": {
+      "n_ok": 0,
+      "n_total": 30,
+      "success_rate": 0.0,
+      "arm0_grasp": 4,
+      "arm0_rate": 0.1333,
+      "arm1_grasp": 0,
+      "arm1_rate": 0.0,
+      "elapsed_sec": 255.67,
+      "rows": [
+        {
+          "seed": 60100,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60101,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60102,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60103,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60104,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60105,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60106,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60107,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60108,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60109,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60110,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60111,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60112,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60113,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60114,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60115,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60116,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60117,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60118,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60119,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60120,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60121,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60122,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60123,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60124,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60125,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60126,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60127,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60128,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60129,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        }
+      ]
+    },
+    "mono_te": {
+      "n_ok": 0,
+      "n_total": 30,
+      "success_rate": 0.0,
+      "arm0_grasp": 10,
+      "arm0_rate": 0.3333,
+      "arm1_grasp": 0,
+      "arm1_rate": 0.0,
+      "elapsed_sec": 266.24,
+      "rows": [
+        {
+          "seed": 60100,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60101,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60102,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60103,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60104,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60105,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60106,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60107,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60108,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60109,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60110,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60111,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60112,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60113,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60114,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60115,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60116,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60117,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60118,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60119,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60120,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60121,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60122,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60123,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60124,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60125,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60126,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60127,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60128,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60129,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        }
+      ]
+    },
+    "diffusion": {
+      "n_ok": 0,
+      "n_total": 30,
+      "success_rate": 0.0,
+      "arm0_grasp": 2,
+      "arm0_rate": 0.0667,
+      "arm1_grasp": 0,
+      "arm1_rate": 0.0,
+      "elapsed_sec": 251.87,
+      "rows": [
+        {
+          "seed": 60100,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60101,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60102,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60103,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60104,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60105,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60106,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60107,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60108,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60109,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60110,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60111,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60112,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60113,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60114,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60115,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60116,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60117,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60118,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60119,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60120,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60121,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60122,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60123,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60124,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60125,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60126,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60127,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60128,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60129,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        }
+      ]
+    },
+    "skill_act": {
+      "n_ok": 0,
+      "n_total": 30,
+      "success_rate": 0.0,
+      "arm0_grasp": 6,
+      "arm0_rate": 0.2,
+      "arm1_grasp": 0,
+      "arm1_rate": 0.0,
+      "elapsed_sec": 258.05,
+      "rows": [
+        {
+          "seed": 60100,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60101,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60102,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60103,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60104,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60105,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60106,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60107,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60108,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60109,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60110,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60111,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60112,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60113,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60114,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60115,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60116,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60117,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60118,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60119,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60120,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60121,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60122,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60123,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60124,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60125,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60126,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60127,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60128,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": false,
+          "ever_arm1_grasp": false
+        },
+        {
+          "seed": 60129,
+          "success": false,
+          "steps": 1050,
+          "max_hold": 0,
+          "ever_arm0_grasp": true,
+          "ever_arm1_grasp": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "round": "PJ7-59",
+  "date": "2026-11-22",
+  "topic": "双臂接力 TwoArmHandover：真抓取 + 腕部姿态闭环 + 两段式交接",
+  "env": "robosuite TwoArmHandover (Panda+Panda, opposed)",
+  "baseline_authoritative": {
+    "script": "handover_v4.py",
+    "n_ok": 2,
+    "n_total": 30,
+    "rate": 0.0667,
+    "success_seeds": [
+      60001,
+      60007
+    ]
+  },
+  "v15": {
+    "script": "handover_v15.py",
+    "n_ok": 11,
+    "n_hold": 11,
+    "n_total": 30,
+    "rate": 0.3667,
+    "gain_over_baseline": 5.5,
+    "success_seeds": [
+      60000,
+      60001,
+      60005,
+      60007,
+      60009,
+      60015,
+      60016,
+      60020,
+      60023,
+      60027,
+      60029
+    ],
+    "h_rel_min": 0.2965,
+    "h_rel_max": 0.3475,
+    "h_rel_threshold": 0.1,
+    "align_deg_max_on_success": 3.53,
+    "stage_err_max_on_success": 0.116
+  },
+  "bug_fixes": [
+    {
+      "id": "B1",
+      "name": "动作语义：OSC_POSE 是机器人基座系笛卡尔增量",
+      "detail": "两臂基座相差 180° 偏航：arm0 action(x,y)->world(+y,-x)，arm1->world(-y,+x)，增益 0.0111 m/步。",
+      "status": "v4 已在 v9 前修正，本轮沿用"
+    },
+    {
+      "id": "B2",
+      "name": "抓错部位：抓锤头 = 夹爪被顶开（caged，不是 grasp）",
+      "detail": "锤头半宽 0.0214（宽 0.0428）、夹爪开口 Σ|qpos|≈0.0790；抓锤头时 g0 停在 0.0802，_check_grasp 仅因接触返回 True，一转腕/加速即脱落（v13 实测 cyc08 落地、g0→0.0012）。改抓 handle（半径 0.0181）后 g0=0.034~0.042，全程保持。",
+      "evidence": "v13_diag60001 / v14_smoke"
+    },
+    {
+      "id": "B3",
+      "name": "servo 目标==当前位姿时直接返回，一个动作都不下发 → 夹爪闭合指令被静默丢弃",
+      "detail": "`servo_pose(target=eef)` 第一轮就判收敛并 return，g1 停在 0.0800（全开）。v11/v12/v15 的 grasp1 全因此失败。修法：纯夹爪阶段改用 hold()（纯动作流）。修后 grasp1 首次尝试即 ti1=True、g1=0.030~0.043。",
+      "evidence": "v15_smoke1 (g1=0.0800 ×4 次) vs v15_smoke2 (g1=0.0305 ti1=True)"
+    },
+    {
+      "id": "B4",
+      "name": "等待手待命点超出可达高度 → 臂1 在 x 上乱飞 ±0.5 m",
+      "detail": "HOME1=[0,0.24,1.06] 超过臂1 在该 y 的可达高度，实测 park 落在 [-0.487,0.115,0.838] 并左右摆动；改 [0,0.30,1.00]（近初始位）后稳定。",
+      "evidence": "v15_diag60003"
+    }
+  ],
+  "geometry_measured": {
+    "table_top_site_y": -0.45,
+    "eef0_reset": [
+      -0.0075,
+      -0.3558,
+      1.0173
+    ],
+    "eef1_reset": [
+      0.0033,
+      0.3613,
+      1.01
+    ],
+    "handle_length": 0.1165,
+    "head_halfsize": 0.0214,
+    "handle_geom_radius": 0.0181,
+    "handle_geom_half_len": 0.0582,
+    "handle_to_head_reset_m": 0.1018,
+    "handle_span_from_head_centre": [
+      0.021,
+      0.138
+    ],
+    "arm1_reachable_band": {
+      "y_min": -0.04,
+      "z_min": 0.9
+    },
+    "arm1_unreachable": [
+      [
+        0,
+        -0.05,
+        0.83
+      ],
+      [
+        0,
+        -0.1,
+        0.85
+      ]
+    ],
+    "wrist_response_holding_hammer": {
+      "rot5_world_z_rad_per_step": 0.0212,
+      "rot4_world_neg_x_rad_per_step": 0.0161,
+      "rot3_weak_coupled": true,
+      "ANG_used": 0.015
+    },
+    "pad_dz_above_eef": 0.0037,
+    "pad_x_halfwidth": 0.043
+  },
+  "protocol": {
+    "grasp": "arm0 pinch handle at handle_centre - 0.010*axis (GRASP_OFF=-0.010)",
+    "lift_m": 0.1,
+    "axis_align": "closed loop, hammer axis (handle-head) -> world +y, tol 0.12 rad",
+    "stage_tail": [
+      0.0,
+      0.02,
+      0.9481
+    ],
+    "deliver_off_m": 0.04,
+    "deliver_loop": "40 cycles x 9 steps, pos_gain 0.55, mss 0.004, rot_clip 0.16",
+    "arm1_approach": "relative: tail_measured + [0,0,PAD_DZ], from above (+0.055) then descend, then hold(close) 40 steps",
+    "release": "arm0 retreat [0,-0.22,+0.07] + hold(open) 22 steps",
+    "horizon_steps": 4000,
+    "seeds": "60000-60029"
+  },
+  "failure_mechanism": {
+    "transport_stall": {
+      "n": 15,
+      "stage_err_min": 0.1171,
+      "stage_err_max": 0.492,
+      "detail": "锤子绕夹持点翻转 ~175°，锤头贴到臂0 腕部形成自碰撞，臂0 在 y 上顶死（实测 eef0 y -0.453 -> -0.447，残差全投到 +x）。"
+    },
+    "grasp0_fail": {
+      "n": 3,
+      "detail": "下探点被锤头挡（handle 距锤头仅 0.021 m）"
+    },
+    "flip_180": {
+      "n": 3
+    }
+  },
+  "honest_notes": [
+    "11/30 仍是脚本伺服 + 特权状态反馈，不是学习策略，不计入两项主成绩（Lift 20/20、PushT 19/20）。",
+    "残余 15 例的瓶颈是自碰撞/翻转，需腕部全姿态（pitch+roll）策略或二次重抓，属独立课题。",
+    "v16（抓 handle 自由端 GRASP_OFF=+0.045）全面退化：4/4 失败，含原本成功的 60001/60005 → 该方向已闭合，勿再试。"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "dev_results": {
+    "CAMH2_s1111/rp1": {
+      "ckpt": "results/v457/pusht_camh2_s1111.pt",
+      "replan": 1,
+      "n_ok": 8,
+      "mean_max_cov": 0.65199
+    },
+    "CAMH2_s1111/rp32": {
+      "ckpt": "results/v457/pusht_camh2_s1111.pt",
+      "replan": 32,
+      "n_ok": 10,
+      "mean_max_cov": 0.77346
+    },
+    "CAMH2_s2222/rp1": {
+      "ckpt": "results/v457/pusht_camh2_s2222.pt",
+      "replan": 1,
+      "n_ok": 11,
+      "mean_max_cov": 0.72016
+    },
+    "CAMH2_s2222/rp32": {
+      "ckpt": "results/v457/pusht_camh2_s2222.pt",
+      "replan": 32,
+      "n_ok": 10,
+      "mean_max_cov": 0.80152
+    }
+  },
+  "winner": "CAMH2_s2222/rp1",
+  "winner_ckpt": "results/v457/pusht_camh2_s2222.pt",
+  "winner_replan": 1,
+  "selection_rule": "max n_ok; tie -> max mean_max_cov; tie -> lower arm order; only CAMH2 arms eligible",
+  "note": "frozen from prereg; TEST not yet run"
+}

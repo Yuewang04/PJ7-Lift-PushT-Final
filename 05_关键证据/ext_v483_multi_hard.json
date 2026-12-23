@@ -1,0 +1,2768 @@
+{
+ "experiment": "v483_multi_hard 六十九届：Lift 多物体干扰的边界与失败机制",
+ "date": "2026-11-23",
+ "ckpt": "results/v456/lift_cam16k_s1111.pt (Lift 20/20 权重, 冻结)",
+ "seed_band": "74100-74159（与历史评测带 73000-73999 不相交）",
+ "n_per_group": 60,
+ "protocol": "单一策略、无补丁、无干预；四组仅改布局/数量/同色诱饵，逐 seed 对齐",
+ "groups": [
+  {
+   "tag": "row_n2",
+   "desc": "基线复现（远距 2 绿块）",
+   "layout": "row",
+   "n_green": 2,
+   "n_red": 0,
+   "n_success": 60,
+   "n_episodes": 60,
+   "success_rate": 1.0,
+   "success_steps_mean": 44.28,
+   "failure_counts": {},
+   "config_sha256": "7bd0f069b44e",
+   "per_seed_success": [
+    [
+     74100,
+     true
+    ],
+    [
+     74101,
+     true
+    ],
+    [
+     74102,
+     true
+    ],
+    [
+     74103,
+     true
+    ],
+    [
+     74104,
+     true
+    ],
+    [
+     74105,
+     true
+    ],
+    [
+     74106,
+     true
+    ],
+    [
+     74107,
+     true
+    ],
+    [
+     74108,
+     true
+    ],
+    [
+     74109,
+     true
+    ],
+    [
+     74110,
+     true
+    ],
+    [
+     74111,
+     true
+    ],
+    [
+     74112,
+     true
+    ],
+    [
+     74113,
+     true
+    ],
+    [
+     74114,
+     true
+    ],
+    [
+     74115,
+     true
+    ],
+    [
+     74116,
+     true
+    ],
+    [
+     74117,
+     true
+    ],
+    [
+     74118,
+     true
+    ],
+    [
+     74119,
+     true
+    ],
+    [
+     74120,
+     true
+    ],
+    [
+     74121,
+     true
+    ],
+    [
+     74122,
+     true
+    ],
+    [
+     74123,
+     true
+    ],
+    [
+     74124,
+     true
+    ],
+    [
+     74125,
+     true
+    ],
+    [
+     74126,
+     true
+    ],
+    [
+     74127,
+     true
+    ],
+    [
+     74128,
+     true
+    ],
+    [
+     74129,
+     true
+    ],
+    [
+     74130,
+     true
+    ],
+    [
+     74131,
+     true
+    ],
+    [
+     74132,
+     true
+    ],
+    [
+     74133,
+     true
+    ],
+    [
+     74134,
+     true
+    ],
+    [
+     74135,
+     true
+    ],
+    [
+     74136,
+     true
+    ],
+    [
+     74137,
+     true
+    ],
+    [
+     74138,
+     true
+    ],
+    [
+     74139,
+     true
+    ],
+    [
+     74140,
+     true
+    ],
+    [
+     74141,
+     true
+    ],
+    [
+     74142,
+     true
+    ],
+    [
+     74143,
+     true
+    ],
+    [
+     74144,
+     true
+    ],
+    [
+     74145,
+     true
+    ],
+    [
+     74146,
+     true
+    ],
+    [
+     74147,
+     true
+    ],
+    [
+     74148,
+     true
+    ],
+    [
+     74149,
+     true
+    ],
+    [
+     74150,
+     true
+    ],
+    [
+     74151,
+     true
+    ],
+    [
+     74152,
+     true
+    ],
+    [
+     74153,
+     true
+    ],
+    [
+     74154,
+     true
+    ],
+    [
+     74155,
+     true
+    ],
+    [
+     74156,
+     true
+    ],
+    [
+     74157,
+     true
+    ],
+    [
+     74158,
+     true
+    ],
+    [
+     74159,
+     true
+    ]
+   ]
+  },
+  {
+   "tag": "row_n3",
+   "desc": "单变量对照：只加数量不加距离",
+   "layout": "row",
+   "n_green": 3,
+   "n_red": 0,
+   "n_success": 60,
+   "n_episodes": 60,
+   "success_rate": 1.0,
+   "success_steps_mean": 50.55,
+   "failure_counts": {},
+   "config_sha256": "8c153ade416c",
+   "per_seed_success": [
+    [
+     74100,
+     true
+    ],
+    [
+     74101,
+     true
+    ],
+    [
+     74102,
+     true
+    ],
+    [
+     74103,
+     true
+    ],
+    [
+     74104,
+     true
+    ],
+    [
+     74105,
+     true
+    ],
+    [
+     74106,
+     true
+    ],
+    [
+     74107,
+     true
+    ],
+    [
+     74108,
+     true
+    ],
+    [
+     74109,
+     true
+    ],
+    [
+     74110,
+     true
+    ],
+    [
+     74111,
+     true
+    ],
+    [
+     74112,
+     true
+    ],
+    [
+     74113,
+     true
+    ],
+    [
+     74114,
+     true
+    ],
+    [
+     74115,
+     true
+    ],
+    [
+     74116,
+     true
+    ],
+    [
+     74117,
+     true
+    ],
+    [
+     74118,
+     true
+    ],
+    [
+     74119,
+     true
+    ],
+    [
+     74120,
+     true
+    ],
+    [
+     74121,
+     true
+    ],
+    [
+     74122,
+     true
+    ],
+    [
+     74123,
+     true
+    ],
+    [
+     74124,
+     true
+    ],
+    [
+     74125,
+     true
+    ],
+    [
+     74126,
+     true
+    ],
+    [
+     74127,
+     true
+    ],
+    [
+     74128,
+     true
+    ],
+    [
+     74129,
+     true
+    ],
+    [
+     74130,
+     true
+    ],
+    [
+     74131,
+     true
+    ],
+    [
+     74132,
+     true
+    ],
+    [
+     74133,
+     true
+    ],
+    [
+     74134,
+     true
+    ],
+    [
+     74135,
+     true
+    ],
+    [
+     74136,
+     true
+    ],
+    [
+     74137,
+     true
+    ],
+    [
+     74138,
+     true
+    ],
+    [
+     74139,
+     true
+    ],
+    [
+     74140,
+     true
+    ],
+    [
+     74141,
+     true
+    ],
+    [
+     74142,
+     true
+    ],
+    [
+     74143,
+     true
+    ],
+    [
+     74144,
+     true
+    ],
+    [
+     74145,
+     true
+    ],
+    [
+     74146,
+     true
+    ],
+    [
+     74147,
+     true
+    ],
+    [
+     74148,
+     true
+    ],
+    [
+     74149,
+     true
+    ],
+    [
+     74150,
+     true
+    ],
+    [
+     74151,
+     true
+    ],
+    [
+     74152,
+     true
+    ],
+    [
+     74153,
+     true
+    ],
+    [
+     74154,
+     true
+    ],
+    [
+     74155,
+     true
+    ],
+    [
+     74156,
+     true
+    ],
+    [
+     74157,
+     true
+    ],
+    [
+     74158,
+     true
+    ],
+    [
+     74159,
+     true
+    ]
+   ]
+  },
+  {
+   "tag": "near_n3",
+   "desc": "贴近目标 3 绿块",
+   "layout": "near",
+   "n_green": 3,
+   "n_red": 0,
+   "n_success": 48,
+   "n_episodes": 60,
+   "success_rate": 0.8,
+   "success_steps_mean": 47.29,
+   "failure_counts": {
+    "未抬起": 12
+   },
+   "config_sha256": "e003cf9b6967",
+   "per_seed_success": [
+    [
+     74100,
+     true
+    ],
+    [
+     74101,
+     true
+    ],
+    [
+     74102,
+     true
+    ],
+    [
+     74103,
+     false
+    ],
+    [
+     74104,
+     true
+    ],
+    [
+     74105,
+     true
+    ],
+    [
+     74106,
+     true
+    ],
+    [
+     74107,
+     true
+    ],
+    [
+     74108,
+     true
+    ],
+    [
+     74109,
+     true
+    ],
+    [
+     74110,
+     true
+    ],
+    [
+     74111,
+     true
+    ],
+    [
+     74112,
+     true
+    ],
+    [
+     74113,
+     false
+    ],
+    [
+     74114,
+     false
+    ],
+    [
+     74115,
+     true
+    ],
+    [
+     74116,
+     true
+    ],
+    [
+     74117,
+     false
+    ],
+    [
+     74118,
+     true
+    ],
+    [
+     74119,
+     true
+    ],
+    [
+     74120,
+     true
+    ],
+    [
+     74121,
+     true
+    ],
+    [
+     74122,
+     true
+    ],
+    [
+     74123,
+     false
+    ],
+    [
+     74124,
+     true
+    ],
+    [
+     74125,
+     true
+    ],
+    [
+     74126,
+     true
+    ],
+    [
+     74127,
+     true
+    ],
+    [
+     74128,
+     false
+    ],
+    [
+     74129,
+     true
+    ],
+    [
+     74130,
+     true
+    ],
+    [
+     74131,
+     true
+    ],
+    [
+     74132,
+     true
+    ],
+    [
+     74133,
+     true
+    ],
+    [
+     74134,
+     true
+    ],
+    [
+     74135,
+     true
+    ],
+    [
+     74136,
+     true
+    ],
+    [
+     74137,
+     true
+    ],
+    [
+     74138,
+     true
+    ],
+    [
+     74139,
+     true
+    ],
+    [
+     74140,
+     true
+    ],
+    [
+     74141,
+     false
+    ],
+    [
+     74142,
+     false
+    ],
+    [
+     74143,
+     true
+    ],
+    [
+     74144,
+     true
+    ],
+    [
+     74145,
+     true
+    ],
+    [
+     74146,
+     true
+    ],
+    [
+     74147,
+     true
+    ],
+    [
+     74148,
+     true
+    ],
+    [
+     74149,
+     true
+    ],
+    [
+     74150,
+     true
+    ],
+    [
+     74151,
+     true
+    ],
+    [
+     74152,
+     true
+    ],
+    [
+     74153,
+     true
+    ],
+    [
+     74154,
+     false
+    ],
+    [
+     74155,
+     false
+    ],
+    [
+     74156,
+     true
+    ],
+    [
+     74157,
+     false
+    ],
+    [
+     74158,
+     true
+    ],
+    [
+     74159,
+     false
+    ]
+   ]
+  },
+  {
+   "tag": "near_n5",
+   "desc": "贴近目标 5 绿块",
+   "layout": "near",
+   "n_green": 5,
+   "n_red": 0,
+   "n_success": 46,
+   "n_episodes": 60,
+   "success_rate": 0.7667,
+   "success_steps_mean": 43.2,
+   "failure_counts": {
+    "未抬起": 12,
+    "滑落/保持失败": 2
+   },
+   "config_sha256": "eadf885d1327",
+   "per_seed_success": [
+    [
+     74100,
+     true
+    ],
+    [
+     74101,
+     true
+    ],
+    [
+     74102,
+     true
+    ],
+    [
+     74103,
+     true
+    ],
+    [
+     74104,
+     true
+    ],
+    [
+     74105,
+     true
+    ],
+    [
+     74106,
+     true
+    ],
+    [
+     74107,
+     true
+    ],
+    [
+     74108,
+     true
+    ],
+    [
+     74109,
+     false
+    ],
+    [
+     74110,
+     false
+    ],
+    [
+     74111,
+     true
+    ],
+    [
+     74112,
+     false
+    ],
+    [
+     74113,
+     true
+    ],
+    [
+     74114,
+     true
+    ],
+    [
+     74115,
+     true
+    ],
+    [
+     74116,
+     true
+    ],
+    [
+     74117,
+     true
+    ],
+    [
+     74118,
+     true
+    ],
+    [
+     74119,
+     false
+    ],
+    [
+     74120,
+     false
+    ],
+    [
+     74121,
+     false
+    ],
+    [
+     74122,
+     true
+    ],
+    [
+     74123,
+     true
+    ],
+    [
+     74124,
+     true
+    ],
+    [
+     74125,
+     true
+    ],
+    [
+     74126,
+     true
+    ],
+    [
+     74127,
+     true
+    ],
+    [
+     74128,
+     true
+    ],
+    [
+     74129,
+     false
+    ],
+    [
+     74130,
+     true
+    ],
+    [
+     74131,
+     true
+    ],
+    [
+     74132,
+     true
+    ],
+    [
+     74133,
+     true
+    ],
+    [
+     74134,
+     true
+    ],
+    [
+     74135,
+     false
+    ],
+    [
+     74136,
+     true
+    ],
+    [
+     74137,
+     true
+    ],
+    [
+     74138,
+     true
+    ],
+    [
+     74139,
+     true
+    ],
+    [
+     74140,
+     true
+    ],
+    [
+     74141,
+     true
+    ],
+    [
+     74142,
+     false
+    ],
+    [
+     74143,
+     true
+    ],
+    [
+     74144,
+     true
+    ],
+    [
+     74145,
+     true
+    ],
+    [
+     74146,
+     false
+    ],
+    [
+     74147,
+     true
+    ],
+    [
+     74148,
+     false
+    ],
+    [
+     74149,
+     true
+    ],
+    [
+     74150,
+     false
+    ],
+    [
+     74151,
+     false
+    ],
+    [
+     74152,
+     true
+    ],
+    [
+     74153,
+     true
+    ],
+    [
+     74154,
+     true
+    ],
+    [
+     74155,
+     true
+    ],
+    [
+     74156,
+     true
+    ],
+    [
+     74157,
+     true
+    ],
+    [
+     74158,
+     true
+    ],
+    [
+     74159,
+     false
+    ]
+   ]
+  },
+  {
+   "tag": "row_n2_red1",
+   "desc": "同色红块诱饵（2 绿 + 1 红）",
+   "layout": "row",
+   "n_green": 2,
+   "n_red": 1,
+   "n_success": 0,
+   "n_episodes": 60,
+   "success_rate": 0.0,
+   "success_steps_mean": null,
+   "failure_counts": {
+    "抓空/未抓取": 29,
+    "未抬起": 31
+   },
+   "config_sha256": "29af8d0ff080",
+   "per_seed_success": [
+    [
+     74100,
+     false
+    ],
+    [
+     74101,
+     false
+    ],
+    [
+     74102,
+     false
+    ],
+    [
+     74103,
+     false
+    ],
+    [
+     74104,
+     false
+    ],
+    [
+     74105,
+     false
+    ],
+    [
+     74106,
+     false
+    ],
+    [
+     74107,
+     false
+    ],
+    [
+     74108,
+     false
+    ],
+    [
+     74109,
+     false
+    ],
+    [
+     74110,
+     false
+    ],
+    [
+     74111,
+     false
+    ],
+    [
+     74112,
+     false
+    ],
+    [
+     74113,
+     false
+    ],
+    [
+     74114,
+     false
+    ],
+    [
+     74115,
+     false
+    ],
+    [
+     74116,
+     false
+    ],
+    [
+     74117,
+     false
+    ],
+    [
+     74118,
+     false
+    ],
+    [
+     74119,
+     false
+    ],
+    [
+     74120,
+     false
+    ],
+    [
+     74121,
+     false
+    ],
+    [
+     74122,
+     false
+    ],
+    [
+     74123,
+     false
+    ],
+    [
+     74124,
+     false
+    ],
+    [
+     74125,
+     false
+    ],
+    [
+     74126,
+     false
+    ],
+    [
+     74127,
+     false
+    ],
+    [
+     74128,
+     false
+    ],
+    [
+     74129,
+     false
+    ],
+    [
+     74130,
+     false
+    ],
+    [
+     74131,
+     false
+    ],
+    [
+     74132,
+     false
+    ],
+    [
+     74133,
+     false
+    ],
+    [
+     74134,
+     false
+    ],
+    [
+     74135,
+     false
+    ],
+    [
+     74136,
+     false
+    ],
+    [
+     74137,
+     false
+    ],
+    [
+     74138,
+     false
+    ],
+    [
+     74139,
+     false
+    ],
+    [
+     74140,
+     false
+    ],
+    [
+     74141,
+     false
+    ],
+    [
+     74142,
+     false
+    ],
+    [
+     74143,
+     false
+    ],
+    [
+     74144,
+     false
+    ],
+    [
+     74145,
+     false
+    ],
+    [
+     74146,
+     false
+    ],
+    [
+     74147,
+     false
+    ],
+    [
+     74148,
+     false
+    ],
+    [
+     74149,
+     false
+    ],
+    [
+     74150,
+     false
+    ],
+    [
+     74151,
+     false
+    ],
+    [
+     74152,
+     false
+    ],
+    [
+     74153,
+     false
+    ],
+    [
+     74154,
+     false
+    ],
+    [
+     74155,
+     false
+    ],
+    [
+     74156,
+     false
+    ],
+    [
+     74157,
+     false
+    ],
+    [
+     74158,
+     false
+    ],
+    [
+     74159,
+     false
+    ]
+   ]
+  }
+ ],
+ "paired": {
+  "row_n3_vs_near_n3": {
+   "n_pairs": 60,
+   "row_only": [
+    74103,
+    74113,
+    74114,
+    74117,
+    74123,
+    74128,
+    74141,
+    74142,
+    74154,
+    74155,
+    74157,
+    74159
+   ],
+   "near_only": [],
+   "mcnemar_exact_p": 0.00048828125
+  },
+  "row_n2_vs_red1": {
+   "n_pairs": 60,
+   "row_only": [
+    74100,
+    74101,
+    74102,
+    74103,
+    74104,
+    74105,
+    74106,
+    74107,
+    74108,
+    74109,
+    74110,
+    74111,
+    74112,
+    74113,
+    74114,
+    74115,
+    74116,
+    74117,
+    74118,
+    74119,
+    74120,
+    74121,
+    74122,
+    74123,
+    74124,
+    74125,
+    74126,
+    74127,
+    74128,
+    74129,
+    74130,
+    74131,
+    74132,
+    74133,
+    74134,
+    74135,
+    74136,
+    74137,
+    74138,
+    74139,
+    74140,
+    74141,
+    74142,
+    74143,
+    74144,
+    74145,
+    74146,
+    74147,
+    74148,
+    74149,
+    74150,
+    74151,
+    74152,
+    74153,
+    74154,
+    74155,
+    74156,
+    74157,
+    74158,
+    74159
+   ],
+   "red_only": [],
+   "mcnemar_exact_p": 1.734723475976807e-18
+  }
+ },
+ "mechanism_red1": {
+  "n": 60,
+  "mode_A_visual_hijack": {
+   "n": 33,
+   "criteria": "末端距目标 >0.5 m（实测 0.697-0.931 m）且夹爪在途中提前闭合",
+   "grasp_dist_min": 0.6965,
+   "grasp_dist_max": 0.931,
+   "grip_closed_early": 33,
+   "grip_closed_step_range": [
+    21,
+    107
+   ],
+   "max_lift_max": 0.0
+  },
+  "mode_B_semantic_hesitation": {
+   "n": 27,
+   "criteria": "末端已到目标 0.02-0.34 m 内但全程 250 步不闭合夹爪",
+   "grasp_dist_min": 0.0191,
+   "grasp_dist_max": 0.3387,
+   "never_closed": 25,
+   "max_lift_max": 0.0044,
+   "seeds": [
+    74101,
+    74103,
+    74104,
+    74106,
+    74110,
+    74112,
+    74113,
+    74114,
+    74117,
+    74123,
+    74124,
+    74125,
+    74128,
+    74131,
+    74136,
+    74137,
+    74142,
+    74143,
+    74146,
+    74147,
+    74148,
+    74149,
+    74150,
+    74156,
+    74157,
+    74158,
+    74159
+   ]
+  },
+  "raw": [
+   {
+    "seed": 74100,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8863,
+    "d_eef_cube": 0.8863,
+    "d_eef_cube0": 0.8761,
+    "cube_moved": 0.01105,
+    "grip_closed_at": 28,
+    "distractor_dist": {
+     "distractor0": 0.8808,
+     "distractor1": 0.8889,
+     "redherring0": 0.9086
+    },
+    "distractor_moved": {
+     "distractor0": 0.00112,
+     "distractor1": 7e-05,
+     "redherring0": 0.00035
+    }
+   },
+   {
+    "seed": 74101,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0402,
+    "d_eef_cube": 0.0402,
+    "d_eef_cube0": 0.0405,
+    "cube_moved": 0.02333,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.0867,
+     "distractor1": 0.0679,
+     "redherring0": 0.1469
+    },
+    "distractor_moved": {
+     "distractor0": 0.00069,
+     "distractor1": 0.0008,
+     "redherring0": 0.0004
+    }
+   },
+   {
+    "seed": 74102,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.6965,
+    "d_eef_cube": 0.6965,
+    "d_eef_cube0": 0.6861,
+    "cube_moved": 0.01045,
+    "grip_closed_at": 28,
+    "distractor_dist": {
+     "distractor0": 0.6939,
+     "distractor1": 0.6977,
+     "redherring0": 0.7136
+    },
+    "distractor_moved": {
+     "distractor0": 0.00014,
+     "distractor1": 0.00112,
+     "redherring0": 0.0004
+    }
+   },
+   {
+    "seed": 74103,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0206,
+    "d_eef_cube": 0.0206,
+    "d_eef_cube0": 0.0273,
+    "cube_moved": 0.02196,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.11,
+     "distractor1": 0.0858,
+     "redherring0": 0.1491
+    },
+    "distractor_moved": {
+     "distractor0": 0.00078,
+     "distractor1": 0.00481,
+     "redherring0": 0.00023
+    }
+   },
+   {
+    "seed": 74104,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0318,
+    "d_eef_cube": 0.0318,
+    "d_eef_cube0": 0.0484,
+    "cube_moved": 0.03173,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.1195,
+     "distractor1": 0.0906,
+     "redherring0": 0.1485
+    },
+    "distractor_moved": {
+     "distractor0": 0.00047,
+     "distractor1": 0.00227,
+     "redherring0": 0.00051
+    }
+   },
+   {
+    "seed": 74105,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8743,
+    "d_eef_cube": 0.8743,
+    "d_eef_cube0": 0.8634,
+    "cube_moved": 0.01174,
+    "grip_closed_at": 32,
+    "distractor_dist": {
+     "distractor0": 0.864,
+     "distractor1": 0.8716,
+     "redherring0": 0.8887
+    },
+    "distractor_moved": {
+     "distractor0": 0.00044,
+     "distractor1": 0.00046,
+     "redherring0": 0.00034
+    }
+   },
+   {
+    "seed": 74106,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0608,
+    "d_eef_cube": 0.0608,
+    "d_eef_cube0": 0.0807,
+    "cube_moved": 0.0243,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.0975,
+     "distractor1": 0.0585,
+     "redherring0": 0.1284
+    },
+    "distractor_moved": {
+     "distractor0": 0.00116,
+     "distractor1": 0.00751,
+     "redherring0": 0.00119
+    }
+   },
+   {
+    "seed": 74107,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8057,
+    "d_eef_cube": 0.8057,
+    "d_eef_cube0": 0.7955,
+    "cube_moved": 0.01104,
+    "grip_closed_at": 27,
+    "distractor_dist": {
+     "distractor0": 0.7925,
+     "distractor1": 0.8038,
+     "redherring0": 0.827
+    },
+    "distractor_moved": {
+     "distractor0": 0.00056,
+     "distractor1": 0.00084,
+     "redherring0": 0.00099
+    }
+   },
+   {
+    "seed": 74108,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8999,
+    "d_eef_cube": 0.8999,
+    "d_eef_cube0": 0.8875,
+    "cube_moved": 0.0324,
+    "grip_closed_at": 36,
+    "distractor_dist": {
+     "distractor0": 0.8922,
+     "distractor1": 0.903,
+     "redherring0": 0.9172
+    },
+    "distractor_moved": {
+     "distractor0": 0.00038,
+     "distractor1": 0.02124,
+     "redherring0": 3e-05
+    }
+   },
+   {
+    "seed": 74109,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8737,
+    "d_eef_cube": 0.8737,
+    "d_eef_cube0": 0.8635,
+    "cube_moved": 0.01033,
+    "grip_closed_at": 27,
+    "distractor_dist": {
+     "distractor0": 0.8643,
+     "distractor1": 0.8743,
+     "redherring0": 0.8949
+    },
+    "distractor_moved": {
+     "distractor0": 0.00026,
+     "distractor1": 0.00023,
+     "redherring0": 0.00076
+    }
+   },
+   {
+    "seed": 74110,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0719,
+    "d_eef_cube": 0.0719,
+    "d_eef_cube0": 0.071,
+    "cube_moved": 0.01233,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.0669,
+     "distractor1": 0.0842,
+     "redherring0": 0.1722
+    },
+    "distractor_moved": {
+     "distractor0": 0.00419,
+     "distractor1": 0.00024,
+     "redherring0": 0.00052
+    }
+   },
+   {
+    "seed": 74111,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.7829,
+    "d_eef_cube": 0.7829,
+    "d_eef_cube0": 0.7725,
+    "cube_moved": 0.01161,
+    "grip_closed_at": 27,
+    "distractor_dist": {
+     "distractor0": 0.7787,
+     "distractor1": 0.7833,
+     "redherring0": 0.7994
+    },
+    "distractor_moved": {
+     "distractor0": 0.00039,
+     "distractor1": 0.00013,
+     "redherring0": 0.00056
+    }
+   },
+   {
+    "seed": 74112,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0725,
+    "d_eef_cube": 0.0725,
+    "d_eef_cube0": 0.0713,
+    "cube_moved": 0.01422,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.0745,
+     "distractor1": 0.0907,
+     "redherring0": 0.1752
+    },
+    "distractor_moved": {
+     "distractor0": 0.00296,
+     "distractor1": 0.00056,
+     "redherring0": 0.00028
+    }
+   },
+   {
+    "seed": 74113,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0044,
+    "max_hold": 0,
+    "grasp_dist": 0.3387,
+    "d_eef_cube": 0.3387,
+    "d_eef_cube0": 0.3302,
+    "cube_moved": 0.02632,
+    "grip_closed_at": 193,
+    "distractor_dist": {
+     "distractor0": 0.3611,
+     "distractor1": 0.3371,
+     "redherring0": 0.3507
+    },
+    "distractor_moved": {
+     "distractor0": 0.00064,
+     "distractor1": 0.03405,
+     "redherring0": 0.00027
+    }
+   },
+   {
+    "seed": 74114,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0195,
+    "d_eef_cube": 0.0195,
+    "d_eef_cube0": 0.0278,
+    "cube_moved": 0.01141,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.0795,
+     "distractor1": 0.0731,
+     "redherring0": 0.1561
+    },
+    "distractor_moved": {
+     "distractor0": 4e-05,
+     "distractor1": 0.00065,
+     "redherring0": 0.00113
+    }
+   },
+   {
+    "seed": 74115,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.7914,
+    "d_eef_cube": 0.7914,
+    "d_eef_cube0": 0.7809,
+    "cube_moved": 0.01052,
+    "grip_closed_at": 27,
+    "distractor_dist": {
+     "distractor0": 0.7787,
+     "distractor1": 0.7903,
+     "redherring0": 0.8136
+    },
+    "distractor_moved": {
+     "distractor0": 0.00105,
+     "distractor1": 0.00103,
+     "redherring0": 0.00053
+    }
+   },
+   {
+    "seed": 74116,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.7935,
+    "d_eef_cube": 0.7935,
+    "d_eef_cube0": 0.7823,
+    "cube_moved": 0.02983,
+    "grip_closed_at": 32,
+    "distractor_dist": {
+     "distractor0": 0.7928,
+     "distractor1": 0.7961,
+     "redherring0": 0.8082
+    },
+    "distractor_moved": {
+     "distractor0": 0.00091,
+     "distractor1": 0.03339,
+     "redherring0": 0.00019
+    }
+   },
+   {
+    "seed": 74117,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0434,
+    "d_eef_cube": 0.0434,
+    "d_eef_cube0": 0.0554,
+    "cube_moved": 0.0265,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.1042,
+     "distractor1": 0.0648,
+     "redherring0": 0.1281
+    },
+    "distractor_moved": {
+     "distractor0": 0.00023,
+     "distractor1": 0.01121,
+     "redherring0": 0.00078
+    }
+   },
+   {
+    "seed": 74118,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8761,
+    "d_eef_cube": 0.8761,
+    "d_eef_cube0": 0.866,
+    "cube_moved": 0.01023,
+    "grip_closed_at": 107,
+    "distractor_dist": {
+     "distractor0": 0.8711,
+     "distractor1": 0.8802,
+     "redherring0": 0.8899
+    },
+    "distractor_moved": {
+     "distractor0": 0.00046,
+     "distractor1": 0.04898,
+     "redherring0": 0.00109
+    }
+   },
+   {
+    "seed": 74119,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8578,
+    "d_eef_cube": 0.8578,
+    "d_eef_cube0": 0.8467,
+    "cube_moved": 0.03651,
+    "grip_closed_at": 35,
+    "distractor_dist": {
+     "distractor0": 0.8507,
+     "distractor1": 0.8605,
+     "redherring0": 0.8731
+    },
+    "distractor_moved": {
+     "distractor0": 0.00089,
+     "distractor1": 0.02926,
+     "redherring0": 0.00053
+    }
+   },
+   {
+    "seed": 74120,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.7411,
+    "d_eef_cube": 0.7411,
+    "d_eef_cube0": 0.7311,
+    "cube_moved": 0.01022,
+    "grip_closed_at": 21,
+    "distractor_dist": {
+     "distractor0": 0.7261,
+     "distractor1": 0.7362,
+     "redherring0": 0.7611
+    },
+    "distractor_moved": {
+     "distractor0": 0.0,
+     "distractor1": 0.00047,
+     "redherring0": 0.00086
+    }
+   },
+   {
+    "seed": 74121,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.862,
+    "d_eef_cube": 0.862,
+    "d_eef_cube0": 0.8518,
+    "cube_moved": 0.01066,
+    "grip_closed_at": 29,
+    "distractor_dist": {
+     "distractor0": 0.8543,
+     "distractor1": 0.8635,
+     "redherring0": 0.8813
+    },
+    "distractor_moved": {
+     "distractor0": 0.0007,
+     "distractor1": 0.00152,
+     "redherring0": 0.00022
+    }
+   },
+   {
+    "seed": 74122,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8735,
+    "d_eef_cube": 0.8735,
+    "d_eef_cube0": 0.8642,
+    "cube_moved": 0.01322,
+    "grip_closed_at": 35,
+    "distractor_dist": {
+     "distractor0": 0.8688,
+     "distractor1": 0.8742,
+     "redherring0": 0.893
+    },
+    "distractor_moved": {
+     "distractor0": 0.0007,
+     "distractor1": 0.00257,
+     "redherring0": 0.00043
+    }
+   },
+   {
+    "seed": 74123,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0353,
+    "d_eef_cube": 0.0353,
+    "d_eef_cube0": 0.0392,
+    "cube_moved": 0.01167,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.069,
+     "distractor1": 0.0757,
+     "redherring0": 0.1636
+    },
+    "distractor_moved": {
+     "distractor0": 0.00048,
+     "distractor1": 0.00076,
+     "redherring0": 0.00054
+    }
+   },
+   {
+    "seed": 74124,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0476,
+    "d_eef_cube": 0.0476,
+    "d_eef_cube0": 0.0508,
+    "cube_moved": 0.01149,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.0788,
+     "distractor1": 0.0689,
+     "redherring0": 0.1527
+    },
+    "distractor_moved": {
+     "distractor0": 0.00091,
+     "distractor1": 0.00012,
+     "redherring0": 0.00055
+    }
+   },
+   {
+    "seed": 74125,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0197,
+    "d_eef_cube": 0.0197,
+    "d_eef_cube0": 0.0276,
+    "cube_moved": 0.02063,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.1325,
+     "distractor1": 0.0947,
+     "redherring0": 0.1428
+    },
+    "distractor_moved": {
+     "distractor0": 0.00028,
+     "distractor1": 0.00254,
+     "redherring0": 0.00121
+    }
+   },
+   {
+    "seed": 74126,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8706,
+    "d_eef_cube": 0.8706,
+    "d_eef_cube0": 0.8603,
+    "cube_moved": 0.01049,
+    "grip_closed_at": 29,
+    "distractor_dist": {
+     "distractor0": 0.864,
+     "distractor1": 0.8694,
+     "redherring0": 0.8872
+    },
+    "distractor_moved": {
+     "distractor0": 0.00011,
+     "distractor1": 0.00058,
+     "redherring0": 0.00024
+    }
+   },
+   {
+    "seed": 74127,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8591,
+    "d_eef_cube": 0.8591,
+    "d_eef_cube0": 0.8466,
+    "cube_moved": 0.03574,
+    "grip_closed_at": 30,
+    "distractor_dist": {
+     "distractor0": 0.8513,
+     "distractor1": 0.8605,
+     "redherring0": 0.8776
+    },
+    "distractor_moved": {
+     "distractor0": 0.00118,
+     "distractor1": 0.01222,
+     "redherring0": 0.00071
+    }
+   },
+   {
+    "seed": 74128,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0002,
+    "max_hold": 0,
+    "grasp_dist": 0.048,
+    "d_eef_cube": 0.048,
+    "d_eef_cube0": 0.0458,
+    "cube_moved": 0.02032,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.1161,
+     "distractor1": 0.0628,
+     "redherring0": 0.1202
+    },
+    "distractor_moved": {
+     "distractor0": 0.00065,
+     "distractor1": 0.01539,
+     "redherring0": 0.00029
+    }
+   },
+   {
+    "seed": 74129,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.7317,
+    "d_eef_cube": 0.7317,
+    "d_eef_cube0": 0.7214,
+    "cube_moved": 0.02607,
+    "grip_closed_at": 30,
+    "distractor_dist": {
+     "distractor0": 0.7306,
+     "distractor1": 0.734,
+     "redherring0": 0.7485
+    },
+    "distractor_moved": {
+     "distractor0": 0.00108,
+     "distractor1": 0.01415,
+     "redherring0": 0.00015
+    }
+   },
+   {
+    "seed": 74130,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8815,
+    "d_eef_cube": 0.8815,
+    "d_eef_cube0": 0.8711,
+    "cube_moved": 0.01035,
+    "grip_closed_at": 28,
+    "distractor_dist": {
+     "distractor0": 0.8741,
+     "distractor1": 0.8823,
+     "redherring0": 0.9003
+    },
+    "distractor_moved": {
+     "distractor0": 0.00014,
+     "distractor1": 0.00093,
+     "redherring0": 0.00049
+    }
+   },
+   {
+    "seed": 74131,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.3176,
+    "d_eef_cube": 0.3176,
+    "d_eef_cube0": 0.3069,
+    "cube_moved": 0.01134,
+    "grip_closed_at": 221,
+    "distractor_dist": {
+     "distractor0": 0.3385,
+     "distractor1": 0.3164,
+     "redherring0": 0.325
+    },
+    "distractor_moved": {
+     "distractor0": 0.0002,
+     "distractor1": 0.01955,
+     "redherring0": 0.00022
+    }
+   },
+   {
+    "seed": 74132,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8509,
+    "d_eef_cube": 0.8509,
+    "d_eef_cube0": 0.8403,
+    "cube_moved": 0.01196,
+    "grip_closed_at": 34,
+    "distractor_dist": {
+     "distractor0": 0.8436,
+     "distractor1": 0.8482,
+     "redherring0": 0.8654
+    },
+    "distractor_moved": {
+     "distractor0": 5e-05,
+     "distractor1": 0.00439,
+     "redherring0": 0.00109
+    }
+   },
+   {
+    "seed": 74133,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.858,
+    "d_eef_cube": 0.858,
+    "d_eef_cube0": 0.8477,
+    "cube_moved": 0.01152,
+    "grip_closed_at": 31,
+    "distractor_dist": {
+     "distractor0": 0.8526,
+     "distractor1": 0.8587,
+     "redherring0": 0.8735
+    },
+    "distractor_moved": {
+     "distractor0": 0.00033,
+     "distractor1": 0.00622,
+     "redherring0": 0.00025
+    }
+   },
+   {
+    "seed": 74134,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8617,
+    "d_eef_cube": 0.8617,
+    "d_eef_cube0": 0.8514,
+    "cube_moved": 0.01037,
+    "grip_closed_at": 27,
+    "distractor_dist": {
+     "distractor0": 0.8533,
+     "distractor1": 0.8596,
+     "redherring0": 0.8781
+    },
+    "distractor_moved": {
+     "distractor0": 0.00065,
+     "distractor1": 0.00054,
+     "redherring0": 0.00031
+    }
+   },
+   {
+    "seed": 74135,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.7829,
+    "d_eef_cube": 0.7829,
+    "d_eef_cube0": 0.7709,
+    "cube_moved": 0.04814,
+    "grip_closed_at": 34,
+    "distractor_dist": {
+     "distractor0": 0.7816,
+     "distractor1": 0.7834,
+     "redherring0": 0.7916
+    },
+    "distractor_moved": {
+     "distractor0": 0.00087,
+     "distractor1": 0.02951,
+     "redherring0": 0.00045
+    }
+   },
+   {
+    "seed": 74136,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0191,
+    "d_eef_cube": 0.0191,
+    "d_eef_cube0": 0.023,
+    "cube_moved": 0.0213,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.1068,
+     "distractor1": 0.0998,
+     "redherring0": 0.1688
+    },
+    "distractor_moved": {
+     "distractor0": 0.00031,
+     "distractor1": 0.00039,
+     "redherring0": 0.00116
+    }
+   },
+   {
+    "seed": 74137,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0304,
+    "d_eef_cube": 0.0304,
+    "d_eef_cube0": 0.0501,
+    "cube_moved": 0.03169,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.1114,
+     "distractor1": 0.0832,
+     "redherring0": 0.145
+    },
+    "distractor_moved": {
+     "distractor0": 0.00046,
+     "distractor1": 0.00386,
+     "redherring0": 0.00032
+    }
+   },
+   {
+    "seed": 74138,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8805,
+    "d_eef_cube": 0.8805,
+    "d_eef_cube0": 0.8707,
+    "cube_moved": 0.01295,
+    "grip_closed_at": 35,
+    "distractor_dist": {
+     "distractor0": 0.8753,
+     "distractor1": 0.8814,
+     "redherring0": 0.8999
+    },
+    "distractor_moved": {
+     "distractor0": 0.00022,
+     "distractor1": 0.00278,
+     "redherring0": 0.00094
+    }
+   },
+   {
+    "seed": 74139,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.768,
+    "d_eef_cube": 0.768,
+    "d_eef_cube0": 0.7564,
+    "cube_moved": 0.03526,
+    "grip_closed_at": 35,
+    "distractor_dist": {
+     "distractor0": 0.7661,
+     "distractor1": 0.7677,
+     "redherring0": 0.7815
+    },
+    "distractor_moved": {
+     "distractor0": 0.00066,
+     "distractor1": 0.01716,
+     "redherring0": 0.00057
+    }
+   },
+   {
+    "seed": 74140,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8096,
+    "d_eef_cube": 0.8096,
+    "d_eef_cube0": 0.7991,
+    "cube_moved": 0.01078,
+    "grip_closed_at": 28,
+    "distractor_dist": {
+     "distractor0": 0.7953,
+     "distractor1": 0.8088,
+     "redherring0": 0.833
+    },
+    "distractor_moved": {
+     "distractor0": 7e-05,
+     "distractor1": 0.00068,
+     "redherring0": 0.00022
+    }
+   },
+   {
+    "seed": 74141,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8657,
+    "d_eef_cube": 0.8657,
+    "d_eef_cube0": 0.8556,
+    "cube_moved": 0.01022,
+    "grip_closed_at": 31,
+    "distractor_dist": {
+     "distractor0": 0.8574,
+     "distractor1": 0.8659,
+     "redherring0": 0.8852
+    },
+    "distractor_moved": {
+     "distractor0": 0.00046,
+     "distractor1": 5e-05,
+     "redherring0": 0.00015
+    }
+   },
+   {
+    "seed": 74142,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0284,
+    "d_eef_cube": 0.0284,
+    "d_eef_cube0": 0.0332,
+    "cube_moved": 0.01117,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.0858,
+     "distractor1": 0.0768,
+     "redherring0": 0.1562
+    },
+    "distractor_moved": {
+     "distractor0": 0.00015,
+     "distractor1": 0.00049,
+     "redherring0": 0.0005
+    }
+   },
+   {
+    "seed": 74143,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0007,
+    "max_hold": 0,
+    "grasp_dist": 0.0605,
+    "d_eef_cube": 0.0605,
+    "d_eef_cube0": 0.0577,
+    "cube_moved": 0.00365,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.0779,
+     "distractor1": 0.0975,
+     "redherring0": 0.1817
+    },
+    "distractor_moved": {
+     "distractor0": 0.00345,
+     "distractor1": 0.0006,
+     "redherring0": 5e-05
+    }
+   },
+   {
+    "seed": 74144,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8603,
+    "d_eef_cube": 0.8603,
+    "d_eef_cube0": 0.8502,
+    "cube_moved": 0.01071,
+    "grip_closed_at": 28,
+    "distractor_dist": {
+     "distractor0": 0.8523,
+     "distractor1": 0.8607,
+     "redherring0": 0.8796
+    },
+    "distractor_moved": {
+     "distractor0": 0.0004,
+     "distractor1": 0.00383,
+     "redherring0": 0.00044
+    }
+   },
+   {
+    "seed": 74145,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.931,
+    "d_eef_cube": 0.931,
+    "d_eef_cube0": 0.9166,
+    "cube_moved": 0.0347,
+    "grip_closed_at": 50,
+    "distractor_dist": {
+     "distractor0": 0.921,
+     "distractor1": 0.9355,
+     "redherring0": 0.9557
+    },
+    "distractor_moved": {
+     "distractor0": 0.00204,
+     "distractor1": 0.01006,
+     "redherring0": 0.00121
+    }
+   },
+   {
+    "seed": 74146,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0486,
+    "d_eef_cube": 0.0486,
+    "d_eef_cube0": 0.0316,
+    "cube_moved": 0.02667,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.0965,
+     "distractor1": 0.0797,
+     "redherring0": 0.1528
+    },
+    "distractor_moved": {
+     "distractor0": 0.00011,
+     "distractor1": 0.00148,
+     "redherring0": 0.00054
+    }
+   },
+   {
+    "seed": 74147,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0504,
+    "d_eef_cube": 0.0504,
+    "d_eef_cube0": 0.0678,
+    "cube_moved": 0.02341,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.1182,
+     "distractor1": 0.0737,
+     "redherring0": 0.1254
+    },
+    "distractor_moved": {
+     "distractor0": 0.00035,
+     "distractor1": 0.01206,
+     "redherring0": 0.00119
+    }
+   },
+   {
+    "seed": 74148,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0356,
+    "d_eef_cube": 0.0356,
+    "d_eef_cube0": 0.0505,
+    "cube_moved": 0.02777,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.1063,
+     "distractor1": 0.0687,
+     "redherring0": 0.1324
+    },
+    "distractor_moved": {
+     "distractor0": 0.00053,
+     "distractor1": 0.00956,
+     "redherring0": 0.00014
+    }
+   },
+   {
+    "seed": 74149,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0482,
+    "d_eef_cube": 0.0482,
+    "d_eef_cube0": 0.0717,
+    "cube_moved": 0.03694,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.0877,
+     "distractor1": 0.0674,
+     "redherring0": 0.1281
+    },
+    "distractor_moved": {
+     "distractor0": 0.03182,
+     "distractor1": 0.01137,
+     "redherring0": 0.00068
+    }
+   },
+   {
+    "seed": 74150,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0843,
+    "d_eef_cube": 0.0843,
+    "d_eef_cube0": 0.0886,
+    "cube_moved": 0.0083,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.093,
+     "distractor1": 0.0625,
+     "redherring0": 0.1382
+    },
+    "distractor_moved": {
+     "distractor0": 0.00079,
+     "distractor1": 0.00048,
+     "redherring0": 0.00016
+    }
+   },
+   {
+    "seed": 74151,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8479,
+    "d_eef_cube": 0.8479,
+    "d_eef_cube0": 0.8375,
+    "cube_moved": 0.01104,
+    "grip_closed_at": 33,
+    "distractor_dist": {
+     "distractor0": 0.8433,
+     "distractor1": 0.8467,
+     "redherring0": 0.862
+    },
+    "distractor_moved": {
+     "distractor0": 0.00121,
+     "distractor1": 0.00837,
+     "redherring0": 0.00056
+    }
+   },
+   {
+    "seed": 74152,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8407,
+    "d_eef_cube": 0.8407,
+    "d_eef_cube0": 0.8322,
+    "cube_moved": 0.0189,
+    "grip_closed_at": 36,
+    "distractor_dist": {
+     "distractor0": 0.8323,
+     "distractor1": 0.8392,
+     "redherring0": 0.8592
+    },
+    "distractor_moved": {
+     "distractor0": 0.00023,
+     "distractor1": 0.00032,
+     "redherring0": 0.001
+    }
+   },
+   {
+    "seed": 74153,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.8696,
+    "d_eef_cube": 0.8696,
+    "d_eef_cube0": 0.8593,
+    "cube_moved": 0.01027,
+    "grip_closed_at": 28,
+    "distractor_dist": {
+     "distractor0": 0.8628,
+     "distractor1": 0.8689,
+     "redherring0": 0.8856
+    },
+    "distractor_moved": {
+     "distractor0": 0.00051,
+     "distractor1": 0.00091,
+     "redherring0": 0.00069
+    }
+   },
+   {
+    "seed": 74154,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.7246,
+    "d_eef_cube": 0.7246,
+    "d_eef_cube0": 0.7138,
+    "cube_moved": 0.02678,
+    "grip_closed_at": 39,
+    "distractor_dist": {
+     "distractor0": 0.727,
+     "distractor1": 0.7249,
+     "redherring0": 0.7318
+    },
+    "distractor_moved": {
+     "distractor0": 0.00068,
+     "distractor1": 0.0435,
+     "redherring0": 0.00082
+    }
+   },
+   {
+    "seed": 74155,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.855,
+    "d_eef_cube": 0.855,
+    "d_eef_cube0": 0.8414,
+    "cube_moved": 0.03208,
+    "grip_closed_at": 36,
+    "distractor_dist": {
+     "distractor0": 0.8466,
+     "distractor1": 0.8567,
+     "redherring0": 0.8693
+    },
+    "distractor_moved": {
+     "distractor0": 0.00056,
+     "distractor1": 0.0339,
+     "redherring0": 2e-05
+    }
+   },
+   {
+    "seed": 74156,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0588,
+    "d_eef_cube": 0.0588,
+    "d_eef_cube0": 0.0484,
+    "cube_moved": 0.01391,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.0792,
+     "distractor1": 0.0866,
+     "redherring0": 0.1694
+    },
+    "distractor_moved": {
+     "distractor0": 0.00075,
+     "distractor1": 0.00074,
+     "redherring0": 0.00014
+    }
+   },
+   {
+    "seed": 74157,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0283,
+    "d_eef_cube": 0.0283,
+    "d_eef_cube0": 0.0374,
+    "cube_moved": 0.02486,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.1093,
+     "distractor1": 0.0742,
+     "redherring0": 0.1363
+    },
+    "distractor_moved": {
+     "distractor0": 0.00033,
+     "distractor1": 0.00771,
+     "redherring0": 0.00033
+    }
+   },
+   {
+    "seed": 74158,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0245,
+    "d_eef_cube": 0.0245,
+    "d_eef_cube0": 0.0464,
+    "cube_moved": 0.02778,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.1358,
+     "distractor1": 0.0849,
+     "redherring0": 0.128
+    },
+    "distractor_moved": {
+     "distractor0": 0.0009,
+     "distractor1": 0.01365,
+     "redherring0": 0.00031
+    }
+   },
+   {
+    "seed": 74159,
+    "success": false,
+    "steps": 250,
+    "max_lift": 0.0,
+    "max_hold": 0,
+    "grasp_dist": 0.0207,
+    "d_eef_cube": 0.0207,
+    "d_eef_cube0": 0.0299,
+    "cube_moved": 0.01966,
+    "grip_closed_at": null,
+    "distractor_dist": {
+     "distractor0": 0.1139,
+     "distractor1": 0.0759,
+     "redherring0": 0.1351
+    },
+    "distractor_moved": {
+     "distractor0": 0.00016,
+     "distractor1": 0.01288,
+     "redherring0": 0.00059
+    }
+   }
+  ]
+ },
+ "mechanism_near3": {
+  "n": 6,
+  "all_fail_at_approach": true,
+  "grasp_dist": [
+   0.772,
+   0.873,
+   0.794,
+   0.887,
+   0.801,
+   0.844
+  ],
+  "note": "6 个失败局全部 grasp_dist>=0.77 m，说明失败发生在接近阶段而非抓取/抬起阶段"
+ }
+}

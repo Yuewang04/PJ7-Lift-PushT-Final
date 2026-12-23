@@ -1,0 +1,645 @@
+{
+  "config": {
+    "shape": "rect",
+    "seed0": 72100,
+    "n": 30,
+    "shape_scale": 1.03,
+    "axis_th": 0.85,
+    "rot_steps": 18,
+    "rot_a5": 0.5,
+    "rule": "首帧 agentview 颜色mask PCA |axis_x|>th -> 预旋转 rot_steps*a5; 到位后 a6=+1 latch",
+    "note": "纯视觉触发, 不读物体真值 yaw"
+  },
+  "summaries": {
+    "n_episodes": 30,
+    "n_success": 17,
+    "success_rate": 0.5667,
+    "n_pre_rotated": 13,
+    "success_steps_mean": 46.0
+  },
+  "rollouts": [
+    {
+      "seed": 72100,
+      "success": true,
+      "steps": 47,
+      "locked_pose": [
+        0.020845,
+        0.012491,
+        0.83,
+        -1.415756
+      ],
+      "visual_axx": 0.158,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2096,
+      "max_hold": 10,
+      "final_gripper_width": 0.0298,
+      "final_grasp_dist": 0.0212,
+      "failure": "success"
+    },
+    {
+      "seed": 72101,
+      "success": false,
+      "steps": 250,
+      "locked_pose": [
+        0.007799,
+        0.018211,
+        0.819784,
+        -0.378916
+      ],
+      "visual_axx": 0.908,
+      "pre_rotated": true,
+      "rot_info": {
+        "axx": 0.908,
+        "steps": 18,
+        "a5": 0.5
+      },
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.0799,
+      "final_grasp_dist": 0.3901,
+      "failure": "抓空/未抓取"
+    },
+    {
+      "seed": 72102,
+      "success": false,
+      "steps": 250,
+      "locked_pose": [
+        0.018692,
+        0.020373,
+        0.819784,
+        -0.251031
+      ],
+      "visual_axx": 0.993,
+      "pre_rotated": true,
+      "rot_info": {
+        "axx": 0.993,
+        "steps": 18,
+        "a5": 0.5
+      },
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.0693,
+      "final_grasp_dist": 0.0996,
+      "failure": "抓空/未抓取"
+    },
+    {
+      "seed": 72103,
+      "success": true,
+      "steps": 44,
+      "locked_pose": [
+        5.1e-05,
+        0.002178,
+        0.83,
+        1.820255
+      ],
+      "visual_axx": 0.291,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2121,
+      "max_hold": 10,
+      "final_gripper_width": 0.0307,
+      "final_grasp_dist": 0.0153,
+      "failure": "success"
+    },
+    {
+      "seed": 72104,
+      "success": true,
+      "steps": 48,
+      "locked_pose": [
+        0.017448,
+        -0.001327,
+        0.83,
+        2.493166
+      ],
+      "visual_axx": 0.828,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2123,
+      "max_hold": 10,
+      "final_gripper_width": 0.0427,
+      "final_grasp_dist": 0.0211,
+      "failure": "success"
+    },
+    {
+      "seed": 72105,
+      "success": true,
+      "steps": 48,
+      "locked_pose": [
+        0.021043,
+        0.001266,
+        0.83,
+        -0.637018
+      ],
+      "visual_axx": 0.727,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2132,
+      "max_hold": 10,
+      "final_gripper_width": 0.0437,
+      "final_grasp_dist": 0.0206,
+      "failure": "success"
+    },
+    {
+      "seed": 72106,
+      "success": true,
+      "steps": 43,
+      "locked_pose": [
+        0.015024,
+        -0.023671,
+        0.83,
+        0.67327
+      ],
+      "visual_axx": 0.641,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2127,
+      "max_hold": 10,
+      "final_gripper_width": 0.0355,
+      "final_grasp_dist": 0.0287,
+      "failure": "success"
+    },
+    {
+      "seed": 72107,
+      "success": true,
+      "steps": 46,
+      "locked_pose": [
+        0.018286,
+        -0.024386,
+        0.83,
+        0.893144
+      ],
+      "visual_axx": 0.632,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2109,
+      "max_hold": 10,
+      "final_gripper_width": 0.0456,
+      "final_grasp_dist": 0.0145,
+      "failure": "success"
+    },
+    {
+      "seed": 72108,
+      "success": true,
+      "steps": 45,
+      "locked_pose": [
+        0.003705,
+        0.010934,
+        0.83,
+        -1.801705
+      ],
+      "visual_axx": 0.225,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2084,
+      "max_hold": 10,
+      "final_gripper_width": 0.0314,
+      "final_grasp_dist": 0.0192,
+      "failure": "success"
+    },
+    {
+      "seed": 72109,
+      "success": false,
+      "steps": 250,
+      "locked_pose": [
+        0.004942,
+        0.020438,
+        0.819784,
+        -2.706847
+      ],
+      "visual_axx": 0.939,
+      "pre_rotated": true,
+      "rot_info": {
+        "axx": 0.939,
+        "steps": 18,
+        "a5": 0.5
+      },
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.0717,
+      "final_grasp_dist": 0.134,
+      "failure": "抓空/未抓取"
+    },
+    {
+      "seed": 72110,
+      "success": false,
+      "steps": 250,
+      "locked_pose": [
+        -0.014408,
+        -0.006589,
+        0.819784,
+        2.967928
+      ],
+      "visual_axx": 0.999,
+      "pre_rotated": true,
+      "rot_info": {
+        "axx": 0.999,
+        "steps": 18,
+        "a5": 0.5
+      },
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.08,
+      "final_grasp_dist": 0.0969,
+      "failure": "抓空/未抓取"
+    },
+    {
+      "seed": 72111,
+      "success": false,
+      "steps": 250,
+      "locked_pose": [
+        0.008512,
+        -0.016441,
+        0.819784,
+        -2.8087
+      ],
+      "visual_axx": 0.95,
+      "pre_rotated": true,
+      "rot_info": {
+        "axx": 0.95,
+        "steps": 18,
+        "a5": 0.5
+      },
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.0724,
+      "final_grasp_dist": 0.0822,
+      "failure": "抓空/未抓取"
+    },
+    {
+      "seed": 72112,
+      "success": true,
+      "steps": 47,
+      "locked_pose": [
+        0.01632,
+        0.024654,
+        0.83,
+        -1.790838
+      ],
+      "visual_axx": 0.241,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2086,
+      "max_hold": 10,
+      "final_gripper_width": 0.0316,
+      "final_grasp_dist": 0.0229,
+      "failure": "success"
+    },
+    {
+      "seed": 72113,
+      "success": true,
+      "steps": 44,
+      "locked_pose": [
+        -0.004676,
+        -0.02084,
+        0.83,
+        2.304196
+      ],
+      "visual_axx": 0.687,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2122,
+      "max_hold": 10,
+      "final_gripper_width": 0.0387,
+      "final_grasp_dist": 0.0225,
+      "failure": "success"
+    },
+    {
+      "seed": 72114,
+      "success": true,
+      "steps": 41,
+      "locked_pose": [
+        -0.01674,
+        -0.008599,
+        0.83,
+        1.593336
+      ],
+      "visual_axx": 0.021,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2161,
+      "max_hold": 10,
+      "final_gripper_width": 0.0307,
+      "final_grasp_dist": 0.0223,
+      "failure": "success"
+    },
+    {
+      "seed": 72115,
+      "success": true,
+      "steps": 45,
+      "locked_pose": [
+        -0.004401,
+        0.011868,
+        0.83,
+        -1.27057
+      ],
+      "visual_axx": 0.265,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2139,
+      "max_hold": 10,
+      "final_gripper_width": 0.0332,
+      "final_grasp_dist": 0.0171,
+      "failure": "success"
+    },
+    {
+      "seed": 72116,
+      "success": false,
+      "steps": 250,
+      "locked_pose": [
+        0.007008,
+        0.008595,
+        0.819784,
+        -0.415735
+      ],
+      "visual_axx": 0.94,
+      "pre_rotated": true,
+      "rot_info": {
+        "axx": 0.94,
+        "steps": 18,
+        "a5": 0.5
+      },
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.08,
+      "final_grasp_dist": 0.1235,
+      "failure": "抓空/未抓取"
+    },
+    {
+      "seed": 72117,
+      "success": false,
+      "steps": 250,
+      "locked_pose": [
+        0.008472,
+        0.020462,
+        0.819784,
+        -2.738517
+      ],
+      "visual_axx": 0.953,
+      "pre_rotated": true,
+      "rot_info": {
+        "axx": 0.953,
+        "steps": 18,
+        "a5": 0.5
+      },
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.08,
+      "final_grasp_dist": 0.3765,
+      "failure": "抓空/未抓取"
+    },
+    {
+      "seed": 72118,
+      "success": false,
+      "steps": 250,
+      "locked_pose": [
+        -0.019471,
+        0.014085,
+        0.819784,
+        -2.970742
+      ],
+      "visual_axx": 0.962,
+      "pre_rotated": true,
+      "rot_info": {
+        "axx": 0.962,
+        "steps": 18,
+        "a5": 0.5
+      },
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.0731,
+      "final_grasp_dist": 0.1628,
+      "failure": "抓空/未抓取"
+    },
+    {
+      "seed": 72119,
+      "success": true,
+      "steps": 44,
+      "locked_pose": [
+        -0.017613,
+        0.015471,
+        0.83,
+        -0.639619
+      ],
+      "visual_axx": 0.825,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2126,
+      "max_hold": 10,
+      "final_gripper_width": 0.0443,
+      "final_grasp_dist": 0.0202,
+      "failure": "success"
+    },
+    {
+      "seed": 72120,
+      "success": true,
+      "steps": 43,
+      "locked_pose": [
+        0.003561,
+        -0.014797,
+        0.83,
+        -1.145753
+      ],
+      "visual_axx": 0.402,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.211,
+      "max_hold": 10,
+      "final_gripper_width": 0.0367,
+      "final_grasp_dist": 0.0123,
+      "failure": "success"
+    },
+    {
+      "seed": 72121,
+      "success": true,
+      "steps": 43,
+      "locked_pose": [
+        0.000849,
+        -0.011106,
+        0.83,
+        1.779564
+      ],
+      "visual_axx": 0.235,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2118,
+      "max_hold": 10,
+      "final_gripper_width": 0.0325,
+      "final_grasp_dist": 0.0162,
+      "failure": "success"
+    },
+    {
+      "seed": 72122,
+      "success": false,
+      "steps": 250,
+      "locked_pose": [
+        -0.000979,
+        -0.019532,
+        0.819784,
+        -2.952887
+      ],
+      "visual_axx": 0.938,
+      "pre_rotated": true,
+      "rot_info": {
+        "axx": 0.938,
+        "steps": 18,
+        "a5": 0.5
+      },
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.0728,
+      "final_grasp_dist": 0.0308,
+      "failure": "抓空/未抓取"
+    },
+    {
+      "seed": 72123,
+      "success": false,
+      "steps": 250,
+      "locked_pose": [
+        -0.011321,
+        0.021774,
+        0.819784,
+        3.036177
+      ],
+      "visual_axx": 0.882,
+      "pre_rotated": true,
+      "rot_info": {
+        "axx": 0.882,
+        "steps": 18,
+        "a5": 0.5
+      },
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.08,
+      "final_grasp_dist": 0.3748,
+      "failure": "抓空/未抓取"
+    },
+    {
+      "seed": 72124,
+      "success": true,
+      "steps": 45,
+      "locked_pose": [
+        0.023877,
+        0.008012,
+        0.83,
+        -1.750457
+      ],
+      "visual_axx": 0.145,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2093,
+      "max_hold": 10,
+      "final_gripper_width": 0.0304,
+      "final_grasp_dist": 0.0242,
+      "failure": "success"
+    },
+    {
+      "seed": 72125,
+      "success": false,
+      "steps": 250,
+      "locked_pose": [
+        0.020452,
+        0.01248,
+        0.819784,
+        -0.40391
+      ],
+      "visual_axx": 0.94,
+      "pre_rotated": true,
+      "rot_info": {
+        "axx": 0.94,
+        "steps": 18,
+        "a5": 0.5
+      },
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.0743,
+      "final_grasp_dist": 0.0867,
+      "failure": "抓空/未抓取"
+    },
+    {
+      "seed": 72126,
+      "success": true,
+      "steps": 45,
+      "locked_pose": [
+        -0.007564,
+        0.019689,
+        0.83,
+        1.092682
+      ],
+      "visual_axx": 0.472,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2124,
+      "max_hold": 10,
+      "final_gripper_width": 0.0346,
+      "final_grasp_dist": 0.0148,
+      "failure": "success"
+    },
+    {
+      "seed": 72127,
+      "success": false,
+      "steps": 250,
+      "locked_pose": [
+        0.015564,
+        0.01402,
+        0.819784,
+        2.903061
+      ],
+      "visual_axx": 0.968,
+      "pre_rotated": true,
+      "rot_info": {
+        "axx": 0.968,
+        "steps": 18,
+        "a5": 0.5
+      },
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.08,
+      "final_grasp_dist": 0.1229,
+      "failure": "抓空/未抓取"
+    },
+    {
+      "seed": 72128,
+      "success": true,
+      "steps": 64,
+      "locked_pose": [
+        -0.019162,
+        0.014991,
+        0.83,
+        -2.311602
+      ],
+      "visual_axx": 0.618,
+      "pre_rotated": false,
+      "rot_info": null,
+      "max_lift": 0.2113,
+      "max_hold": 10,
+      "final_gripper_width": 0.0461,
+      "final_grasp_dist": 0.0163,
+      "failure": "success"
+    },
+    {
+      "seed": 72129,
+      "success": false,
+      "steps": 250,
+      "locked_pose": [
+        0.022974,
+        -0.008819,
+        0.819784,
+        0.599405
+      ],
+      "visual_axx": 0.857,
+      "pre_rotated": true,
+      "rot_info": {
+        "axx": 0.857,
+        "steps": 18,
+        "a5": 0.5
+      },
+      "max_lift": 0.0,
+      "max_hold": 0,
+      "final_gripper_width": 0.08,
+      "final_grasp_dist": 0.121,
+      "failure": "抓空/未抓取"
+    }
+  ],
+  "elapsed_sec": 36.54
+}

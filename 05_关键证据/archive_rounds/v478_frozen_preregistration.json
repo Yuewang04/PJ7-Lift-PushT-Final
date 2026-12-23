@@ -1,0 +1,135 @@
+{
+  "round": "v478",
+  "kind": "PushT closed-loop servo demonstration (data-layer axis) -> 20/20 attempt",
+  "single_dof": "teacher demo servo params baked into pool: gain_hold=1.0, gain_recover=2.2, servo_clip=0.35, settle=12; n=120 demos, seed0=7000. No inference-side intervention.",
+  "diagnosis": "teacher demos have ||a[:6]|| mean 1.384 at cov>=0.85 vs 1.270 below; open-loop stage2 keeps pushing after entry -> student learns 'push after entry' -> seed 10005 enters cov .90 then spike pushes out, falls .8335, hold resets, 250 steps exhausted.",
+  "locked_sources": {
+    "demo_pool": {
+      "path": "results/v478/pusht_demos_closeloop120_v2.hdf5",
+      "sha256": "f654c88d7f1ea9b576a3659425c1a885a9aaaa7256a8021a67bf90b78df1c291"
+    },
+    "demo_pool_meta": {
+      "path": "results/v478/pusht_demos_closeloop120_v2_meta.json",
+      "sha256": "78cfc44437ed1abb472f026656959802dcb31999998d7a2626c7da1eafc86417"
+    },
+    "train_script": {
+      "path": "scripts_v454/train_pusht_avtemp.py",
+      "sha256": "ea83dfc604e4397e5cf6b22fb89d6f3e64080fcfab20d92c386a8de98a67a270"
+    },
+    "eval_script": {
+      "path": "scripts_v454/eval_pusht_avtemp.py",
+      "sha256": "18fa8d18fc4ee6d02e41abcd18460105e7f923ecfe392aecb7d4e8c769b84e6e"
+    },
+    "act_model": {
+      "path": "scripts/act_model.py",
+      "sha256": "db35a3b676309c66f30150c80c13e658cbceb7a1b0eff63f4f5c526909d0fa92"
+    },
+    "common_single": {
+      "path": "single_env_rebuild/common_single.py",
+      "sha256": "f1a4f85c382d4bc8d5fc11e915e319f10c92fdaee708a030fdb860a46684246d"
+    },
+    "collect_script": {
+      "path": "scripts_v454/v478_collect_closeloop.py",
+      "sha256": "b42e4c106c5eab4c3569ee206a5dab10170ae4f493699bf6290993ab6bde1f31"
+    }
+  },
+  "fixed": {
+    "arch": "agentview temporal H=2, 6ch [av_{t-1}, av_t]; ACT+VAE, state_cal3",
+    "train_steps": 48000,
+    "n_demos": 120,
+    "batch": 32,
+    "lr": 0.0003,
+    "kl_weight": 0.01,
+    "chunk_len": 32,
+    "replan_eval": 1,
+    "success_predicate": "cov>=0.85 AND dist<=0.025 AND ang<=0.25 AND hold>=10, max_steps=250",
+    "state_input": "proprio only (no teacher cube_pos at student eval)"
+  },
+  "arms": [
+    {
+      "tag": "CLOSED_s1111",
+      "ckpt": "results/v478/v478_closeloop_s1111_48k.pt",
+      "seed": 1111
+    },
+    {
+      "tag": "CLOSED_s2222",
+      "ckpt": "results/v478/v478_closeloop_s2222_48k.pt",
+      "seed": 2222
+    },
+    {
+      "tag": "ANCHOR_v448",
+      "ckpt": "final_submission/03_代码与复现/single_env_rebuild/act_pusht_v448_temp2_48k_h2.pt",
+      "anchor": true
+    },
+    {
+      "tag": "ANCHOR_v455",
+      "ckpt": "results/v455/pusht_cam_s2222.pt",
+      "anchor": true
+    }
+  ],
+  "dev": {
+    "seeds": [
+      59600800,
+      59600801,
+      59600802,
+      59600803,
+      59600804,
+      59600805,
+      59600806,
+      59600807,
+      59600808,
+      59600809,
+      59600810,
+      59600811,
+      59600812,
+      59600813,
+      59600814,
+      59600815,
+      59600816,
+      59600817,
+      59600818,
+      59600819,
+      59600820,
+      59600821,
+      59600822,
+      59600823,
+      59600824,
+      59600825,
+      59600826,
+      59600827,
+      59600828,
+      59600829,
+      59600830,
+      59600831
+    ],
+    "selection": "only non-anchor arms eligible; max n_ok, tie -> max mean_max_cov, tie -> lower seed; anchors evaluated for gate only",
+    "blind_gate": "winner n_ok >= 31 AND winner n_ok > max(anchor_v448, anchor_v455)"
+  },
+  "test": {
+    "seeds": [
+      10000,
+      10001,
+      10002,
+      10003,
+      10004,
+      10005,
+      10006,
+      10007,
+      10008,
+      10009,
+      10010,
+      10011,
+      10012,
+      10013,
+      10014,
+      10015,
+      10016,
+      10017,
+      10018,
+      10019
+    ],
+    "once_only": true,
+    "rule": "run ONCE after DEV winner selected & gate passed; no test-set tuning; no best-of-N; no retrain after TEST; independent recount of success/hold"
+  },
+  "boundary": "n=20 fixed test set; Wilson 95% CI wide; observed-on-this-set only; no capability claim; honest negative disclosed if gate fails or TIE."
+}

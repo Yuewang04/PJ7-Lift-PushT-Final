@@ -1,0 +1,159 @@
+{
+  "round": "v450",
+  "kind": "LIFT CALIBRATION-FIX ONE-SHOT TEST (DEV-selected winner)",
+  "created_utc": "2026-11-18T15:49:50.684381+00:00",
+  "prereg_sha256": "9fb336b7a763820fa47dc5308ff0353e6d74c5447fc0c868538df9d4e99841cc",
+  "dev": {
+    "band": [
+      9140,
+      9171
+    ],
+    "summaries": {
+      "cal3_s1111": {
+        "n_episodes": 32,
+        "n_success": 28,
+        "success_rate": 0.875,
+        "mean_max_lift": 0.19296875,
+        "mean_steps": 52.0,
+        "failure_counts": {
+          "success": 28,
+          "抓空/未抓取": 4
+        },
+        "ckpt": "<workspace>/03_act/act_v450_cal3_n50_seed1111_s4000.pt",
+        "tracker": "cal3",
+        "replan": 1
+      },
+      "cal3_s2222": {
+        "n_episodes": 32,
+        "n_success": 1,
+        "success_rate": 0.03125,
+        "mean_max_lift": 0.006871875,
+        "mean_steps": 42.0,
+        "failure_counts": {
+          "success": 1,
+          "抓空/未抓取": 12,
+          "未抬起": 19
+        },
+        "ckpt": "<workspace>/03_act/act_v450_cal3_n50_seed2222_s4000.pt",
+        "tracker": "cal3",
+        "replan": 1
+      },
+      "cal3_s3333": {
+        "n_episodes": 32,
+        "n_success": 12,
+        "success_rate": 0.375,
+        "mean_max_lift": 0.08164687500000001,
+        "mean_steps": 142.25,
+        "failure_counts": {
+          "success": 12,
+          "抓空/未抓取": 5,
+          "抬升不足": 1,
+          "未抬起": 14
+        },
+        "ckpt": "<workspace>/03_act/act_v450_cal3_n50_seed3333_s4000.pt",
+        "tracker": "cal3",
+        "replan": 1
+      },
+      "cal3_s4444": {
+        "n_episodes": 32,
+        "n_success": 2,
+        "success_rate": 0.0625,
+        "mean_max_lift": 0.013631250000000001,
+        "mean_steps": 113.5,
+        "failure_counts": {
+          "success": 2,
+          "抓空/未抓取": 2,
+          "未抬起": 28
+        },
+        "ckpt": "<workspace>/03_act/act_v450_cal3_n50_seed4444_s4000.pt",
+        "tracker": "cal3",
+        "replan": 1
+      },
+      "ANCHOR_call_s1111": {
+        "n_episodes": 32,
+        "n_success": 19,
+        "success_rate": 0.59375,
+        "mean_max_lift": 0.12801249999999997,
+        "mean_steps": 88.05263157894737,
+        "failure_counts": {
+          "success": 19,
+          "抬升不足": 1,
+          "未抬起": 12
+        },
+        "ckpt": "<workspace>/03_act/act_call_n50_seed1111.pt",
+        "tracker": "cal3",
+        "replan": 1
+      },
+      "ANCHOR_v3d_s2222": {
+        "n_episodes": 32,
+        "n_success": 10,
+        "success_rate": 0.3125,
+        "mean_max_lift": 0.07300000000000001,
+        "mean_steps": 47.4,
+        "failure_counts": {
+          "success": 10,
+          "抓空/未抓取": 4,
+          "抬起但未稳定保持": 1,
+          "未抬起": 17
+        },
+        "ckpt": "<workspace>/03_act/act_v3d_n50_seed2222.pt",
+        "tracker": "cal3",
+        "replan": 1
+      }
+    },
+    "winner_by_prereg_rule": "cal3_s1111",
+    "paired_vs_anchor": {
+      "both": 16,
+      "only_cal3": 12,
+      "only_anchor": 3,
+      "neither": 1,
+      "exact_binomial_p": 0.0352
+    }
+  },
+  "test": {
+    "seeds": [
+      9000,
+      9019
+    ],
+    "n_episodes": 20,
+    "n_ok": 18,
+    "rate": 0.9,
+    "mean_max_lift": 0.198,
+    "baseline_v3c_n_ok": 16,
+    "fixed_seeds": [
+      9000,
+      9001,
+      9016,
+      9017
+    ],
+    "regressed_seeds": [
+      9003,
+      9010
+    ],
+    "both_success": 14,
+    "exact_binomial_p_paired": 0.6875,
+    "failures": {
+      "9003": "抓空/未抓取",
+      "9010": "抓空/未抓取"
+    },
+    "one_shot": true,
+    "no_test_tuning": true
+  },
+  "verdict": "ROBUST_IMPROVEMENT",
+  "capability_claim": false,
+  "boundary": "n=20 固定测试集, 置信区间宽; 标定只用训练侧 seed 5000-5199 拟合, DEV/TEST 未参与; 未做 test-set 调参; 4 个提升 seed 与 v449 诊断的 +x 簇完全一致, 2 个新失败 seed 属另一侧残差, 说明修正有效但非完美",
+  "evidence": {
+    "dev_screen": "04_eval/v450_dev_screen.json",
+    "blind_test": "04_eval/v450_blind_test.json",
+    "cal_fit": "results/v449/v449_cal_fit.json",
+    "cal_diag": "04_eval/v449_cal_diag.json",
+    "v449_ab": "04_eval/v449_ab_test20.json"
+  },
+  "hashes": {
+    "04_eval/v450_dev_screen.json": "e9fbac5745bf9242a82debcf80b8dff2f5ee9523d771ad3ec2a3d7560d3812b8",
+    "04_eval/v450_blind_test.json": "cada7f1d5482b1c602d95d1ad35d4a6d9a75bd02d760485611749ae81810dfa7",
+    "results/v449/v449_cal_fit.json": "42c34f72a59592d1699d3084c49b8762895e0728cdb1e677727d68990c500562",
+    "02_demos/lift_demos_cal3.hdf5": "016c2f5fb9f737340eedad870c97a35aaca1f4c7d2de930141946d79e22b7026",
+    "03_act/act_v450_cal3_n50_seed1111_s4000.pt": "81e070ff4996948f3504963921a777e4b6575677ff77b2fdaa8e06e8672e8b02"
+  }
+}

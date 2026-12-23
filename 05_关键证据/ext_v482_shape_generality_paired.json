@@ -1,0 +1,332 @@
+{
+  "title": "v482 mixed-retrain (cube50+cyl30, 3000 steps warm-start v456) three-shape generality",
+  "claim": "single checkpoint covers cube/cylinder/rect; paired evaluation with frozen baselines",
+  "metric_note": {
+    "cube": "gripfb: in-place close feedback (grip_dist<=0.022, |z|<=0.020 latch a6=+1)",
+    "cylinder": "gripfb (same as cube)",
+    "rect": "antistall25: gripfb + deadlock-lift injection after stall_wait=25 (history standard for rect)"
+  },
+  "per_shape": {
+    "cube": {
+      "metric": "gripfb",
+      "bands": {
+        "72400": {
+          "base": 28,
+          "new": 28
+        },
+        "72300": {
+          "base": 29,
+          "new": 30
+        },
+        "72500": {
+          "base": 30,
+          "new": 30
+        }
+      },
+      "base_total": 87,
+      "new_total": 88,
+      "base_n": 90,
+      "base_ckpt": "act_lift_v456_cam16k_s1111.pt",
+      "new_ckpt": "v482_mixcyl_ft3k.pt"
+    },
+    "cylinder": {
+      "metric": "gripfb",
+      "bands": {
+        "72400": {
+          "base": 21,
+          "new": 30
+        },
+        "72300": {
+          "base": 24,
+          "new": 30
+        },
+        "72500": {
+          "base": 24,
+          "new": 30
+        }
+      },
+      "base_total": 69,
+      "new_total": 90,
+      "base_n": 90,
+      "base_ckpt": "act_lift_v456_cam16k_s1111.pt",
+      "new_ckpt": "v482_mixcyl_ft3k.pt"
+    },
+    "rect": {
+      "metric": "antistall25",
+      "bands": {
+        "72200": {
+          "base": 29,
+          "new": 30
+        },
+        "72300": {
+          "base": 29,
+          "new": 30
+        },
+        "72400": {
+          "base": 28,
+          "new": 30
+        }
+      },
+      "base_total": 86,
+      "new_total": 90,
+      "base_n": 90,
+      "base_ckpt": "",
+      "new_ckpt": ""
+    }
+  },
+  "totals": {
+    "base": 242,
+    "new": 268,
+    "n": 270,
+    "base_rate": 0.8963,
+    "new_rate": 0.9926
+  },
+  "rows": [
+    {
+      "shape": "cube",
+      "metric": "gripfb",
+      "band": 72400,
+      "base": {
+        "n": 30,
+        "n_ok": 28,
+        "rate": 0.9333,
+        "ckpt": "act_lift_v456_cam16k_s1111.pt",
+        "fails": [
+          72422,
+          72424
+        ],
+        "anti_rollouts": 0,
+        "sha": "db84c457895be662"
+      },
+      "new": {
+        "n": 30,
+        "n_ok": 28,
+        "rate": 0.9333,
+        "ckpt": "v482_mixcyl_ft3k.pt",
+        "fails": [
+          72407,
+          72411
+        ],
+        "anti_rollouts": 0,
+        "sha": "c58c8ee80c73096a"
+      }
+    },
+    {
+      "shape": "cube",
+      "metric": "gripfb",
+      "band": 72300,
+      "base": {
+        "n": 30,
+        "n_ok": 29,
+        "rate": 0.9667,
+        "ckpt": "act_lift_v456_cam16k_s1111.pt",
+        "fails": [
+          72320
+        ],
+        "anti_rollouts": 0,
+        "sha": "ff8a6f6f8a8c2160"
+      },
+      "new": {
+        "n": 30,
+        "n_ok": 30,
+        "rate": 1.0,
+        "ckpt": "v482_mixcyl_ft3k.pt",
+        "fails": [],
+        "anti_rollouts": 0,
+        "sha": "886cdbc3d0bec27a"
+      }
+    },
+    {
+      "shape": "cube",
+      "metric": "gripfb",
+      "band": 72500,
+      "base": {
+        "n": 30,
+        "n_ok": 30,
+        "rate": 1.0,
+        "ckpt": "act_lift_v456_cam16k_s1111.pt",
+        "fails": [],
+        "anti_rollouts": 0,
+        "sha": "cfdeb5e7c4e36eba"
+      },
+      "new": {
+        "n": 30,
+        "n_ok": 30,
+        "rate": 1.0,
+        "ckpt": "v482_mixcyl_ft3k.pt",
+        "fails": [],
+        "anti_rollouts": 0,
+        "sha": "4b6e0b8b46fe2d35"
+      }
+    },
+    {
+      "shape": "cylinder",
+      "metric": "gripfb",
+      "band": 72400,
+      "base": {
+        "n": 30,
+        "n_ok": 21,
+        "rate": 0.7,
+        "ckpt": "act_lift_v456_cam16k_s1111.pt",
+        "fails": [
+          72404,
+          72407,
+          72408,
+          72413,
+          72418,
+          72420,
+          72422,
+          72426,
+          72427
+        ],
+        "anti_rollouts": 0,
+        "sha": "5d0c91a0fd44c559"
+      },
+      "new": {
+        "n": 30,
+        "n_ok": 30,
+        "rate": 1.0,
+        "ckpt": "v482_mixcyl_ft3k.pt",
+        "fails": [],
+        "anti_rollouts": 0,
+        "sha": "a5e8b7a63454eca4"
+      }
+    },
+    {
+      "shape": "cylinder",
+      "metric": "gripfb",
+      "band": 72300,
+      "base": {
+        "n": 30,
+        "n_ok": 24,
+        "rate": 0.8,
+        "ckpt": "act_lift_v456_cam16k_s1111.pt",
+        "fails": [
+          72312,
+          72315,
+          72317,
+          72322,
+          72323,
+          72329
+        ],
+        "anti_rollouts": 0,
+        "sha": "a076b021dd79b45f"
+      },
+      "new": {
+        "n": 30,
+        "n_ok": 30,
+        "rate": 1.0,
+        "ckpt": "v482_mixcyl_ft3k.pt",
+        "fails": [],
+        "anti_rollouts": 0,
+        "sha": "09e26c5bfd8e8e82"
+      }
+    },
+    {
+      "shape": "cylinder",
+      "metric": "gripfb",
+      "band": 72500,
+      "base": {
+        "n": 30,
+        "n_ok": 24,
+        "rate": 0.8,
+        "ckpt": "act_lift_v456_cam16k_s1111.pt",
+        "fails": [
+          72500,
+          72501,
+          72505,
+          72515,
+          72527,
+          72529
+        ],
+        "anti_rollouts": 0,
+        "sha": "97e610f47722c86b"
+      },
+      "new": {
+        "n": 30,
+        "n_ok": 30,
+        "rate": 1.0,
+        "ckpt": "v482_mixcyl_ft3k.pt",
+        "fails": [],
+        "anti_rollouts": 0,
+        "sha": "0f626232f4ad94a9"
+      }
+    },
+    {
+      "shape": "rect",
+      "metric": "antistall25",
+      "band": 72200,
+      "base": {
+        "n": 30,
+        "n_ok": 29,
+        "rate": 0.9667,
+        "ckpt": "",
+        "fails": [
+          72210
+        ],
+        "anti_rollouts": 0,
+        "sha": "1510cd9244961bc9"
+      },
+      "new": {
+        "n": 30,
+        "n_ok": 30,
+        "rate": 1.0,
+        "ckpt": "",
+        "fails": [],
+        "anti_rollouts": 0,
+        "sha": "7566b5b1628c34e5"
+      }
+    },
+    {
+      "shape": "rect",
+      "metric": "antistall25",
+      "band": 72300,
+      "base": {
+        "n": 30,
+        "n_ok": 29,
+        "rate": 0.9667,
+        "ckpt": "",
+        "fails": [
+          72325
+        ],
+        "anti_rollouts": 0,
+        "sha": "aa2b769cd0d0d5cc"
+      },
+      "new": {
+        "n": 30,
+        "n_ok": 30,
+        "rate": 1.0,
+        "ckpt": "",
+        "fails": [],
+        "anti_rollouts": 0,
+        "sha": "31adabae5d421d74"
+      }
+    },
+    {
+      "shape": "rect",
+      "metric": "antistall25",
+      "band": 72400,
+      "base": {
+        "n": 30,
+        "n_ok": 28,
+        "rate": 0.9333,
+        "ckpt": "",
+        "fails": [
+          72420,
+          72423
+        ],
+        "anti_rollouts": 0,
+        "sha": "866b7359203f2801"
+      },
+      "new": {
+        "n": 30,
+        "n_ok": 30,
+        "rate": 1.0,
+        "ckpt": "",
+        "fails": [],
+        "anti_rollouts": 0,
+        "sha": "47dc78105c988cde"
+      }
+    }
+  ]
+}

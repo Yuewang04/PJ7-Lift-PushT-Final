@@ -1,0 +1,114 @@
+{
+  "seeds_100": "71300-71399",
+  "seeds_ref20": "10000-10019",
+  "paradigms": {
+    "temporal_act_v448": {
+      "efficiency": {
+        "n_params": 7568263,
+        "params_m": 7.568,
+        "call_latency_ms": 4.616,
+        "amortized_step_ms": 4.616
+      },
+      "standalone_71300_100": {
+        "n_ok": 89,
+        "n_total": 100,
+        "rate": 0.89,
+        "mean_steps_succ": 63.63,
+        "mean_max_cov": 0.9175
+      },
+      "vis_brake_71300_100": {
+        "n_ok": 91,
+        "n_total": 100,
+        "rate": 0.91,
+        "mean_steps_succ": 63.45,
+        "mean_max_cov": 0.9166
+      },
+      "standalone_ref20": {
+        "n_ok": 19,
+        "n_total": 20,
+        "rate": 0.95
+      },
+      "note": "Exact 71300-71399 zero-reset slices from R77/R80 + official Test20 (19/20 = 95.0%)."
+    },
+    "diffusion_unet": {
+      "efficiency": {
+        "n_params": 12550951,
+        "params_m": 12.551,
+        "call_latency_ms": 48.757,
+        "amortized_step_ms": 12.189
+      },
+      "standalone_71300_100": {
+        "n_ok": 34,
+        "n_total": 100,
+        "rate": 0.34,
+        "mean_steps_succ": 67.15,
+        "mean_max_cov": 0.6666,
+        "elapsed_sec": 553.78
+      },
+      "vis_brake_71300_100": {
+        "n_ok": 30,
+        "n_total": 100,
+        "rate": 0.3,
+        "mean_steps_succ": 66.1,
+        "mean_max_cov": 0.6626,
+        "elapsed_sec": 519.44
+      },
+      "standalone_ref20": {
+        "n_ok": 6,
+        "n_total": 20,
+        "rate": 0.3,
+        "mean_steps_succ": 61.67,
+        "mean_max_cov": 0.6973,
+        "elapsed_sec": 108.88
+      },
+      "vis_brake_ref20": {
+        "n_ok": 5,
+        "n_total": 20,
+        "rate": 0.25,
+        "mean_steps_succ": 57.0,
+        "mean_max_cov": 0.6871,
+        "elapsed_sec": 82.41
+      }
+    },
+    "flow_matching": {
+      "efficiency": {
+        "n_params": 12550951,
+        "params_m": 12.551,
+        "call_latency_ms": 53.611,
+        "amortized_step_ms": 13.403
+      },
+      "standalone_71300_100": {
+        "n_ok": 60,
+        "n_total": 100,
+        "rate": 0.6,
+        "mean_steps_succ": 78.05,
+        "mean_max_cov": 0.7846,
+        "elapsed_sec": 494.19
+      },
+      "vis_brake_71300_100": {
+        "n_ok": 47,
+        "n_total": 100,
+        "rate": 0.47,
+        "mean_steps_succ": 74.06,
+        "mean_max_cov": 0.7737,
+        "elapsed_sec": 498.05
+      },
+      "standalone_ref20": {
+        "n_ok": 9,
+        "n_total": 20,
+        "rate": 0.45,
+        "mean_steps_succ": 63.22,
+        "mean_max_cov": 0.7139,
+        "elapsed_sec": 112.12
+      },
+      "vis_brake_ref20": {
+        "n_ok": 6,
+        "n_total": 20,
+        "rate": 0.3,
+        "mean_steps_succ": 59.33,
+        "mean_max_cov": 0.7067,
+        "elapsed_sec": 126.64
+      }
+    }
+  }
+}

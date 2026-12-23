@@ -1,0 +1,134 @@
+{
+  "experiment": "round80_pusht_single_episode_inference_sweep",
+  "script_sha256": "e998edd56f0cb5a860c9ef4fbc488ac1338b53a5dff93754f4f6c338d9a03b36",
+  "ckpt_sha256": {
+    "v448": "0d50bdcd05f91a83b5f951adb0cabca682ee9542ef695b31b0fcff85f47751cf",
+    "v462b": "2052468c47b3a870f7ff291a845d5ecab320c53f8d7be73fb01ad9562353fd11",
+    "v462c": "b303d36995c6db6c827b0f8aa212179788ca9894630d828feed485db12793f80",
+    "v461a": "c8258f8038898c982eb65b21778a447286d038d716d65f4c2db8a9ebca99000d"
+  },
+  "seed_band": "71500-71699",
+  "n": 200,
+  "zero_reset": true,
+  "max_steps": 250,
+  "hold_steps": 10,
+  "configs": {
+    "anchor_R1": {
+      "models": [
+        "v448"
+      ],
+      "replan": 1,
+      "xy_scale": 1.0,
+      "xyz_scale": 1.0,
+      "adaptive": null
+    },
+    "static_R2": {
+      "models": [
+        "v448"
+      ],
+      "replan": 2,
+      "xy_scale": 1.0,
+      "xyz_scale": 1.0,
+      "adaptive": null
+    },
+    "static_R3": {
+      "models": [
+        "v448"
+      ],
+      "replan": 3,
+      "xy_scale": 1.0,
+      "xyz_scale": 1.0,
+      "adaptive": null
+    },
+    "static_R6": {
+      "models": [
+        "v448"
+      ],
+      "replan": 6,
+      "xy_scale": 1.0,
+      "xyz_scale": 1.0,
+      "adaptive": null
+    },
+    "xy_0p90": {
+      "models": [
+        "v448"
+      ],
+      "replan": 1,
+      "xy_scale": 0.9,
+      "xyz_scale": 1.0,
+      "adaptive": null
+    },
+    "xy_1p10": {
+      "models": [
+        "v448"
+      ],
+      "replan": 1,
+      "xy_scale": 1.1,
+      "xyz_scale": 1.0,
+      "adaptive": null
+    },
+    "xyz_0p95": {
+      "models": [
+        "v448"
+      ],
+      "replan": 1,
+      "xy_scale": 1.0,
+      "xyz_scale": 0.95,
+      "adaptive": null
+    },
+    "xyz_1p05": {
+      "models": [
+        "v448"
+      ],
+      "replan": 1,
+      "xy_scale": 1.0,
+      "xyz_scale": 1.05,
+      "adaptive": null
+    },
+    "ens_448_462b": {
+      "models": [
+        "v448",
+        "v462b"
+      ],
+      "replan": 1,
+      "xy_scale": 1.0,
+      "xyz_scale": 1.0,
+      "adaptive": null
+    },
+    "ens_448_462bc": {
+      "models": [
+        "v448",
+        "v462b",
+        "v462c"
+      ],
+      "replan": 1,
+      "xy_scale": 1.0,
+      "xyz_scale": 1.0,
+      "adaptive": null
+    },
+    "ens_448_461": {
+      "models": [
+        "v448",
+        "v461a"
+      ],
+      "replan": 1,
+      "xy_scale": 1.0,
+      "xyz_scale": 1.0,
+      "adaptive": null
+    },
+    "covplateau_R4": {
+      "models": [
+        "v448"
+      ],
+      "replan": 1,
+      "xy_scale": 1.0,
+      "xyz_scale": 1.0,
+      "adaptive": "cov_plateau"
+    }
+  },
+  "excluded_bands": [
+    "10000-10019 (fixed TEST)",
+    "71300-71499 (round77 DEV)"
+  ],
+  "device": "cpu"
+}

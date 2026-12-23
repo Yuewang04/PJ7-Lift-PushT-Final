@@ -1,0 +1,19 @@
+{
+  "experiment": "v488_near_green_inpaint_freshband",
+  "question": "贴近3绿块48/60能否用纯视觉抹除agentview绿块提升且不回归",
+  "method": {
+    "erase": "agentview图像里绿色像素(g>r+30,g>b+30,g>80)用cv2.inpaint抹成背景; 腕部相机保留",
+    "no_privileged_state": true,
+    "unchanged": "权重v456/判据/replan16/cal3目标点全部冻结",
+    "note": "cal3目标点探针已证贴近失败局定位正确(err 0.002m), 失败源于视觉特征污染"
+  },
+  "decision": {
+    "fresh_band": [74200,74259],
+    "pass": "新带上 v488 显著高于原始(配对McNemar双侧 p<0.05) 且 回归局数c=0",
+    "fail": "如实发布阴性, 不进主线, 不改门面, 不消耗TEST"
+  },
+  "why_fresh_band": "已在74100-74159上试v487/v488两个变体(多重比较); 同带最优即overfit(v481教训), 必须新带裁决",
+  "baseline_smeared": "原near_n3在74100-74159=48/60",
+  "boundaries": ["不计主成绩", "不消耗TEST盲测额度", "GPU用户训练不触碰,纯CPU"],
+  "timestamp": "2026-11-24T04:20:00+08:00"
+}

@@ -1,0 +1,20 @@
+{
+  "experiment": "lift_pure_end2end_dualcam_rgb_act",
+  "demo_path": "<workspace>/02_demos/lift_demos_cal3_wrist.hdf5",
+  "demo_sha256": "d0144704a8c4398286f0c5d3a91ab14098e080fee60d0c74c8d2b16cc3cc52b3",
+  "n_demos": 50,
+  "state_dim": 16,
+  "uses_segment_cube": false,
+  "uses_cal3_or_geometry": false,
+  "img_channels": 6,
+  "cameras": [
+    "agentview",
+    "robot0_eye_in_hand"
+  ],
+  "steps": 8000,
+  "train_seeds": [
+    2222
+  ],
+  "eval_seeds": "9600-9649 (n=50, unseen blind band)",
+  "replan": 1
+}
